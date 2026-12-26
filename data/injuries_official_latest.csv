@@ -1,0 +1,123 @@
+report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_norm,status,reason,file,norm_v
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,14:30,MIA@BOS,MIA,"Wiggins,Andrew",andrew wiggins,Available,Injury/Illness-LowBackSpasms,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,14:30,MIA@BOS,BOS,"Williams,Amari",amari williams,Out,Injury/Illness-WisdomTeeth,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,17:00,PHI@LAL,PHI,"Bona,Adem",adem bona,Available,Extraction Injury/Illness-RightHamstring,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,17:00,PHI@LAL,PHI,"Embiid,Joel",joel embiid,Out,Tightness/Soreness Injury/Illness-LeftAnkle,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,17:00,PHI@LAL,PHI,"Hukporti,Ariel",ariel hukporti,Out,Sprain/BoneBruise Injury/Illness-RightAchillesTendon,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,17:00,PHI@LAL,PHI,"James,LeBron",lebron james,Available,Rupture/Tear Injury/Illness-LowBack/Sciatica,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,17:00,PHI@LAL,LAL,"Doncic,Luka",luka doncic,Out,Management Injury/Illness-RightQuadriceps Contusion,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,17:00,PHI@LAL,LAL,"Grimes,Quentin",quentin grimes,Available,Injury/Illness-RightFingerSplint,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,17:00,PHI@LAL,LAL,"Thiero,Adou",adou thiero,Available,Injury/Illness-FaceMask,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,OKC,"Holmgren,Chet",chet holmgren,Out,Injury/Illness-RightKnee/Injury,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,OKC,"Mitchell,Ajay",ajay mitchell,Out,Recovery Injury/Illness-LeftKnee/TornACL- MCL,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,OKC,"Sorber,Thomas",thomas sorber,Out,Injury/Illness-RightKneeSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,OKC,"Wallace,Cason",cason wallace,Out,Injury/Illness-LeftShoulderSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,OKC,"Williams,Jalen",jalen williams,Out,Injury/Illness-LeftAnkleSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,OKC,"Williams,Jaylin",jaylin williams,Out,Injury/Illness-Illness,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,MIN,"Beringer,Joan",joan beringer,Out,Injury/Illness-LeftKneeSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,MIN,"DiVincenzo,Donte",donte divincenzo,Available,Injury/Illness-RightAchillesTendon,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,MIN,"Edwards,Anthony",anthony edwards,Out,Repair/Surgery Injury/Illness-RightKnee Arthroscopy,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,MIN,"Hyland,Bones",bones hyland,Out,Injury/Illness-RightAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,MIN,"Kuminga,Jonathan",jonathan kuminga,Out,Injury/Illness-RightFoot/Heel InjuryManagement,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,20:00,OKC@MIN,MIN,"ShannonJr,Terrence",terrence shannon,Out,Injury/Illness-LeftWristContusion,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,DEN,"Brazile,Trevon",trevon brazile,Out,Injury/Illness-RightThumbSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,DEN,"DeRozan,DeMar",demar derozan,Out,PersonalReasons,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,DEN,"Hachimura,Rui",rui hachimura,Out,Injury/Illness-Illness,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,DEN,"Jones,Spencer",spencer jones,Out,Injury/Illness-LeftThumbSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,GS,"ButlerIII,Jimmy",jimmy butler,Out,Injury/Illness-RightACLRepair/,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,GS,"Curry,Stephen",stephen curry,Available,Surgery Injury/Illness-RightElbowInjury,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,GS,"Green,Draymond",draymond green,Available,Management Injury/Illness-LeftAbdominalInjury,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,GS,"Melton,De'Anthony",deanthony melton,Out,Management Injury/Illness-LeftKneeInjury,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,GS,"Moody,Moses",moses moody,Out,Management Injury/Illness-LeftPatellarTendon Repair/Surgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,22:30,DEN@GS,GS,"Porzingis,Kristaps",kristaps porzingis,Out,NotWithTeam,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,12:00,SA@NY,SA,"Fox,De'Aaron",deaaron fox,Out,Injury/Illness-RightHamstringStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,12:00,SA@NY,SA,"Johnson,Keldon",keldon johnson,Out,Injury/Illness-RightHamstringStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,12:00,SA@NY,SA,"Quaintance,Jayden",jayden quaintance,Out,Injury/Illness-RightKneeSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,12:00,SA@NY,NY,"Clarkson,Jordan",jordan clarkson,Available,Injury/Illness-RightPlantarFasciitis,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,12:00,SA@NY,NY,"Diawara,Mohamed",mohamed diawara,Out,Injury/Illness-LeftCalfStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,12:00,SA@NY,NY,"McBride,Miles",miles mcbride,Out,Injury/Illness-LeftAthleticPubalgia,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-25,12:00,SA@NY,NY,"Shamet,Landry",landry shamet,Out,Injury/Illness-RightCalfStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,POR,"Krejci,Vit",vit krejci,Out,Injury/Illness-LeftAnkleFracture,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,POR,"Lillard,Damian",damian lillard,Out,Injury/Illness-RightCalfInjury Management,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,POR,"Morant,Ja",ja morant,Available,Injury/Illness-FaceMask,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,POR,"Sharpe,Shaedon",shaedon sharpe,Out,Injury/Illness-RightMeniscus Surgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,POR,"Youngblood,Chris",chris youngblood,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,WSH,"Champagnie,Justin",justin champagnie,Out,Injury/Illness-RightFootSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,WSH,"Davis,Anthony",anthony davis,Questionable,Injury/Illness-Midbacksoreness,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,WSH,"George,Kyshawn",kyshawn george,Questionable,Injury/Illness-RightGroinSoreness,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,WSH,"Vukcevic,Tristan",tristan vukcevic,Out,Injury/Illness-LeftHipImpingement,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,13:00,POR@WSH,WSH,"Watkins,Jamir",jamir watkins,Out,Injury/Illness-LeftACLRepair/,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,CHA,"Allen,Grayson",grayson allen,Questionable,Surgery Injury/Illness-RightKnee,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,CHA,"Diabate,Moussa",moussa diabate,Out,Inflammation Injury/Illness-Concussion-Like Symptoms,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,CHA,"Knueppel,Kon",kon knueppel,Out,Injury/Illness-LeftHamstringStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,CHA,"White,Coby",coby white,Out,Injury/Illness-LeftGroinStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,ATL,"Castro,Rafael",rafael castro,Questionable,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,ATL,"Gueye,Mouhamed",mouhamed gueye,Out,Injury/Illness-LeftFootFracture,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,ATL,"Johnson,Jalen",jalen johnson,Out,Injury/Illness-LeftAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,ATL,"McCollum,CJ",cj mccollum,Out,Injury/Illness-LeftCalfStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,ATL,"Newell,Asa",asa newell,Out,Injury/Illness-LeftGreatToeSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,ATL,"Veesaar,Henri",henri veesaar,Out,Injury/Illness-RightACLRepair/,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,15:30,CHA@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Surgery Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,IND,"Haliburton,Tyrese",tyrese haliburton,Out,Injury/Illness-LeftHamstringStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,IND,"Jackson,Quenton",quenton jackson,Out,Injury/Illness-Left5thMetatarsal Fracture(JonesFracture),2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,IND,"Sheppard,Ben",ben sheppard,Out,Injury/Illness-LeftMeniscusTear,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,UTAH,"Aidoo,Jonas",jonas aidoo,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,UTAH,"Bufkin,Kobe",kobe bufkin,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,UTAH,"Green,Josh",josh green,Out,Injury/Illness-RightAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,UTAH,"Ingram,Harrison",harrison ingram,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,UTAH,"Markkanen,Lauri",lauri markkanen,Questionable,Injury/Illness-LeftCalfContusion,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,UTAH,"Nurkic,Jusuf",jusuf nurkic,Questionable,Injury/Illness-RightFootinjury management,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,17:00,IND@UTAH,UTAH,"Peterson,Darryn",darryn peterson,Out,Injury/Illness-RightAdductorStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,NO,"Dia,Malik",malik dia,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,NO,"Johnson,AJ",aj johnson,Out,GLeague-OnAssignment,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,NO,"Mathurin,Bennedict",bennedict mathurin,Questionable,Injury/Illness-LeftPlantarFasciitis,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,NO,"Matkovic,Karlo",karlo matkovic,Questionable,Injury/Illness-LeftAchillesTendinitis,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,NO,"PierreJr.,Jaron",jaron pierre,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,NO,"Reese,Julian",julian reese,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,BKN,"Johnson,Chaney",chaney johnson,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,BKN,"Powell,Drake",drake powell,Out,GLeague-OnAssignment,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,BKN,"Saraf,Ben",ben saraf,Out,GLeague-OnAssignment,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,18:00,NO@BKN,BKN,"Traore,Nolan",nolan traore,Out,Injury/Illness-RightHamstringStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,TOR,"Barnes,Scottie",scottie barnes,Out,Injury/Illness-RightKneeStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,TOR,"Battle,Jamison",jamison battle,Questionable,Injury/Illness-LeftAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,TOR,"Bradley,Jaden",jaden bradley,Out,GLeague-OnAssignment,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,TOR,"Jackson-Davis,Trayce",trayce jackson davis,Out,Injury/Illness-LeftAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,TOR,"Leonard,Kawhi",kawhi leonard,Out,Injury/Illness-LeftKneeSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,TOR,"Poeltl,Jakob",jakob poeltl,Questionable,Injury/Illness-RightObliqueStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,ORL,"Banchero,Paolo",paolo banchero,Out,Injury/Illness-RightHighAnkle,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,ORL,"Bitadze,Goga",goga bitadze,Out,Sprain Injury/Illness-LeftRupturedpectoral,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,ORL,"Isaac,Jonathan",jonathan isaac,Out,tendon Injury/Illness-LeftKneeInjury,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,ORL,"Nelson,Izaiyah",izaiyah nelson,Out,Management Injury/Illness-LeftAnkleinjury,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,ORL,"Penda,Noah",noah penda,Out,recovery Injury/Illness-RightPartiallytorn hamstring,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,ORL,"Richardson,Jase",jase richardson,Questionable,Injury/Illness-ConcussionProtocol,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,19:00,TOR@ORL,ORL,"Wagner,Franz",franz wagner,Out,Injury/Illness-LeftAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,DET,"Cunningham,Cade",cade cunningham,Out,Injury/Illness-RightKnee,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,DET,"Duren,Jalen",jalen duren,Out,Tendinopathy Injury/Illness-RightHamstringInjury Management,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,DET,"Jones,Isaac",isaac jones,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,DET,"Onyenso,Ugonna",ugonna onyenso,Out,GLeague-Two-Way,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,DET,"Prince,Taurean",taurean prince,Out,Injury/Illness-RightKnee Arthroscopy,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,CHI,"Essengue,Noa",noa essengue,Questionable,Injury/Illness-LeftHipContusion,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,CHI,"Smith,Jalen",jalen smith,Out,Injury/Illness-LeftCalfStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,CHI,"Williams,Patrick",patrick williams,Questionable,Injury/Illness-RightHamstring,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,DET@CHI,CHI,"Wilson,Caleb",caleb wilson,Questionable,Tightness/Soreness Injury/Illness-RightMetacarpal,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,PHX,"Brooks,Dillon",dillon brooks,Out,Fracture Injury/Illness-LeftKneeTendon Strain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,PHX,"Gillespie,Collin",collin gillespie,Questionable,Injury/Illness-RightAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,PHX,"Peat,Koa",koa peat,Out,Injury/Illness-LeftAnkleBoney Edema,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,PHX,"Williams,Mark",mark williams,Out,Injury/Illness-LeftShoulderSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,DAL,"Biberovic,Tarik",tarik biberovic,Questionable,Injury/Illness-RightHeelBursitis,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,DAL,"Howard,Jett",jett howard,Out,Injury/Illness-RightKneeSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,DAL,"Irving,Kyrie",kyrie irving,Out,Injury/Illness-LeftKneeInjury,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,DAL,"Lawal,Tobi",tobi lawal,Questionable,Management Injury/Illness-RightAnkle Impingement,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,DAL,"LivelyII,Dereck",dereck lively,Out,Injury/Illness-RightFootSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,DAL,"Marshall,Naji",naji marshall,Questionable,Injury/Illness-RightShoulderStinger,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,DAL,"Martin,Caleb",caleb martin,Available,Injury/Illness-RightThumbSplint,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,20:00,PHX@DAL,DAL,"Washington,P.J.",pj washington,Out,Injury/Illness-LeftFourthFinger,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,MEM,"Jackson,GG",gg jackson,Out,Sprain Injury/Illness-Left5thMetatarsal Fracture,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,MEM,"Jerome,Ty",ty jerome,Out,Injury/Illness-RightHamstringStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,MEM,"Lopez,Karim",karim lopez,Out,Injury/Illness-RightHamstringStrain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,MEM,"Post,Quinten",quinten post,Out,Injury/Illness-LeftAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,MEM,"Saunders,Richie",richie saunders,Out,Injury/Illness-RightKneeSurgery,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,LAC,"Beal,Bradley",bradley beal,Out,Injury/Illness-RightKneeInjury Management,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,LAC,"Garland,Darius",darius garland,Out,Injury/Illness-LeftAnkleSprain,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,LAC,"Jackson,Isaiah",isaiah jackson,Out,Injury/Illness-Illness,2026-12-25_10_00PM,2
+2026-12-25T22:00-05:00,2026-12-26T03:00+00:00,2026-12-26,22:30,MEM@LAC,LAC,"Miller,Jordan",jordan miller,Out,Injury/Illness-LeftRotatorCuff Surgery,2026-12-25_10_00PM,2
