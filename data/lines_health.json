@@ -1,5 +1,5 @@
 {
-  "run": "27/12/2026 03:21 GMT+8",
+  "run": "27/12/2026 10:46 GMT+8",
   "ok": false,
   "errors": [
     "data/projections_latest.json is missing: run the simulation first"
