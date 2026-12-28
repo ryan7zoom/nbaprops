@@ -838,12 +838,54 @@ def run_predict() -> int:
     xs_tr_s = apply_standardizer(xs_tr, means, stds)
     w = fit_logreg(xs_tr_s, ys_tr, l2=LIVE_L2)
 
-    # Load latest live lines
+    # Load latest live lines and guard against stale previous-day lines
     if not LINES_LATEST.exists():
-        print(f"No {LINES_LATEST} found.")
+        msg = (
+            "## NBA Points Singles — Waiting for Lines\n\n"
+            "> ⚠️ **The lines haven't been posted yet.** `data/lines_latest.json` does not exist yet.\n"
+            "> Re-run **Pre-game PTS refresh** closer to tipoff once DraftKings/FanDuel post today's PTS lines.\n"
+        )
+        print(msg)
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as sf:
+                sf.write(msg)
         return 0
     latest = json.loads(LINES_LATEST.read_text(encoding="utf-8"))
-    players = latest.get("players", [])
+    all_players = latest.get("players", [])
+
+    from zoneinfo import ZoneInfo
+    today_et = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    players = [p for p in all_players if _to_iso_date(p.get("d", "")) >= today_et]
+    if not players:
+        dates_found = sorted({_to_iso_date(p.get("d", "")) for p in all_players if p.get("d")})
+        latest_found = dates_found[-1] if dates_found else "none"
+        OUT_PICKS.write_text(json.dumps({
+            "model": LIVE_MODEL_NAME,
+            "features": LIVE_FEATS,
+            "l2": LIVE_L2,
+            "weights": [round(wi, 5) for wi in w],
+            "trained_rows": len(ds),
+            "stale_lines": True,
+            "today_et": today_et,
+            "latest_date_found": latest_found,
+            "logged_new": 0,
+            "picks": [],
+            "top": [],
+        }, indent=2), encoding="utf-8")
+        msg = (
+            "## NBA Points Singles — Waiting for Lines\n\n"
+            f"> ⚠️ **The lines haven't been posted yet.** No upcoming games (`>= {today_et}` ET) were found "
+            f"in `data/lines_latest.json` (most recent date found: `{latest_found}`).\n"
+            "> Previous-day lines were skipped so no stale picks were shown or logged. "
+            "Re-run **Pre-game PTS refresh** closer to tipoff once DraftKings/FanDuel post today's PTS lines.\n"
+        )
+        print(msg)
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as sf:
+                sf.write(msg)
+        return 0
 
     # Build quick lookup for each player's latest usage trend and season-avg PTS (for teammate absences)
     inj_out = load_injuries_out(include_latest=True)
