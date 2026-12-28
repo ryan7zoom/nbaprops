@@ -1,0 +1,16 @@
+logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend,model
+2026-12-28T06:02:02Z,2026-12-28,NO,Jalen Green,14.5,UNDER,-104,fanduel,0.5639,0.5068,0.1061,0.0228,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,NO,Yves Missi,5.5,UNDER,-114,fanduel,0.5861,0.5238,0.1003,0.0406,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,NO,Michael Porter Jr.,18.5,UNDER,-125,draftkings,0.6065,0.5261,0.0917,0.1064,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,NO,Saddiq Bey,10.5,UNDER,-102,draftkings,0.5433,0.475,0.0759,0.054,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,PHX,Devin Booker,30.5,UNDER,-114,fanduel,0.5666,0.4956,0.0637,0.1451,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,GS,Brandin Podziemski,16.5,UNDER,-118,fanduel,0.5724,0.5067,0.0575,0.0347,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,TOR,Jakob Poeltl,10.5,UNDER,100,fanduel,0.5276,0.4909,0.0552,0.0592,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,GS,Charles Bassey,11.5,UNDER,100,fanduel,0.5255,0.4643,0.051,0.0031,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,TOR,Collin Murray-Boyles,14.5,UNDER,-106,fanduel,0.5404,0.5045,0.0502,0.0547,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,GS,Brandon Williams,12.5,UNDER,-130,fanduel,0.5921,0.5312,0.0476,-0.0069,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,TOR,Immanuel Quickley,19.5,UNDER,-112,draftkings,0.5513,0.4989,0.0436,0.1134,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,GS,Will Richard,5.5,UNDER,-102,fanduel,0.5263,0.4688,0.0424,-0.0201,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,GS,Yaxel Lendeborg,18.5,UNDER,-110,fanduel,0.5383,0.4888,0.0277,-0.0215,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,NO,Zion Williamson,21.5,UNDER,-113,draftkings,0.5408,0.5011,0.0194,-0.0373,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T06:02:02Z,2026-12-28,GS,Gui Santos,10.5,UNDER,-102,fanduel,0.5114,0.4688,0.0127,-0.0448,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
