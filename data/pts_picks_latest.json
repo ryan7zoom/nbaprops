@@ -28,29 +28,29 @@
     },
     {
       "date": "26/12/2026",
+      "player": "Toumani Camara",
+      "team": "POR",
+      "line": 13.5,
+      "side": "UNDER",
+      "price": -130,
+      "book": "fanduel",
+      "model_p": 0.5715,
+      "mkt_p": 0.5312,
+      "ev": 0.0111,
+      "usg_trend": 0.0818
+    },
+    {
+      "date": "26/12/2026",
       "player": "Onyeka Okongwu",
       "team": "ATL",
       "line": 15.5,
       "side": "UNDER",
       "price": -138,
       "book": "fanduel",
-      "model_p": 0.5949,
+      "model_p": 0.5845,
       "mkt_p": 0.5464,
-      "ev": 0.026,
-      "usg_trend": 0.1072
-    },
-    {
-      "date": "26/12/2026",
-      "player": "Alex Sarr",
-      "team": "WSH",
-      "line": 9.5,
-      "side": "UNDER",
-      "price": -118,
-      "book": "fanduel",
-      "model_p": 0.5422,
-      "mkt_p": 0.5067,
-      "ev": 0.0017,
-      "usg_trend": 0.0686
+      "ev": 0.008,
+      "usg_trend": 0.0739
     },
     {
       "date": "25/12/2026",
@@ -80,19 +80,6 @@
     },
     {
       "date": "26/12/2026",
-      "player": "Nickeil Alexander-Walker",
-      "team": "ATL",
-      "line": 22.5,
-      "side": "UNDER",
-      "price": -120,
-      "book": "fanduel",
-      "model_p": 0.5434,
-      "mkt_p": 0.5112,
-      "ev": -0.0038,
-      "usg_trend": 0.058
-    },
-    {
-      "date": "26/12/2026",
       "player": "Kyshawn George",
       "team": "WSH",
       "line": 14.5,
@@ -106,16 +93,16 @@
     },
     {
       "date": "26/12/2026",
-      "player": "Ja Morant",
-      "team": "POR",
-      "line": 20.5,
+      "player": "Alex Sarr",
+      "team": "WSH",
+      "line": 9.5,
       "side": "UNDER",
-      "price": -130,
+      "price": -118,
       "book": "fanduel",
-      "model_p": 0.5583,
-      "mkt_p": 0.5312,
-      "ev": -0.0122,
-      "usg_trend": 0.0404
+      "model_p": 0.535,
+      "mkt_p": 0.5067,
+      "ev": -0.0117,
+      "usg_trend": 0.0461
     },
     {
       "date": "25/12/2026",
@@ -131,6 +118,19 @@
       "usg_trend": -0.0651
     },
     {
+      "date": "26/12/2026",
+      "player": "Donovan Clingan",
+      "team": "POR",
+      "line": 10.5,
+      "side": "UNDER",
+      "price": -132,
+      "book": "fanduel",
+      "model_p": 0.5603,
+      "mkt_p": 0.5357,
+      "ev": -0.0153,
+      "usg_trend": 0.0321
+    },
+    {
       "date": "25/12/2026",
       "player": "Julian Strawther",
       "team": "DEN",
@@ -142,19 +142,6 @@
       "mkt_p": 0.5159,
       "ev": -0.0158,
       "usg_trend": -0.023
-    },
-    {
-      "date": "26/12/2026",
-      "player": "Toumani Camara",
-      "team": "POR",
-      "line": 13.5,
-      "side": "UNDER",
-      "price": -130,
-      "book": "fanduel",
-      "model_p": 0.5548,
-      "mkt_p": 0.5312,
-      "ev": -0.0184,
-      "usg_trend": 0.0295
     },
     {
       "date": "25/12/2026",
@@ -171,42 +158,42 @@
     },
     {
       "date": "26/12/2026",
-      "player": "Anthony Davis",
+      "player": "Trae Young",
       "team": "WSH",
-      "line": 23.5,
-      "side": "OVER",
-      "price": -114,
-      "book": "fanduel",
-      "model_p": 0.5197,
-      "mkt_p": 0.5114,
-      "ev": -0.0245,
-      "usg_trend": -0.0649
+      "line": 16.5,
+      "side": "UNDER",
+      "price": -109,
+      "book": "draftkings",
+      "model_p": 0.5088,
+      "mkt_p": 0.4909,
+      "ev": -0.0243,
+      "usg_trend": 0.0158
     },
     {
       "date": "26/12/2026",
-      "player": "Donovan Clingan",
-      "team": "POR",
-      "line": 10.5,
+      "player": "Nickeil Alexander-Walker",
+      "team": "ATL",
+      "line": 22.5,
       "side": "UNDER",
-      "price": -132,
+      "price": -120,
       "book": "fanduel",
-      "model_p": 0.5527,
-      "mkt_p": 0.5357,
-      "ev": -0.0286,
-      "usg_trend": 0.0085
+      "model_p": 0.5322,
+      "mkt_p": 0.5112,
+      "ev": -0.0243,
+      "usg_trend": 0.0232
     },
     {
       "date": "26/12/2026",
-      "player": "Jrue Holiday",
-      "team": "POR",
-      "line": 12.5,
+      "player": "Kingston Flemings",
+      "team": "ATL",
+      "line": 11.5,
       "side": "UNDER",
-      "price": -108,
+      "price": -106,
       "book": "fanduel",
-      "model_p": 0.5028,
-      "mkt_p": 0.4843,
-      "ev": -0.0317,
-      "usg_trend": 0.0183
+      "model_p": 0.5019,
+      "mkt_p": 0.4788,
+      "ev": -0.0246,
+      "usg_trend": 0.0333
     },
     {
       "date": "25/12/2026",
@@ -223,16 +210,29 @@
     },
     {
       "date": "26/12/2026",
-      "player": "Kingston Flemings",
+      "player": "Dyson Daniels",
       "team": "ATL",
-      "line": 11.5,
+      "line": 8.5,
       "side": "UNDER",
-      "price": -106,
+      "price": -104,
       "book": "fanduel",
-      "model_p": 0.4968,
-      "mkt_p": 0.4788,
-      "ev": -0.0345,
-      "usg_trend": 0.0175
+      "model_p": 0.4926,
+      "mkt_p": 0.4733,
+      "ev": -0.0338,
+      "usg_trend": 0.0222
+    },
+    {
+      "date": "26/12/2026",
+      "player": "Anthony Davis",
+      "team": "WSH",
+      "line": 23.5,
+      "side": "OVER",
+      "price": -114,
+      "book": "fanduel",
+      "model_p": 0.5137,
+      "mkt_p": 0.5114,
+      "ev": -0.0357,
+      "usg_trend": -0.0464
     },
     {
       "date": "25/12/2026",
@@ -249,16 +249,16 @@
     },
     {
       "date": "26/12/2026",
-      "player": "Trae Young",
-      "team": "WSH",
-      "line": 16.5,
+      "player": "Ja Morant",
+      "team": "POR",
+      "line": 20.5,
       "side": "UNDER",
-      "price": -109,
-      "book": "draftkings",
-      "model_p": 0.5014,
-      "mkt_p": 0.4909,
-      "ev": -0.0386,
-      "usg_trend": -0.0071
+      "price": -130,
+      "book": "fanduel",
+      "model_p": 0.5429,
+      "mkt_p": 0.5312,
+      "ev": -0.0395,
+      "usg_trend": -0.0077
     },
     {
       "date": "25/12/2026",
@@ -274,19 +274,6 @@
       "usg_trend": -0.0236
     },
     {
-      "date": "26/12/2026",
-      "player": "Luguentz Dort",
-      "team": "ATL",
-      "line": 11.5,
-      "side": "UNDER",
-      "price": -102,
-      "book": "fanduel",
-      "model_p": 0.4841,
-      "mkt_p": 0.4688,
-      "ev": -0.0413,
-      "usg_trend": 0.0103
-    },
-    {
       "date": "25/12/2026",
       "player": "Brandon Williams",
       "team": "GS",
@@ -298,6 +285,19 @@
       "mkt_p": 0.5114,
       "ev": -0.0436,
       "usg_trend": -0.0399
+    },
+    {
+      "date": "26/12/2026",
+      "player": "Luguentz Dort",
+      "team": "ATL",
+      "line": 11.5,
+      "side": "UNDER",
+      "price": -102,
+      "book": "fanduel",
+      "model_p": 0.4827,
+      "mkt_p": 0.4688,
+      "ev": -0.0441,
+      "usg_trend": 0.0059
     },
     {
       "date": "25/12/2026",
@@ -314,16 +314,42 @@
     },
     {
       "date": "26/12/2026",
-      "player": "AJ Dybantsa",
-      "team": "WSH",
-      "line": 18.5,
+      "player": "Scoot Henderson",
+      "team": "POR",
+      "line": 12.5,
       "side": "UNDER",
-      "price": -125,
-      "book": "draftkings",
-      "model_p": 0.5289,
-      "mkt_p": 0.5261,
-      "ev": -0.048,
-      "usg_trend": -0.0346
+      "price": -118,
+      "book": "fanduel",
+      "model_p": 0.5168,
+      "mkt_p": 0.5067,
+      "ev": -0.0453,
+      "usg_trend": -0.0102
+    },
+    {
+      "date": "26/12/2026",
+      "player": "Jrue Holiday",
+      "team": "POR",
+      "line": 12.5,
+      "side": "UNDER",
+      "price": -108,
+      "book": "fanduel",
+      "model_p": 0.4957,
+      "mkt_p": 0.4843,
+      "ev": -0.0454,
+      "usg_trend": -0.0037
+    },
+    {
+      "date": "26/12/2026",
+      "player": "Deni Avdija",
+      "team": "POR",
+      "line": 23.5,
+      "side": "OVER",
+      "price": -130,
+      "book": "fanduel",
+      "model_p": 0.5394,
+      "mkt_p": 0.5312,
+      "ev": -0.0456,
+      "usg_trend": -0.0625
     },
     {
       "date": "26/12/2026",
@@ -346,23 +372,23 @@
       "side": "OVER",
       "price": -136,
       "book": "fanduel",
-      "model_p": 0.5462,
+      "model_p": 0.5476,
       "mkt_p": 0.5421,
-      "ev": -0.0523,
-      "usg_trend": -0.0485
+      "ev": -0.0498,
+      "usg_trend": -0.0529
     },
     {
       "date": "26/12/2026",
-      "player": "Scoot Henderson",
-      "team": "POR",
-      "line": 12.5,
+      "player": "AJ Dybantsa",
+      "team": "WSH",
+      "line": 18.5,
       "side": "UNDER",
-      "price": -118,
-      "book": "fanduel",
-      "model_p": 0.5125,
-      "mkt_p": 0.5067,
-      "ev": -0.0532,
-      "usg_trend": -0.0234
+      "price": -125,
+      "book": "draftkings",
+      "model_p": 0.5261,
+      "mkt_p": 0.5261,
+      "ev": -0.0531,
+      "usg_trend": -0.0434
     },
     {
       "date": "25/12/2026",
@@ -378,19 +404,6 @@
       "usg_trend": -0.0446
     },
     {
-      "date": "26/12/2026",
-      "player": "Dyson Daniels",
-      "team": "ATL",
-      "line": 8.5,
-      "side": "UNDER",
-      "price": -104,
-      "book": "fanduel",
-      "model_p": 0.4815,
-      "mkt_p": 0.4733,
-      "ev": -0.0555,
-      "usg_trend": -0.0121
-    },
-    {
       "date": "25/12/2026",
       "player": "Stephen Curry",
       "team": "GS",
@@ -402,19 +415,6 @@
       "mkt_p": 0.4886,
       "ev": -0.057,
       "usg_trend": -0.0448
-    },
-    {
-      "date": "26/12/2026",
-      "player": "Deni Avdija",
-      "team": "POR",
-      "line": 23.5,
-      "side": "OVER",
-      "price": -130,
-      "book": "fanduel",
-      "model_p": 0.5293,
-      "mkt_p": 0.5312,
-      "ev": -0.0636,
-      "usg_trend": -0.031
     }
   ],
   "top": [
@@ -446,16 +446,16 @@
     },
     {
       "date": "26/12/2026",
-      "player": "Onyeka Okongwu",
-      "team": "ATL",
-      "line": 15.5,
+      "player": "Toumani Camara",
+      "team": "POR",
+      "line": 13.5,
       "side": "UNDER",
-      "price": -138,
+      "price": -130,
       "book": "fanduel",
-      "model_p": 0.5949,
-      "mkt_p": 0.5464,
-      "ev": 0.026,
-      "usg_trend": 0.1072
+      "model_p": 0.5715,
+      "mkt_p": 0.5312,
+      "ev": 0.0111,
+      "usg_trend": 0.0818
     }
   ]
 }
