@@ -1,4 +1,4 @@
-"""Sportsbook lines: points and PRA (points + rebounds + assists) lines for every player in the next games.
+"""Sportsbook lines: points (PTS) lines for every player in the next games.
 
 Source: PropLine (https://prop-line.com), free plan, 1,000 requests a day. Needs a free key in the
 environment variable PROPLINE_API_KEY (on GitHub: a repository secret). Books used: DraftKings and FanDuel
@@ -6,11 +6,9 @@ environment variable PROPLINE_API_KEY (on GitHub: a repository secret). Books us
 
 What it does
   1. lists the upcoming NBA games,
-  2. for each game asks for the points and PRA lines from those books (one request per game),
-  3. matches the players to the players in data/projections_latest.json by game and name,
+  2. for each game asks for the points lines from those books (one request per game),
+  3. matches the players to projections_latest.json, or falls back to schedule.csv + player_games.csv,
   4. writes data/lines_latest.json (compact) and data/lines_health.json.
-
-The page does the maths (our chance of Over / Under at the book's line, and the expected value of the price).
 
 Run:  python scripts/lines.py            (games whose lines were already found are reused from data/lines_cache.json)
       python scripts/lines.py --refresh  (ignore the cache and ask for every game again)
@@ -32,6 +30,8 @@ from pathlib import Path
 
 DATA = Path("data")
 PROJECTIONS = DATA / "projections_latest.json"
+SCHEDULE_CSV = DATA / "schedule.csv"
+GAMES_CSV = DATA / "player_games.csv"
 OUT = DATA / "lines_latest.json"
 HISTORY = DATA / "lines_history.csv"
 HEALTH = DATA / "lines_health.json"
@@ -39,11 +39,7 @@ CACHE = DATA / "lines_cache.json"
 
 BASE = "https://api.prop-line.com/v1"
 SPORT = "basketball_nba"
-MARKETS = {"player_points": "pts", "player_points_rebounds_assists": "pra",
-           "player_rebounds": "reb", "player_assists": "ast",
-           "player_points_rebounds": "pr", "player_points_assists": "pa",
-           "player_rebounds_assists": "ar"}
-CLASSIC = ("player_points", "player_points_rebounds_assists")   # what the feed certainly supports
+MARKETS = {"player_points": "pts"}
 MARKET_KEYS = tuple(MARKETS.values())
 BOOKS = ["draftkings", "fanduel"]
 MAX_EVENTS = 20
@@ -181,38 +177,93 @@ def _cdf(c, k):
     return 0.0 if k < 0 else (1.0 if k >= len(c) else c[k])
 
 
-def append_history(now, players, proj_by_key):
+def append_history(now, players, proj_by_key, opp_by_game_team=None):
     """One row per book main line, with what our model said at that moment. Machine file: ISO dates."""
     new = not HISTORY.exists()
     n = 0
+    opp_by_game_team = opp_by_game_team or {}
     with open(HISTORY, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new:
             w.writerow(HISTORY_COLS)
         for p in players:
-            pr = proj_by_key.get((p["d"], p["t"], p["n"]))
-            if not pr:
-                continue
             iso = datetime.strptime(p["d"], "%d/%m/%Y").strftime("%Y-%m-%d")
+            pr = proj_by_key.get((p["d"], p["t"], p["n"])) if proj_by_key else None
+            opp = pr["opp"] if pr else opp_by_game_team.get((p["d"], p["t"]), "")
             for mk in MARKET_KEYS:
-                if mk not in p or mk not in pr or "cdf" not in pr[mk]:
+                if mk not in p:
                     continue
-                c = pr[mk]["cdf"]
-                for book, point, over, under in p[mk]["m"]:
-                    fl = math.floor(point)
-                    # push-consistent on whole-number lines: both sides are "given it does not push"
-                    if point != fl:
-                        p_under, p_over = _cdf(c, fl), 1.0 - _cdf(c, fl)
-                    else:
-                        push = _cdf(c, fl) - _cdf(c, fl - 1)
-                        if push >= 1.0:
-                            continue
-                        p_under, p_over = _cdf(c, fl - 1) / (1 - push), (1.0 - _cdf(c, fl)) / (1 - push)
-                    w.writerow([now.strftime("%Y-%m-%dT%H:%M:%SZ"), iso, p["t"], pr["opp"], p["n"], mk, book, point, over, under,
-                                round(p_over, 4), round(p_under, 4), pr[mk]["mean"], pr[mk]["p50"],
-                                pr.get("p_play", 1.0), pr.get("p_appear", pr.get("p_play", 1.0))])
-                    n += 1
+                if pr and mk in pr and "cdf" in pr[mk]:
+                    c = pr[mk]["cdf"]
+                    for book, point, over, under in p[mk]["m"]:
+                        fl = math.floor(point)
+                        # push-consistent on whole-number lines: both sides are "given it does not push"
+                        if point != fl:
+                            p_under, p_over = _cdf(c, fl), 1.0 - _cdf(c, fl)
+                        else:
+                            push = _cdf(c, fl) - _cdf(c, fl - 1)
+                            if push >= 1.0:
+                                continue
+                            p_under, p_over = _cdf(c, fl - 1) / (1 - push), (1.0 - _cdf(c, fl)) / (1 - push)
+                        w.writerow([now.strftime("%Y-%m-%dT%H:%M:%SZ"), iso, p["t"], opp, p["n"], mk, book, point, over, under,
+                                    round(p_over, 4), round(p_under, 4), pr[mk]["mean"], pr[mk]["p50"],
+                                    pr.get("p_play", 1.0), pr.get("p_appear", pr.get("p_play", 1.0))])
+                        n += 1
+                else:
+                    for book, point, over, under in p[mk]["m"]:
+                        w.writerow([now.strftime("%Y-%m-%dT%H:%M:%SZ"), iso, p["t"], opp, p["n"], mk, book, point, over, under,
+                                    "", "", "", "", "", ""])
+                        n += 1
     return n
+
+
+# ---------- fallback roster lookup when projections_latest.json is absent ----------
+
+def build_ours_from_csv():
+    """Build (ours_by_game, opp_by_game_team) from data/schedule.csv + data/player_games.csv."""
+    if not SCHEDULE_CSV.exists():
+        raise LinesError(f"{SCHEDULE_CSV} is missing (and {PROJECTIONS} is missing)")
+    if not GAMES_CSV.exists():
+        raise LinesError(f"{GAMES_CSV} is missing (and {PROJECTIONS} is missing)")
+
+    # Keep each player's most recent team and display name from player_games.csv
+    latest_by_player = {}
+    with open(GAMES_CSV, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            name = (r.get("player") or "").strip()
+            team = (r.get("team") or "").strip()
+            gdate = (r.get("game_date_et") or "").strip()
+            if not name or not team or not gdate:
+                continue
+            pn = norm(name)
+            prev = latest_by_player.get(pn)
+            if prev is None or gdate >= prev[0]:
+                latest_by_player[pn] = (gdate, team, name)
+
+    roster_by_team = {}
+    for pn, (_gdate, team, name) in latest_by_player.items():
+        roster_by_team.setdefault(team, {})[pn] = name
+
+    ours_by_game = {}
+    opp_by_game_team = {}
+    with open(SCHEDULE_CSV, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            gdate_iso = (r.get("game_date_et") or "").strip()
+            home = (r.get("home") or "").strip()
+            away = (r.get("away") or "").strip()
+            if not gdate_iso or not home or not away:
+                continue
+            try:
+                gd = datetime.strptime(gdate_iso, "%Y-%m-%d").strftime("%d/%m/%Y")
+            except ValueError:
+                continue
+            game_map = {}
+            for team, opp in ((home, away), (away, home)):
+                opp_by_game_team[(gd, team)] = opp
+                for pn, name in roster_by_team.get(team, {}).items():
+                    game_map[pn] = {"name": name, "team": team, "opp": opp, "game_date": gd}
+            ours_by_game[(gd, home, away)] = game_map
+    return ours_by_game, opp_by_game_team
 
 
 # ---------- cache: games whose lines we already have are not asked for again ----------
@@ -238,15 +289,18 @@ def run(key, now=None, api_fn=None, refresh=False):
     new_cache, fresh_keys, games_cached = {}, set(), 0
     now = now or datetime.now(timezone.utc)
     errors, warnings = [], []
-    if not PROJECTIONS.exists():
-        raise LinesError("data/projections_latest.json is missing: run the simulation first")
-    proj = json.loads(PROJECTIONS.read_text(encoding="utf-8"))
-    by_game = {}
-    for p in proj["players"]:
-        by_game.setdefault((p["team"], p["opp"], p["home"]), []).append(p)
-    ours_by_game = {}
-    for p in proj["players"]:
-        ours_by_game.setdefault((p["game_date"], p["team"] if p["home"] else p["opp"], p["opp"] if p["home"] else p["team"]), {})[norm(p["name"])] = p
+    proj_by_key = {}
+    opp_by_game_team = {}
+    if PROJECTIONS.exists():
+        proj = json.loads(PROJECTIONS.read_text(encoding="utf-8"))
+        ours_by_game = {}
+        for p in proj["players"]:
+            ours_by_game.setdefault((p["game_date"], p["team"] if p["home"] else p["opp"], p["opp"] if p["home"] else p["team"]), {})[norm(p["name"])] = p
+            proj_by_key[(p["game_date"], p["team"], p["name"])] = p
+            opp_by_game_team[(p["game_date"], p["team"])] = p["opp"]
+    else:
+        log(f"Note: {PROJECTIONS} not found; building roster lookup from {SCHEDULE_CSV} + {GAMES_CSV}")
+        ours_by_game, opp_by_game_team = build_ours_from_csv()
 
     events = api_fn("/sports/" + SPORT + "/events", None, key)
     if not isinstance(events, list):
@@ -294,12 +348,6 @@ def run(key, now=None, api_fn=None, refresh=False):
         requests += 1
         found = parse_odds(odds if isinstance(odds, dict) else {})
         if not found:
-            # the plan may not carry the extra markets; keep the project working with the two it did before
-            warnings.append(f"{away} at {home}: nothing for the full market list, retrying points + PRA only")
-            odds = api_fn(f"/sports/{SPORT}/events/{e['id']}/odds", {"markets": ",".join(CLASSIC), "bookmakers": ",".join(BOOKS)}, key)
-            requests += 1
-            found = parse_odds(odds if isinstance(odds, dict) else {})
-        if not found:
             warnings.append(f"{away} at {home}: no player lines posted yet ({describe(odds) if isinstance(odds, dict) else 'bad answer'})")
             continue
         games_matched += 1
@@ -342,8 +390,7 @@ def run(key, now=None, api_fn=None, refresh=False):
               "events_listed": len(events), "events_upcoming": len(upcoming), "games_with_lines": games_matched,
               "players_with_lines": len(players), "book_players_unmatched": len(set(unmatched)), "unmatched_examples": sorted(set(unmatched))[:15],
               "requests_this_run": requests, "games_reused_from_cache": games_cached, "requests_left_today": QUOTA["remaining"], "daily_limit": QUOTA["limit"]}
-    proj_by_key = {(p["game_date"], p["team"], p["name"]): p for p in proj["players"]}
-    health["history_rows_added"] = append_history(now, [out_players[k] for k in fresh_keys], proj_by_key)
+    health["history_rows_added"] = append_history(now, [out_players[k] for k in fresh_keys], proj_by_key, opp_by_game_team)
     health["markets_priced"] = {mk: sum(1 for p in players if p.get(mk, {}).get("m")) for mk in MARKET_KEYS}
     HEALTH.write_text(json.dumps(health, indent=2), encoding="utf-8")
     log(f"Lines for {len(players)} players in {games_matched} games ({requests} requests, {games_cached} games reused from cache; {QUOTA['remaining']} left today). Wrote {OUT}")

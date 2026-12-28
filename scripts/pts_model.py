@@ -21,6 +21,7 @@ Replaces the old 22-script, 7-market, parlay/spread/total codebase with one focu
 Usage:
   python3 scripts/pts_model.py --backtest
   python3 scripts/pts_model.py --predict
+  python3 scripts/pts_model.py --grade
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ import json
 import math
 import sys
 from collections import defaultdict, deque
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -41,6 +43,16 @@ LINES_CSV = DATA / "lines_history.csv"
 LINES_LATEST = DATA / "lines_latest.json"
 OUT_REPORT = DATA / "pts_backtest.json"
 OUT_PICKS = DATA / "pts_picks_latest.json"
+PICKS_LOG = DATA / "pts_picks_log.csv"
+OUT_GRADE = DATA / "pts_grade.json"
+
+LIVE_FEATS = ["logit_mkt", "f_usg_trend"]
+LIVE_L2 = 50.0
+LIVE_MODEL_NAME = "Market + f_usg_trend"
+LOG_COLS = [
+    "logged_utc", "game_date", "team", "player", "line", "side",
+    "price", "book", "model_p", "mkt_p", "ev", "usg_trend", "model",
+]
 
 # Empirical Bayes constants for PTS per minute (fixed: old repo had K=0, a=0, c=0!)
 PRIOR_MIN_SEASON = 0.25   # weight on previous season minutes/pts
@@ -637,6 +649,7 @@ def run_backtest() -> int:
         ("10. Market + ALL features (L2=100)", all_residual_feats, 100.0),
         ("11. Market + ALL features (L2=500)", all_residual_feats, 500.0),
         ("12. Market + ALL features (L2=2000)", all_residual_feats, 2000.0),
+        ("13. Market + usg_trend (LIVE)", LIVE_FEATS, LIVE_L2),
     ]
 
     for label, feats, l2 in models:
@@ -703,6 +716,45 @@ def run_backtest() -> int:
     return 0
 
 
+def _to_iso_date(date_str: str) -> str:
+    s = (date_str or "").strip()
+    if "/" in s:
+        try:
+            return datetime.strptime(s, "%d/%m/%Y").strftime("%Y-%m-%d")
+        except ValueError:
+            return s
+    return s
+
+
+def _log_picks(qualified: list[dict], logged_utc: str) -> int:
+    """Append newly qualified picks to PICKS_LOG, keeping the first frozen pre-game pick per (game_date, team, norm(player))."""
+    seen: set[tuple[str, str, str]] = set()
+    exists = PICKS_LOG.exists()
+    if exists:
+        with open(PICKS_LOG, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                seen.add((r.get("game_date", ""), r.get("team", ""), norm(r.get("player", ""))))
+    added = 0
+    DATA.mkdir(exist_ok=True)
+    with open(PICKS_LOG, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if not exists:
+            w.writerow(LOG_COLS)
+        for r in qualified:
+            iso = _to_iso_date(r.get("date", ""))
+            key = (iso, r.get("team", ""), norm(r.get("player", "")))
+            if not iso or key in seen:
+                continue
+            seen.add(key)
+            w.writerow([
+                logged_utc, iso, r["team"], r["player"], r["line"], r["side"],
+                r["price"], r["book"], r["model_p"], r["mkt_p"], r["ev"],
+                r["usg_trend"], LIVE_MODEL_NAME,
+            ])
+            added += 1
+    return added
+
+
 def run_predict() -> int:
     """Score today's live PTS lines from data/lines_latest.json and print a Markdown table.
 
@@ -716,13 +768,13 @@ def run_predict() -> int:
         print("Not enough historical PTS rows to fit the model yet.")
         return 0
 
-    # Fit our best focused model: Market + old_logit + f_usg_trend (L2=100)
-    feats = ["logit_mkt", "f_old_logit", "f_usg_trend"]
+    # Fit clean live model: Market + f_usg_trend (no deleted-simulator placeholder)
+    feats = LIVE_FEATS
     xs_tr = [[1.0] + [r[f] for f in feats] for r in ds]
     ys_tr = [r["over_won"] for r in ds]
     means, stds = fit_standardizer(xs_tr)
     xs_tr_s = apply_standardizer(xs_tr, means, stds)
-    w = fit_logreg(xs_tr_s, ys_tr, l2=100.0)
+    w = fit_logreg(xs_tr_s, ys_tr, l2=LIVE_L2)
 
     # Load latest live lines
     if not LINES_LATEST.exists():
@@ -796,7 +848,7 @@ def run_predict() -> int:
         usg_szn = ((szn[2] + 0.44 * szn[3]) / szn[0]) if szn[0] >= 50 else usg_l5
         f_usg_trend = usg_l5 - usg_szn
 
-        x = [1.0, logit(fair_o), logit(fair_o), f_usg_trend]
+        x = [1.0, logit(fair_o), f_usg_trend]
         xs = apply_standardizer([x], means, stds)[0]
         p_over = sigmoid(sum(wi * xi for wi, xi in zip(w, xs)))
         p_under = 1.0 - p_over
@@ -822,13 +874,26 @@ def run_predict() -> int:
         })
 
     picks.sort(key=lambda r: -r["ev"])
-    top = [r for r in picks if r["ev"] >= 0.01][:15]
-    OUT_PICKS.write_text(json.dumps({"picks": picks, "top": top}, indent=2), encoding="utf-8")
+    qualified = [r for r in picks if r["ev"] >= 0.01]
+    top = qualified[:15]
+    now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    logged_new = _log_picks(qualified, now_utc)
+    OUT_PICKS.write_text(json.dumps({
+        "model": LIVE_MODEL_NAME,
+        "features": LIVE_FEATS,
+        "l2": LIVE_L2,
+        "weights": [round(wi, 5) for wi in w],
+        "trained_rows": len(ds),
+        "logged_new": logged_new,
+        "picks": picks,
+        "top": top,
+    }, indent=2), encoding="utf-8")
 
     md = [
         "## NBA Points Singles — Today's Top Edges",
         "",
-        f"Model: `Market + f_usg_trend` (L2=100, trained on {len(ds)} closing PTS lines). Shown: top **{len(top)}** plays with EV ≥ +1.0%.",
+        f"Model: `{LIVE_MODEL_NAME}` (L2={LIVE_L2:g}, trained on {len(ds)} closing PTS lines, weights={[round(wi, 3) for wi in w]}). "
+        f"Shown: top **{len(top)}** plays with EV ≥ +1.0% (newly logged: {logged_new}).",
         "",
     ]
     if not top:
@@ -852,11 +917,183 @@ def run_predict() -> int:
     return 0
 
 
+def run_grade() -> int:
+    """Grade logged picks in data/pts_picks_log.csv against final box scores and closing PTS lines."""
+    import os
+    if not PICKS_LOG.exists():
+        print(f"No {PICKS_LOG} yet; nothing to grade.")
+        OUT_GRADE.write_text(json.dumps({
+            "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "total": 0, "wins": 0, "losses": 0, "pushes": 0, "dnp": 0, "pending": 0,
+            "win_rate": None, "units": 0.0, "roi": None,
+            "avg_clv_same_line": None, "avg_line_move_in_favor": None, "picks": [],
+        }, indent=2), encoding="utf-8")
+        return 0
+
+    with open(PICKS_LOG, newline="", encoding="utf-8") as f:
+        logged = list(csv.DictReader(f))
+
+    # Box scores keyed by (game_date_et, team, norm(player))
+    box: dict[tuple[str, str, str], dict] = {}
+    if GAMES_CSV.exists():
+        with open(GAMES_CSV, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                key = (r.get("game_date_et", ""), r.get("team", ""), norm(r.get("player", "")))
+                try:
+                    mn = float(r.get("min") or 0)
+                except ValueError:
+                    mn = 0.0
+                try:
+                    pts = float(r.get("pts") or 0)
+                except ValueError:
+                    pts = 0.0
+                box[key] = {"dnp": r.get("dnp") == "1" or mn <= 0.0, "min": mn, "pts": pts}
+
+    closing = load_lines_pts() if LINES_CSV.exists() else {}
+
+    wins = losses = pushes = dnp_n = pending = 0
+    units = 0.0
+    clv_vals: list[float] = []
+    move_vals: list[float] = []
+    graded_rows: list[dict] = []
+
+    for r in logged:
+        gd = _to_iso_date(r.get("game_date", ""))
+        team = r.get("team", "")
+        player = r.get("player", "")
+        side = r.get("side", "").upper()
+        try:
+            line = float(r["line"])
+            price = float(r["price"])
+            pick_dec = dec(price)
+        except (KeyError, ValueError, TypeError):
+            continue
+
+        key = (gd, team, norm(player))
+        b = box.get(key)
+        cl = closing.get(key)
+
+        clv_same = None
+        line_move_favor = None
+        if cl is not None:
+            close_line = cl["line"]
+            line_move_favor = (close_line - line) if side == "OVER" else (line - close_line)
+            move_vals.append(line_move_favor)
+            if close_line == line:
+                fair_close = cl["fair_o"] if side == "OVER" else (1.0 - cl["fair_o"])
+                clv_same = fair_close * pick_dec - 1.0
+                clv_vals.append(clv_same)
+
+        actual_pts = None
+        profit = None
+        if b is None:
+            status = "PENDING"
+            pending += 1
+        elif b["dnp"]:
+            status = "DNP"
+            dnp_n += 1
+        else:
+            actual_pts = b["pts"]
+            if actual_pts == line:
+                status = "PUSH"
+                pushes += 1
+                profit = 0.0
+            elif (side == "OVER" and actual_pts > line) or (side == "UNDER" and actual_pts < line):
+                status = "WIN"
+                wins += 1
+                profit = pick_dec - 1.0
+                units += profit
+            else:
+                status = "LOSS"
+                losses += 1
+                profit = -1.0
+                units -= 1.0
+
+        graded_rows.append({
+            "game_date": gd,
+            "team": team,
+            "player": player,
+            "line": line,
+            "side": side,
+            "price": int(round(price)),
+            "book": r.get("book", ""),
+            "ev": float(r["ev"]) if r.get("ev") not in (None, "") else None,
+            "actual_pts": actual_pts,
+            "status": status,
+            "units": round(profit, 3) if profit is not None else None,
+            "close_line": cl["line"] if cl else None,
+            "clv_same_line": round(clv_same, 4) if clv_same is not None else None,
+            "line_move_in_favor": round(line_move_favor, 2) if line_move_favor is not None else None,
+        })
+
+    decided = wins + losses
+    graded_n = wins + losses + pushes
+    wr = round(wins / decided, 4) if decided else None
+    roi = round(units / graded_n, 4) if graded_n else None
+    avg_clv = round(sum(clv_vals) / len(clv_vals), 4) if clv_vals else None
+    avg_move = round(sum(move_vals) / len(move_vals), 3) if move_vals else None
+
+    report = {
+        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "total": len(graded_rows),
+        "wins": wins,
+        "losses": losses,
+        "pushes": pushes,
+        "dnp": dnp_n,
+        "pending": pending,
+        "win_rate": wr,
+        "units": round(units, 2),
+        "roi": roi,
+        "clv_samples": len(clv_vals),
+        "avg_clv_same_line": avg_clv,
+        "avg_line_move_in_favor": avg_move,
+        "picks": graded_rows,
+    }
+    OUT_GRADE.write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+    wr_s = f"{wr:.1%}" if wr is not None else "—"
+    roi_s = f"{roi:+.2%}" if roi is not None else "—"
+    clv_s = f"{avg_clv:+.2%}" if avg_clv is not None else "—"
+    move_s = f"{avg_move:+.2f}" if avg_move is not None else "—"
+    md = [
+        "",
+        "## PTS Singles — Running Grade & CLV Tracker",
+        "",
+        "| Record (W-L-P) | DNP | Pending | Win Rate | Units | ROI | Avg CLV (same line) | Avg Line Move |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        f"| {wins}-{losses}-{pushes} | {dnp_n} | {pending} | {wr_s} | {units:+.2f}u | {roi_s} | {clv_s} | {move_s} |",
+        "",
+    ]
+    recent = graded_rows[-15:]
+    if recent:
+        md.append("| Date | Player | Team | Pick | Price | Actual | Status | Close | CLV |")
+        md.append("|---|---|---|---:|---:|---:|---|---:|---:|")
+        for g in reversed(recent):
+            act_s = f"{g['actual_pts']:g}" if g["actual_pts"] is not None else "—"
+            cl_s = f"{g['close_line']:g}" if g["close_line"] is not None else "—"
+            c_s = f"{g['clv_same_line']:+.2%}" if g["clv_same_line"] is not None else "—"
+            md.append(
+                f"| {g['game_date']} | {g['player']} | {g['team']} | {g['side']} {g['line']:g} | "
+                f"{g['price']:+d} | {act_s} | {g['status']} | {cl_s} | {c_s} |"
+            )
+    text = "\n".join(md) + "\n"
+    print(text)
+
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as sf:
+            sf.write(text)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--backtest", action="store_true", help="run strict walk-forward PTS backtest")
     ap.add_argument("--predict", action="store_true", help="score live PTS lines and write Actions Summary")
+    ap.add_argument("--grade", action="store_true", help="grade logged PTS picks and compute CLV")
     args = ap.parse_args()
+    if args.grade:
+        return run_grade()
     if args.predict:
         return run_predict()
     return run_backtest()

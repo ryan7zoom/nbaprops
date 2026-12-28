@@ -42,6 +42,9 @@ jobs:
       - name: Predict PTS singles and write Actions Summary
         if: always()
         run: python scripts/pts_model.py --predict
+      - name: Grade logged PTS picks and append CLV summary
+        if: always()
+        run: python scripts/pts_model.py --grade
       - name: Commit data
         if: always()
         run: |
