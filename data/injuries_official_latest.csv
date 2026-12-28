@@ -1,16 +1,16 @@
 report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_norm,status,reason,file,norm_v
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,NO,"Dia,Malik",malik dia,Out,GLeague-Two-Way,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,NO,"Johnson,AJ",aj johnson,Out,GLeague-OnAssignment,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,NO,"PierreJr.,Jaron",jaron pierre,Out,GLeague-Two-Way,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,NO,"Reese,Julian",julian reese,Out,GLeague-Two-Way,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,TOR,"Barnes,Scottie",scottie barnes,Out,Injury/Illness-RightKneeStrain,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,TOR,"Battle,Jamison",jamison battle,Questionable,Injury/Illness-LeftAnkleSprain,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,TOR,"Jackson-Davis,Trayce",trayce jackson davis,Out,Injury/Illness-LeftAnkleSprain,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,TOR,"Key,Tyreke",tyreke key,Out,GLeague-Two-Way,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,19:30,NO@TOR,TOR,"Leonard,Kawhi",kawhi leonard,Out,Injury/Illness-LeftKneeSurgery,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,20:00,CLE@BOS,BOS,"CenacJr.,Christopher",christopher cenac,Questionable,GLeague-OnAssignment,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,20:00,CLE@BOS,BOS,"Mitchell,Dillon",dillon mitchell,Questionable,GLeague-Two-Way,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,20:00,CLE@BOS,BOS,"Williams,Amari",amari williams,Questionable,GLeague-Two-Way,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,21:00,GS@PHX,PHX,"Brooks,Dillon",dillon brooks,Out,Injury/Illness-LeftKneeTendon,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,21:00,GS@PHX,PHX,"Peat,Koa",koa peat,Out,Strain Injury/Illness-LeftAnkleBoney Edema,2026-12-28_02_30AM,2
-2026-12-28T02:30-05:00,2026-12-28T07:30+00:00,2026-12-28,21:00,GS@PHX,PHX,"Williams,Mark",mark williams,Out,Injury/Illness-LeftShoulderSurgery,2026-12-28_02_30AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,NO,"Dia,Malik",malik dia,Out,GLeague-Two-Way,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,NO,"Johnson,AJ",aj johnson,Out,GLeague-OnAssignment,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,NO,"PierreJr.,Jaron",jaron pierre,Out,GLeague-Two-Way,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,NO,"Reese,Julian",julian reese,Out,GLeague-Two-Way,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,TOR,"Barnes,Scottie",scottie barnes,Out,Injury/Illness-RightKneeStrain,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,TOR,"Battle,Jamison",jamison battle,Questionable,Injury/Illness-LeftAnkleSprain,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,TOR,"Jackson-Davis,Trayce",trayce jackson davis,Out,Injury/Illness-LeftAnkleSprain,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,TOR,"Key,Tyreke",tyreke key,Out,GLeague-Two-Way,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,19:30,NO@TOR,TOR,"Leonard,Kawhi",kawhi leonard,Out,Injury/Illness-LeftKneeSurgery,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,20:00,CLE@BOS,BOS,"CenacJr.,Christopher",christopher cenac,Questionable,GLeague-OnAssignment,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,20:00,CLE@BOS,BOS,"Mitchell,Dillon",dillon mitchell,Questionable,GLeague-Two-Way,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,20:00,CLE@BOS,BOS,"Williams,Amari",amari williams,Questionable,GLeague-Two-Way,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,21:00,GS@PHX,PHX,"Brooks,Dillon",dillon brooks,Out,Injury/Illness-LeftKneeTendon,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,21:00,GS@PHX,PHX,"Peat,Koa",koa peat,Out,Strain Injury/Illness-LeftAnkleBoney Edema,2026-12-28_05_00AM,2
+2026-12-28T05:00-05:00,2026-12-28T10:00+00:00,2026-12-28,21:00,GS@PHX,PHX,"Williams,Mark",mark williams,Out,Injury/Illness-LeftShoulderSurgery,2026-12-28_05_00AM,2

@@ -1,5 +1,5 @@
 {
-  "run": "28/12/2026 15:43 GMT+8",
+  "run": "28/12/2026 18:04 GMT+8",
   "ok": true,
   "errors": [],
   "warnings": [
@@ -17,17 +17,17 @@
   "events_listed": 59,
   "events_upcoming": 13,
   "games_with_lines": 4,
-  "players_with_lines": 48,
+  "players_with_lines": 52,
   "book_players_unmatched": 1,
   "unmatched_examples": [
     "cam johnson"
   ],
   "requests_this_run": 14,
   "games_reused_from_cache": 0,
-  "requests_left_today": 972,
+  "requests_left_today": 958,
   "daily_limit": 1000,
-  "history_rows_added": 62,
+  "history_rows_added": 103,
   "markets_priced": {
-    "pts": 48
+    "pts": 52
   }
 }

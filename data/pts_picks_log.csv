@@ -27,3 +27,11 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-28T07:43:45Z,2026-12-28,BOS,Jayson Tatum,27.5,UNDER,-120,fanduel,0.5562,0.5112,0.0197,0.1056,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-28T07:43:45Z,2026-12-28,NO,Derik Queen,8.5,UNDER,-112,fanduel,0.5416,0.5227,0.0253,-0.1157,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-28T07:43:45Z,2026-12-28,DEN,Nikola Jokic,23.5,UNDER,-102,fanduel,0.5121,0.4688,0.0141,-0.0563,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T10:04:06Z,2026-12-28,BOS,Baylor Scheierman,6.5,UNDER,-135,draftkings,0.6054,0.5459,0.0538,-0.0104,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T10:04:06Z,2026-12-28,CLE,Meleek Thomas,8.5,UNDER,-126,draftkings,0.6,0.5283,0.0763,0.031,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T10:04:06Z,2026-12-28,DEN,Cameron Johnson,11.5,UNDER,-119,draftkings,0.5607,0.5136,0.0318,-0.0437,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T10:04:06Z,2026-12-28,PHX,Oso Ighodaro,5.5,UNDER,-112,fanduel,0.5405,0.5159,0.0231,-0.0417,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T10:04:06Z,2026-12-28,PHX,Khaman Maluach,8.5,UNDER,-102,fanduel,0.5153,0.4977,0.0204,-0.039,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T10:04:06Z,2026-12-28,PHX,Jordan Goodwin,7.5,UNDER,-102,fanduel,0.514,0.4785,0.0179,-0.0038,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T10:04:06Z,2026-12-28,PHX,Dejounte Murray,12.5,UNDER,102,fanduel,0.5065,0.4671,0.0232,0.0365,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T10:04:06Z,2026-12-28,CLE,Jarrett Allen,10.5,UNDER,102,fanduel,0.5042,0.4864,0.0185,0.0127,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
