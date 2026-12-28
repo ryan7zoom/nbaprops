@@ -1044,7 +1044,7 @@ def run_predict() -> int:
             "blowout_star": round(f_blowout_star, 1),
         })
 
-    picks.sort(key=lambda r: -r["ev"])
+    picks.sort(key=lambda r: (-r["model_p"], -r["ev"]))
     qualified = [r for r in picks if r["ev"] >= 0.01]
     top = qualified[:15]
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1061,22 +1061,23 @@ def run_predict() -> int:
     }, indent=2), encoding="utf-8")
 
     md = [
-        "## NBA Points Singles — Today's Top Edges",
-        "",
-        f"Model: `{LIVE_MODEL_NAME}` (L2={LIVE_L2:g}, trained on {len(ds)} closing PTS lines, weights={[round(wi, 3) for wi in w]}). "
-        f"Shown: top **{len(top)}** plays with EV ≥ +1.0% (newly logged: {logged_new}).",
+        "## Today's Top NBA Points Picks",
         "",
     ]
     if not top:
-        md.append("_No PTS singles cleared the +1.0% EV threshold on the current slate._")
+        md.append("_No high-value points picks met the minimum edge threshold on today's slate._")
     else:
-        md.append("| Player | Team | Line | Side | Price (Book) | Model P | Market P | EV | Usg L5-L20 | Miss PTS | Blow* |")
+        md.append(
+            "| Player | Team | Points Line | Bet | Odds (Book) | Our Win Chance | Sportsbook Chance | "
+            "Expected Profit | Recent Shot Load | Missing Teammate Pts | Lopsided Game (Starter) |"
+        )
         md.append("|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|")
         for r in top:
             px = f"{r['price']:+d}"
             md.append(
                 f"| {r['player']} | {r['team']} | {r['line']:g} | **{r['side']}** | {px} ({r['book']}) "
-                f"| {r['model_p']:.1%} | {r['mkt_p']:.1%} | {r['ev']:+.1%} | {r['usg_trend']:+.3f} | {r['missing_pts']:.1f} | {r['blowout_star']:.1f} |"
+                f"| {r['model_p']:.1%} | {r['mkt_p']:.1%} | {r['ev']:+.1%} | {r['usg_trend']:+.3f} "
+                f"| {r['missing_pts']:.1f} | {r['blowout_star']:.1f} |"
             )
     text = "\n".join(md) + "\n"
     print(text)
