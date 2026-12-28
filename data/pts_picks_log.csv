@@ -14,3 +14,16 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-28T06:02:02Z,2026-12-28,GS,Yaxel Lendeborg,18.5,UNDER,-110,fanduel,0.5383,0.4888,0.0277,-0.0215,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-28T06:02:02Z,2026-12-28,NO,Zion Williamson,21.5,UNDER,-113,draftkings,0.5408,0.5011,0.0194,-0.0373,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-28T06:02:02Z,2026-12-28,GS,Gui Santos,10.5,UNDER,-102,fanduel,0.5114,0.4688,0.0127,-0.0448,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,MIN,Jaden McDaniels,18.5,UNDER,-136,fanduel,0.6135,0.5421,0.0647,0.0443,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,MIN,Rudy Gobert,11.5,UNDER,-136,fanduel,0.6113,0.5421,0.0607,0.0362,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,DEN,Jamal Murray,26.5,UNDER,-130,fanduel,0.6092,0.5312,0.0778,0.0664,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,DEN,Rui Hachimura,13.5,UNDER,-138,fanduel,0.6033,0.5464,0.0405,-0.0073,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,CLE,Peyton Watson,10.5,UNDER,-130,fanduel,0.5888,0.5312,0.0417,-0.0186,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,BOS,Payton Pritchard,14.5,UNDER,-114,fanduel,0.5707,0.5,0.0713,0.0253,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,BOS,Mitchell Robinson,5.5,UNDER,-118,fanduel,0.5683,0.5067,0.0499,-0.0062,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,MIN,Ayo Dosunmu,18.5,UNDER,-125,fanduel,0.5663,0.5212,0.0194,-0.0502,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,DEN,Christian Braun,10.5,UNDER,-122,fanduel,0.5658,0.5157,0.0295,-0.0331,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,MIN,LaMelo Ball,21.5,UNDER,-114,fanduel,0.5643,0.5,0.0593,0.0157,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,BOS,Jayson Tatum,27.5,UNDER,-120,fanduel,0.5562,0.5112,0.0197,0.1056,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,NO,Derik Queen,8.5,UNDER,-112,fanduel,0.5416,0.5227,0.0253,-0.1157,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T07:43:45Z,2026-12-28,DEN,Nikola Jokic,23.5,UNDER,-102,fanduel,0.5121,0.4688,0.0141,-0.0563,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
