@@ -35,3 +35,8 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-28T10:04:06Z,2026-12-28,PHX,Jordan Goodwin,7.5,UNDER,-102,fanduel,0.514,0.4785,0.0179,-0.0038,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-28T10:04:06Z,2026-12-28,PHX,Dejounte Murray,12.5,UNDER,102,fanduel,0.5065,0.4671,0.0232,0.0365,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-28T10:04:06Z,2026-12-28,CLE,Jarrett Allen,10.5,UNDER,102,fanduel,0.5042,0.4864,0.0185,0.0127,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T23:42:24Z,2026-12-29,CHA,Dennis Schroder,11.5,UNDER,-136,fanduel,0.5845,0.5421,0.0143,0.0245,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T23:42:24Z,2026-12-29,ORL,Kevin Porter Jr.,9.5,UNDER,102,fanduel,0.5284,0.4579,0.0673,0.1643,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T23:42:24Z,2026-12-29,CHI,Tre Jones,11.5,UNDER,-108,fanduel,0.5254,0.4843,0.0119,0.0253,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T23:42:24Z,2026-12-29,CHA,Grayson Allen,14.5,UNDER,-104,fanduel,0.5167,0.4733,0.0134,0.0461,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-28T23:42:24Z,2026-12-29,CHI,Norman Powell,20.5,UNDER,-102,fanduel,0.5114,0.4688,0.0127,0.0518,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
