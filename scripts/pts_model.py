@@ -48,6 +48,8 @@ OUT_REPORT = DATA / "pts_backtest.json"
 OUT_PICKS = DATA / "pts_picks_latest.json"
 PICKS_LOG = DATA / "pts_picks_log.csv"
 OUT_GRADE = DATA / "pts_grade.json"
+DOCS_DIR = Path("docs")
+OUT_DOCS_DATA = DOCS_DIR / "data.json"
 
 LIVE_FEATS = ["logit_mkt", "f_usg_l5_l20", "f_missing_pts", "f_blowout_star"]
 LIVE_L2 = 50.0
@@ -868,37 +870,12 @@ def run_predict() -> int:
     from zoneinfo import ZoneInfo
     today_et = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     players = [p for p in all_players if _to_iso_date(p.get("d", "")) >= today_et]
-    if not players:
-        dates_found = sorted({_to_iso_date(p.get("d", "")) for p in all_players if p.get("d")})
-        latest_found = dates_found[-1] if dates_found else "none"
-        OUT_PICKS.write_text(json.dumps({
-            "model": LIVE_MODEL_NAME,
-            "features": LIVE_FEATS,
-            "l2": LIVE_L2,
-            "weights": [round(wi, 5) for wi in w],
-            "trained_rows": len(ds),
-            "stale_lines": True,
-            "today_et": today_et,
-            "latest_date_found": latest_found,
-            "logged_new": 0,
-            "picks": [],
-            "top": [],
-        }, indent=2), encoding="utf-8")
-        msg = (
-            "## NBA Points Singles — Waiting for Lines\n\n"
-            f"> ⚠️ **The lines haven't been posted yet.** No upcoming games (`>= {today_et}` ET) were found "
-            f"in `data/lines_latest.json` (most recent date found: `{latest_found}`).\n"
-            "> Previous-day lines were skipped so no stale picks were shown or logged. "
-            "Re-run **Pre-game PTS refresh** closer to tipoff once DraftKings/FanDuel post today's PTS lines.\n"
-        )
-        print(msg)
-        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-        if summary_path:
-            with open(summary_path, "a", encoding="utf-8") as sf:
-                sf.write(msg)
-        return 0
+    dates_found = sorted({_to_iso_date(p.get("d", "")) for p in all_players if p.get("d")})
+    latest_found = dates_found[-1] if dates_found else "none"
+    is_stale = not players
+    score_players = players if players else [p for p in all_players if _to_iso_date(p.get("d", "")) == latest_found]
 
-    # Build quick lookup for each player's latest usage trend, starter_l5, season-avg PTS, and rolling team margins
+    # Build quick lookup for each player's latest usage trend, starter_l5, season-avg PTS, rolling team margins, and game logs
     inj_out = load_injuries_out(include_latest=True)
     opp_map: dict[tuple[str, str], str] = {}
     if SCHEDULE_CSV.exists():
@@ -920,9 +897,24 @@ def run_predict() -> int:
                     if aw and hm:
                         opp_map.setdefault((gd, aw), hm)
                         opp_map.setdefault((gd, hm), aw)
+    if LINES_CSV.exists():
+        with open(LINES_CSV, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                gd = (r.get("game_date") or "").strip()
+                tm = (r.get("team") or "").strip()
+                op = (r.get("opp") or "").strip()
+                if gd and tm and op:
+                    opp_map.setdefault((gd, tm), op)
+
+    def _safe_int(val: object) -> int:
+        try:
+            return int(round(float(val or 0)))
+        except (ValueError, TypeError):
+            return 0
 
     p_hist = defaultdict(lambda: deque(maxlen=25))
     p_szn = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0, 0.0])  # games, min, pts, fga, fta
+    p_logs: dict[str, list[dict]] = defaultdict(list)
     team_margin_hist = defaultdict(lambda: deque(maxlen=15))
     by_game_pts: dict[tuple[str, str, str], float] = defaultdict(float)  # (date, team, opp) -> pts
     latest_sy = None
@@ -940,17 +932,35 @@ def run_predict() -> int:
             except ValueError:
                 continue
             pn = norm(r["player"])
+            gd = (r.get("game_date_et") or "").strip()
+            sy = r["season_year"]
             st = 1.0 if r.get("starter") == "1" else 0.0
             p_hist[pn].append((mn, fga, fta, st))
-            s = p_szn[(pn, r["season_year"])]
+            p_logs[pn].append({
+                "date": gd,
+                "season_year": sy,
+                "opp": (r.get("opp") or "").strip(),
+                "home": r.get("home") == "1",
+                "min": round(mn, 1),
+                "pts": _safe_int(pts),
+                "reb": _safe_int(r.get("reb")),
+                "ast": _safe_int(r.get("ast")),
+                "fgm": _safe_int(r.get("fgm")),
+                "fga": _safe_int(fga),
+                "tpm": _safe_int(r.get("tpm")),
+                "tpa": _safe_int(r.get("tpa")),
+                "ftm": _safe_int(r.get("ftm")),
+                "fta": _safe_int(fta),
+            })
+            s = p_szn[(pn, sy)]
             s[0] += 1.0
             s[1] += mn
             s[2] += pts
             s[3] += fga
             s[4] += fta
-            by_game_pts[(r["game_date_et"], r["team"], r["opp"])] += pts
-            if latest_sy is None or r["season_year"] > latest_sy:
-                latest_sy = r["season_year"]
+            by_game_pts[(gd, r["team"], r["opp"])] += pts
+            if latest_sy is None or sy > latest_sy:
+                latest_sy = sy
 
     for (gd, tm, op), pts in sorted(by_game_pts.items()):
         if pts >= 70:
@@ -958,7 +968,7 @@ def run_predict() -> int:
             team_margin_hist[tm].append(pts - opp_pts)
 
     picks = []
-    for p in players:
+    for p in score_players:
         pts_block = p.get("pts")
         if not isinstance(pts_block, dict):
             continue
@@ -1027,8 +1037,21 @@ def run_predict() -> int:
         else:
             side, price, book, prob, ev = "UNDER", best_u[3], best_u[0], p_under, ev_u
 
+        # Strictly prior game logs for Last 5 & current-season H2H vs opponent
+        prior_logs = [g for g in p_logs.get(pn, []) if g["date"] < iso_date]
+        last5_games = [
+            {k: v for k, v in g.items() if k != "season_year"}
+            for g in prior_logs[-5:]
+        ][::-1]  # newest first
+        h2h_match = next(
+            (g for g in reversed(prior_logs) if g["season_year"] == latest_sy and opp and g["opp"] == opp),
+            None,
+        )
+        h2h_season = {k: v for k, v in h2h_match.items() if k != "season_year"} if h2h_match else None
+
         picks.append({
             "date": p.get("d", ""),
+            "iso_date": iso_date,
             "player": p.get("n", ""),
             "team": team,
             "opp": opp,
@@ -1042,12 +1065,55 @@ def run_predict() -> int:
             "usg_trend": round(f_usg_l5_l20, 4),
             "missing_pts": round(missing_pts, 1),
             "blowout_star": round(f_blowout_star, 1),
+            "last5": last5_games,
+            "h2h_season": h2h_season,
         })
 
     picks.sort(key=lambda r: (-r["model_p"], -r["ev"]))
     qualified = [r for r in picks if r["ev"] >= 0.01]
     top = qualified[:15]
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Always write docs/data.json so the GitHub Pages web app stays populated & fresh
+    DOCS_DIR.mkdir(exist_ok=True)
+    OUT_DOCS_DATA.write_text(json.dumps({
+        "updated_utc": now_utc,
+        "today_et": today_et,
+        "slate_date": latest_found if is_stale else (top[0]["iso_date"] if top else today_et),
+        "stale_lines": is_stale,
+        "latest_date_found": latest_found,
+        "picks": top,
+    }, indent=2), encoding="utf-8")
+
+    # Never log stale previous-day lines into live picks log
+    if is_stale:
+        OUT_PICKS.write_text(json.dumps({
+            "model": LIVE_MODEL_NAME,
+            "features": LIVE_FEATS,
+            "l2": LIVE_L2,
+            "weights": [round(wi, 5) for wi in w],
+            "trained_rows": len(ds),
+            "stale_lines": True,
+            "today_et": today_et,
+            "latest_date_found": latest_found,
+            "logged_new": 0,
+            "picks": [],
+            "top": [],
+        }, indent=2), encoding="utf-8")
+        msg = (
+            "## NBA Points Singles — Waiting for Lines\n\n"
+            f"> ⚠️ **The lines haven't been posted yet.** No upcoming games (`>= {today_et}` ET) were found "
+            f"in `data/lines_latest.json` (most recent date found: `{latest_found}`).\n"
+            "> Previous-day lines were skipped so no stale picks were shown or logged. "
+            "Re-run **Pre-game PTS refresh** closer to tipoff once DraftKings/FanDuel post today's PTS lines.\n"
+        )
+        print(msg)
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as sf:
+                sf.write(msg)
+        return 0
+
     logged_new = _log_picks(qualified, now_utc)
     OUT_PICKS.write_text(json.dumps({
         "model": LIVE_MODEL_NAME,

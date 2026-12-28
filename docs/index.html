@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NBA Points Picks — Daily Value Bets</title>
+  <meta name="description" content="Clean, easy-to-read daily NBA points player prop picks ranked by win probability, with recent 5-game form and this season's head-to-head matchup stats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #f2f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f6f8fc;
+      --surface-tonal: #eef3fa;
+      --outline: #e2e8f0;
+      --outline-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #0b57d0;
+      --primary-soft: #e8f0fe;
+      --primary-ink: #0842a0;
+
+      --over-bg: #e6f4ea;
+      --over-ink: #137333;
+      --over-bar: #1e8e3e;
+
+      --under-bg: #e8f0fe;
+      --under-ink: #1967d2;
+      --under-bar: #1a73e8;
+
+      --miss-bg: #fce8e6;
+      --miss-ink: #c5221f;
+      --miss-bar: #e06c65;
+
+      --warn-bg: #fef7e0;
+      --warn-ink: #8a5300;
+      --warn-border: #f7d98b;
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 18px 36px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 60% 45% at 8% 0%, rgba(186, 218, 255, 0.55), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 92% 6%, rgba(182, 235, 219, 0.45), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 50% 100%, rgba(254, 235, 200, 0.32), transparent 70%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Header */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-top: 6px;
+    }
+
+    .updated-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .updated-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--over-bar);
+      flex-shrink: 0;
+    }
+
+    .updated-dot.stale {
+      background: #d97706;
+    }
+
+    /* Notice Banner */
+    .notice {
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice.show {
+      display: flex;
+    }
+
+    .notice strong {
+      font-weight: 700;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--outline-strong);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn:hover {
+      background: #ffffff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(11, 87, 208, 0.25);
+    }
+
+    .chip-btn.ghost {
+      border-color: transparent;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+    }
+
+    .chip-btn.ghost:hover {
+      background: #d8e5fd;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 280px;
+      min-width: 200px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: 1px solid var(--outline-strong);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 14px 9px 38px;
+      border-radius: var(--radius-pill);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    /* Picks List */
+    .picks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pick-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pick-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .player-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rank-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: var(--surface-tonal);
+      color: var(--primary-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .matchup-line {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .bet-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.01em;
+    }
+
+    .bet-pill.over {
+      background: var(--over-bg);
+      color: var(--over-ink);
+    }
+
+    .bet-pill.under {
+      background: var(--under-bg);
+      color: var(--under-ink);
+    }
+
+    .odds-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--outline);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      text-transform: capitalize;
+    }
+
+    /* Probability Boxes */
+    .prob-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .prob-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+    }
+
+    .prob-box.highlight {
+      background: var(--primary-soft);
+    }
+
+    .prob-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .prob-box.highlight .prob-label {
+      color: var(--primary-ink);
+    }
+
+    .prob-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .prob-box.highlight .prob-num {
+      color: var(--primary-ink);
+    }
+
+    .prob-num.pos {
+      color: var(--over-ink);
+    }
+
+    /* Meter Bar */
+    .meter-wrap {
+      margin-bottom: 16px;
+    }
+
+    .meter-track {
+      position: relative;
+      height: 10px;
+      background: #e6ecf5;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.5s ease;
+    }
+
+    .meter-fill.over {
+      background: var(--over-bar);
+    }
+
+    .meter-fill.under {
+      background: var(--under-bar);
+    }
+
+    .meter-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #0f172a;
+      border-radius: 2px;
+      opacity: 0.55;
+    }
+
+    .meter-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* Plain-English Context Chips */
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ctx-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--outline);
+      border-radius: 14px;
+      padding: 10px 13px;
+    }
+
+    .ctx-title {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .ctx-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .ctx-desc {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    /* Expand Button */
+    .details-toggle {
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--outline);
+      background: var(--surface-soft);
+      color: var(--primary-ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.16s ease;
+    }
+
+    .details-toggle:hover {
+      background: var(--primary-soft);
+    }
+
+    .chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.8rem;
+    }
+
+    .pick-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Expanded Form & H2H Panel */
+    .details-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--outline);
+      gap: 18px;
+    }
+
+    .pick-card.open .details-panel {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+    }
+
+    .section-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Last 5 Bar Chart */
+    .bar-chart {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 120px;
+      padding-top: 22px;
+      margin-bottom: 12px;
+    }
+
+    .line-ref {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 2px dashed rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .line-ref span {
+      position: absolute;
+      right: 0;
+      top: -18px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: rgba(246, 248, 252, 0.92);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .bar-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .bar-rect {
+      width: 100%;
+      max-width: 44px;
+      border-radius: 10px 10px 4px 4px;
+      min-height: 8px;
+      transition: height 0.35s ease;
+    }
+
+    .bar-rect.hit {
+      background: var(--over-bar);
+    }
+
+    .bar-rect.miss {
+      background: var(--miss-bar);
+    }
+
+    /* Last 5 Rows */
+    .game-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .game-row {
+      display: grid;
+      grid-template-columns: 74px 72px 58px 1fr;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .game-date {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .game-opp {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .game-pts {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .game-pts.hit {
+      background: var(--over-bg);
+      color: var(--over-ink);
+    }
+
+    .game-pts.miss {
+      background: var(--miss-bg);
+      color: var(--miss-ink);
+    }
+
+    .game-extra {
+      color: var(--text-secondary);
+      text-align: right;
+      font-size: 0.76rem;
+    }
+
+    /* H2H Card */
+    .h2h-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--outline);
+    }
+
+    .h2h-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .h2h-pts {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .h2h-pts small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .h2h-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .h2h-badge.hit {
+      background: var(--over-bg);
+      color: var(--over-ink);
+    }
+
+    .h2h-badge.miss {
+      background: var(--miss-bg);
+      color: var(--miss-ink);
+    }
+
+    .h2h-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .h2h-stat {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .h2h-stat-k {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .h2h-stat-v {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+
+    .h2h-empty {
+      background: #ffffff;
+      border: 1px dashed var(--outline-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-card);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 34px;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid,
+      .prob-grid,
+      .context-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pick-card.open .details-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .game-row {
+        grid-template-columns: 64px 62px 54px 1fr;
+        font-size: 0.75rem;
+      }
+
+      .search-box {
+        max-width: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <h1>NBA Points Picks</h1>
+        <p>Highest-probability value bets, ranked from strongest chance to hit.</p>
+      </div>
+      <div class="updated-chip" id="updatedChip">
+        <span class="updated-dot" id="updatedDot"></span>
+        <span id="updatedText">Loading picks…</span>
+      </div>
+    </header>
+
+    <div class="notice" id="staleBanner" role="status">
+      <span style="font-size:1.1rem;line-height:1.2;">⏳</span>
+      <div id="staleText"></div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Value Picks</div>
+        <div class="kpi-value tabular" id="kpiCount">—</div>
+        <div class="kpi-sub" id="kpiSlate">Loading slate…</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Highest Win Chance</div>
+        <div class="kpi-value tabular" id="kpiTopProb">—</div>
+        <div class="kpi-sub" id="kpiTopPlayer">Ranked top pick</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Expected Profit</div>
+        <div class="kpi-value tabular" id="kpiAvgEv">—</div>
+        <div class="kpi-sub">Across displayed picks</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <div class="chip-group">
+        <button class="chip-btn active" data-side="ALL" id="filterAll">All Picks</button>
+        <button class="chip-btn" data-side="OVER" id="filterOver">Over</button>
+        <button class="chip-btn" data-side="UNDER" id="filterUnder">Under</button>
+        <button class="chip-btn ghost" id="toggleAllBtn">Expand All</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="searchInput" placeholder="Search player or team…" aria-label="Search player or team">
+      </div>
+    </section>
+
+    <section class="picks-list" id="picksList" aria-live="polite">
+      <div class="empty-state">Loading today's picks…</div>
+    </section>
+
+    <footer>
+      Cards are sorted from highest Win Chance to lowest. Click any player card to inspect their last 5 games and this season's head-to-head matchup.
+    </footer>
+  </main>
+
+  <script>
+    const state = {
+      data: null,
+      side: 'ALL',
+      query: '',
+      expanded: new Set([0]),
+      allExpanded: false,
+    };
+
+    const fmtPct = (v) => (v == null ? '—' : `${(v * 100).toFixed(1)}%`);
+    const fmtSignedPct = (v) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}%`);
+    const fmtOdds = (v) => (v == null ? '—' : `${v > 0 ? '+' : ''}${v}`);
+    const fmtBook = (b) => {
+      const map = { draftkings: 'DraftKings', fanduel: 'FanDuel', betmgm: 'BetMGM', caesars: 'Caesars' };
+      return map[String(b || '').toLowerCase()] || (b || '');
+    };
+    const fmtShortDate = (iso) => {
+      if (!iso || iso.length < 10) return iso || '';
+      const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    };
+    const fmtUpdated = (utc) => {
+      if (!utc) return 'Just updated';
+      const dt = new Date(utc);
+      if (Number.isNaN(dt.getTime())) return utc;
+      return `Updated ${dt.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
+    };
+
+    function shotLoadDesc(v) {
+      if (v > 0.025) return 'Shooting much more lately';
+      if (v > 0.005) return 'Shooting slightly more lately';
+      if (v < -0.025) return 'Shooting much less lately';
+      if (v < -0.005) return 'Shooting slightly less lately';
+      return 'Steady recent shot load';
+    }
+
+    function missingDesc(v) {
+      if (v >= 35) return 'Major injuries on roster';
+      if (v >= 18) return 'Key teammates out';
+      if (v >= 5) return 'Light teammate absences';
+      return 'Team mostly healthy';
+    }
+
+    function blowoutDesc(v) {
+      if (v >= 8) return 'Big mismatch for a starter';
+      if (v >= 3) return 'Moderate matchup gap';
+      if (v > 0) return 'Close projected game';
+      return 'Bench role or even game';
+    }
+
+    function renderLast5(last5, line) {
+      if (!last5 || !last5.length) {
+        return `<div class="section-box"><div class="section-title">Last 5 Games</div><div class="h2h-empty" style="margin-top:10px;">No recent games available.</div></div>`;
+      }
+      const avg = last5.reduce((s, g) => s + g.pts, 0) / last5.length;
+      const hits = last5.filter((g) => g.pts > line).length;
+      const maxPts = Math.max(line * 1.25, ...last5.map((g) => g.pts), 10);
+      const lineBottom = Math.min(92, Math.max(8, (line / maxPts) * 100));
+
+      // Display chart oldest -> newest left to right for natural reading
+      const chartGames = [...last5].reverse();
+      const bars = chartGames.map((g) => {
+        const pct = Math.max(6, Math.min(100, (g.pts / maxPts) * 100));
+        const cls = g.pts > line ? 'hit' : 'miss';
+        return `
+          <div class="bar-col" title="${fmtShortDate(g.date)} ${g.home ? 'vs' : '@'} ${g.opp}: ${g.pts} pts">
+            <div class="bar-val tabular">${g.pts}</div>
+            <div class="bar-rect ${cls}" style="height:${pct.toFixed(1)}%"></div>
+          </div>`;
+      }).join('');
+
+      const rows = last5.map((g) => {
+        const cls = g.pts > line ? 'hit' : 'miss';
+        const loc = g.home ? 'vs' : '@';
+        return `
+          <div class="game-row">
+            <span class="game-date">${fmtShortDate(g.date)}</span>
+            <span class="game-opp">${loc} ${g.opp || '—'}</span>
+            <span class="game-pts tabular ${cls}">${g.pts} pts</span>
+            <span class="game-extra tabular">${Math.round(g.min)}m · ${g.reb}r · ${g.ast}a · ${g.fgm}/${g.fga} FG</span>
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="section-box">
+          <div class="section-head">
+            <div class="section-title">Last ${last5.length} Games</div>
+            <div class="section-meta tabular">Avg ${avg.toFixed(1)} pts · ${hits}/${last5.length} Over ${line}</div>
+          </div>
+          <div class="bar-chart">
+            <div class="line-ref" style="bottom:${lineBottom.toFixed(1)}%"><span>Line ${line}</span></div>
+            ${bars}
+          </div>
+          <div class="game-rows">${rows}</div>
+        </div>`;
+    }
+
+    function renderH2H(h2h, opp, line) {
+      const oppLabel = opp || 'Opponent';
+      if (!h2h) {
+        return `
+          <div class="section-box">
+            <div class="section-head">
+              <div class="section-title">Last Meeting vs ${oppLabel}</div>
+              <div class="section-meta">This Season</div>
+            </div>
+            <div class="h2h-empty">First meeting against <strong>${oppLabel}</strong> this season — no prior box score yet.</div>
+          </div>`;
+      }
+      const isOver = h2h.pts > line;
+      const loc = h2h.home ? 'vs' : 'at';
+      return `
+        <div class="section-box">
+          <div class="section-head">
+            <div class="section-title">Last Meeting vs ${oppLabel}</div>
+            <div class="section-meta">This Season · ${fmtShortDate(h2h.date)} (${loc} ${h2h.opp})</div>
+          </div>
+          <div class="h2h-card">
+            <div class="h2h-top">
+              <div class="h2h-pts tabular">${h2h.pts}<small>points scored</small></div>
+              <span class="h2h-badge ${isOver ? 'hit' : 'miss'}">${isOver ? 'OVER' : 'UNDER'} ${line}</span>
+            </div>
+            <div class="h2h-stats">
+              <div class="h2h-stat">
+                <div class="h2h-stat-k">Minutes</div>
+                <div class="h2h-stat-v tabular">${Math.round(h2h.min)}</div>
+              </div>
+              <div class="h2h-stat">
+                <div class="h2h-stat-k">Rebounds</div>
+                <div class="h2h-stat-v tabular">${h2h.reb}</div>
+              </div>
+              <div class="h2h-stat">
+                <div class="h2h-stat-k">Assists</div>
+                <div class="h2h-stat-v tabular">${h2h.ast}</div>
+              </div>
+              <div class="h2h-stat">
+                <div class="h2h-stat-k">Field Goals</div>
+                <div class="h2h-stat-v tabular">${h2h.fgm}/${h2h.fga}</div>
+              </div>
+              <div class="h2h-stat">
+                <div class="h2h-stat-k">3-Pointers</div>
+                <div class="h2h-stat-v tabular">${h2h.tpm}/${h2h.tpa}</div>
+              </div>
+              <div class="h2h-stat">
+                <div class="h2h-stat-k">Free Throws</div>
+                <div class="h2h-stat-v tabular">${h2h.ftm}/${h2h.fta}</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      const data = state.data;
+      if (!data) return;
+
+      const q = state.query.trim().toLowerCase();
+      const filtered = (data.picks || []).filter((p) => {
+        if (state.side !== 'ALL' && p.side !== state.side) return false;
+        if (q) {
+          const hay = `${p.player} ${p.team} ${p.opp}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // Header & stale notice
+      const dot = document.getElementById('updatedDot');
+      const updatedText = document.getElementById('updatedText');
+      const staleBanner = document.getElementById('staleBanner');
+      const staleText = document.getElementById('staleText');
+
+      dot.classList.toggle('stale', Boolean(data.stale_lines));
+      updatedText.textContent = fmtUpdated(data.updated_utc);
+
+      if (data.stale_lines) {
+        staleBanner.classList.add('show');
+        staleText.innerHTML = `<strong>Waiting for today's lines (${fmtShortDate(data.today_et)}).</strong> Showing picks from the most recent posted slate (<strong>${fmtShortDate(data.slate_date)}</strong>) so you can still review the layout and stats. Fresh picks update automatically once sportsbooks post today's lines.`;
+      } else {
+        staleBanner.classList.remove('show');
+      }
+
+      // KPIs
+      document.getElementById('kpiCount').textContent = filtered.length;
+      document.getElementById('kpiSlate').textContent = data.slate_date ? `Slate: ${fmtShortDate(data.slate_date)}` : 'Today\'s slate';
+      if (filtered.length) {
+        const best = filtered[0];
+        const avgEv = filtered.reduce((s, p) => s + p.ev, 0) / filtered.length;
+        document.getElementById('kpiTopProb').textContent = fmtPct(best.model_p);
+        document.getElementById('kpiTopPlayer').textContent = `${best.player} · ${best.side} ${best.line}`;
+        document.getElementById('kpiAvgEv').textContent = fmtSignedPct(avgEv);
+      } else {
+        document.getElementById('kpiTopProb').textContent = '—';
+        document.getElementById('kpiTopPlayer').textContent = 'No matches';
+        document.getElementById('kpiAvgEv').textContent = '—';
+      }
+
+      const list = document.getElementById('picksList');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">No picks match your current filter.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((p, idx) => {
+        const isOver = p.side === 'OVER';
+        const isOpen = state.allExpanded || state.expanded.has(idx);
+        const matchLabel = p.opp ? `${p.team} vs ${p.opp}` : p.team;
+        const fillW = Math.min(100, Math.max(0, p.model_p * 100));
+        const mktW = Math.min(100, Math.max(0, p.mkt_p * 100));
+
+        return `
+          <article class="pick-card ${isOpen ? 'open' : ''}" data-idx="${idx}">
+            <div class="card-top">
+              <div class="player-meta">
+                <div class="rank-badge tabular">#${idx + 1}</div>
+                <div>
+                  <div class="player-name">${p.player}</div>
+                  <div class="matchup-line">${matchLabel} · ${fmtShortDate(p.iso_date || p.date)}</div>
+                </div>
+              </div>
+              <div class="bet-wrap">
+                <span class="bet-pill ${isOver ? 'over' : 'under'}">${p.side} ${p.line} PTS</span>
+                <span class="odds-pill tabular">${fmtOdds(p.price)} · ${fmtBook(p.book)}</span>
+              </div>
+            </div>
+
+            <div class="prob-grid">
+              <div class="prob-box highlight">
+                <div class="prob-label">Our Win Chance</div>
+                <div class="prob-num tabular">${fmtPct(p.model_p)}</div>
+              </div>
+              <div class="prob-box">
+                <div class="prob-label">Sportsbook Chance</div>
+                <div class="prob-num tabular">${fmtPct(p.mkt_p)}</div>
+              </div>
+              <div class="prob-box">
+                <div class="prob-label">Expected Profit</div>
+                <div class="prob-num tabular pos">${fmtSignedPct(p.ev)}</div>
+              </div>
+            </div>
+
+            <div class="meter-wrap">
+              <div class="meter-track">
+                <div class="meter-fill ${isOver ? 'over' : 'under'}" style="width:${fillW.toFixed(1)}%"></div>
+                <div class="meter-marker" style="left:${mktW.toFixed(1)}%" title="Sportsbook Chance: ${fmtPct(p.mkt_p)}"></div>
+              </div>
+              <div class="meter-legend">
+                <span>Our Win Chance (${fmtPct(p.model_p)})</span>
+                <span>Line marker = Sportsbook (${fmtPct(p.mkt_p)})</span>
+              </div>
+            </div>
+
+            <div class="context-grid">
+              <div class="ctx-chip">
+                <div class="ctx-title">Recent Shot Load</div>
+                <div class="ctx-val tabular">${p.usg_trend >= 0 ? '+' : ''}${p.usg_trend.toFixed(3)}</div>
+                <div class="ctx-desc">${shotLoadDesc(p.usg_trend)}</div>
+              </div>
+              <div class="ctx-chip">
+                <div class="ctx-title">Missing Teammate Pts</div>
+                <div class="ctx-val tabular">${p.missing_pts.toFixed(1)} pts out</div>
+                <div class="ctx-desc">${missingDesc(p.missing_pts)}</div>
+              </div>
+              <div class="ctx-chip">
+                <div class="ctx-title">Lopsided Game (Starter)</div>
+                <div class="ctx-val tabular">${p.blowout_star > 0 ? `${p.blowout_star.toFixed(1)} pt gap` : 'Even / Bench'}</div>
+                <div class="ctx-desc">${blowoutDesc(p.blowout_star)}</div>
+              </div>
+            </div>
+
+            <button type="button" class="details-toggle" data-toggle="${idx}">
+              <span>${isOpen ? 'Hide' : 'View'} Last 5 Games &amp; Head-to-Head vs ${p.opp || 'Opponent'}</span>
+              <span class="chevron" aria-hidden="true">▼</span>
+            </button>
+
+            <div class="details-panel">
+              ${renderLast5(p.last5, p.line)}
+              ${renderH2H(p.h2h_season, p.opp, p.line)}
+            </div>
+          </article>`;
+      }).join('');
+
+      list.querySelectorAll('[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-toggle'));
+          if (state.allExpanded) {
+            state.allExpanded = false;
+            state.expanded = new Set(filtered.map((_, k) => k).filter((k) => k !== i));
+            document.getElementById('toggleAllBtn').textContent = 'Expand All';
+          } else if (state.expanded.has(i)) {
+            state.expanded.delete(i);
+          } else {
+            state.expanded.add(i);
+          }
+          render();
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-side]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-side]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.side = btn.getAttribute('data-side');
+        render();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.getElementById('toggleAllBtn').addEventListener('click', (e) => {
+      state.allExpanded = !state.allExpanded;
+      e.target.textContent = state.allExpanded ? 'Collapse All' : 'Expand All';
+      if (!state.allExpanded) state.expanded = new Set([0]);
+      render();
+    });
+
+    fetch('data.json', { cache: 'no-store' })
+      .then((res) => {
+        if (!res.ok) throw new Error('Could not load data.json');
+        return res.json();
+      })
+      .then((json) => {
+        state.data = json;
+        render();
+      })
+      .catch(() => {
+        document.getElementById('updatedText').textContent = 'Unavailable';
+        document.getElementById('picksList').innerHTML = `<div class="empty-state">Could not load picks data yet. Run the Pre-game PTS refresh workflow to generate fresh picks.</div>`;
+      });
+  </script>
+</body>
+</html>
