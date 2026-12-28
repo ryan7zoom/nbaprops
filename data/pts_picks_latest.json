@@ -1,16 +1,18 @@
 {
-  "model": "Market + f_usg_l5_l20 + f_missing_pts",
+  "model": "Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star",
   "features": [
     "logit_mkt",
     "f_usg_l5_l20",
-    "f_missing_pts"
+    "f_missing_pts",
+    "f_blowout_star"
   ],
   "l2": 50.0,
   "weights": [
-    -0.08255,
-    0.08976,
-    -0.05829,
-    0.09202
+    -0.08262,
+    0.08975,
+    -0.06043,
+    0.09535,
+    0.0631
   ],
   "trained_rows": 4724,
   "stale_lines": true,

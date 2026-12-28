@@ -43,14 +43,15 @@ LINES_CSV = DATA / "lines_history.csv"
 LINES_LATEST = DATA / "lines_latest.json"
 INJ_OFFICIAL_HIST = DATA / "injuries_official_history.csv"
 INJ_OFFICIAL_LATEST = DATA / "injuries_official_latest.csv"
+SCHEDULE_CSV = DATA / "schedule.csv"
 OUT_REPORT = DATA / "pts_backtest.json"
 OUT_PICKS = DATA / "pts_picks_latest.json"
 PICKS_LOG = DATA / "pts_picks_log.csv"
 OUT_GRADE = DATA / "pts_grade.json"
 
-LIVE_FEATS = ["logit_mkt", "f_usg_l5_l20", "f_missing_pts"]
+LIVE_FEATS = ["logit_mkt", "f_usg_l5_l20", "f_missing_pts", "f_blowout_star"]
 LIVE_L2 = 50.0
-LIVE_MODEL_NAME = "Market + f_usg_l5_l20 + f_missing_pts"
+LIVE_MODEL_NAME = "Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star"
 LOG_COLS = [
     "logged_utc", "game_date", "team", "player", "line", "side",
     "price", "book", "model_p", "mkt_p", "ev", "usg_trend", "model",
@@ -377,6 +378,8 @@ def build_dataset(lines_map: dict[tuple[str, str, str], dict]) -> list[dict]:
     # Team pace proxy: rolling team pts scored/allowed per game
     team_pts_hist = defaultdict(lambda: deque(maxlen=15))
     opp_pts_hist = defaultdict(lambda: deque(maxlen=15))
+    # Rolling team scoring margin (pts_for - pts_against) over last 15 games (strictly prior)
+    team_margin_hist = defaultdict(lambda: deque(maxlen=15))
 
     cur_season: str | None = None
     dataset: list[dict] = []
@@ -517,6 +520,10 @@ def build_dataset(lines_map: dict[tuple[str, str, str], dict]) -> list[dict]:
             b2b = 1.0 if days_rest == 1 else 0.0
             home = 1.0 if r["home"] == "1" else 0.0
             starter_l5 = sum(x[7] for x in l5) / len(l5)
+            # Projected mismatch magnitude * starter probability (books over-discount starters in blowouts)
+            t_mgn = (sum(team_margin_hist[r["team"]]) / len(team_margin_hist[r["team"]])) if team_margin_hist[r["team"]] else 0.0
+            o_mgn = (sum(team_margin_hist[opp]) / len(team_margin_hist[opp])) if team_margin_hist[opp] else 0.0
+            f_blowout_star = abs(t_mgn - o_mgn) * starter_l5
 
             dataset.append({
                 "game_date": gdate,
@@ -549,6 +556,7 @@ def build_dataset(lines_map: dict[tuple[str, str, str], dict]) -> list[dict]:
                 "f_usg_trend": usg_l5 - usg_szn,
                 "f_usg_l5_l20": f_usg_l5_l20,
                 "f_missing_pts": missing_pts,
+                "f_blowout_star": f_blowout_star,
                 "f_ts_diff": ts_diff,
                 "f_opp_def": opp_def - 1.0,
                 "f_env": (opp_pa + team_pf - 226.0) / 10.0,
@@ -615,6 +623,8 @@ def build_dataset(lines_map: dict[tuple[str, str, str], dict]) -> list[dict]:
             if pts >= 70:
                 team_pts_hist[t].append(pts)
                 opp_pts_hist[o].append(pts)
+                opp_pts = team_totals_today.get((o, t), pts)
+                team_margin_hist[t].append(pts - opp_pts)
 
     return dataset
 
@@ -697,7 +707,7 @@ def run_backtest() -> int:
     # Walk-forward market-anchored models
     all_residual_feats = [
         "logit_mkt", "f_proj_diff", "f_l5_diff", "f_l10_diff", "f_ewma_diff", "f_szn_diff",
-        "f_min_trend", "f_usg_trend", "f_usg_l5_l20", "f_missing_pts", "f_ts_diff", "f_opp_def", "f_env",
+        "f_min_trend", "f_usg_trend", "f_usg_l5_l20", "f_missing_pts", "f_blowout_star", "f_ts_diff", "f_opp_def", "f_env",
         "f_b2b", "f_home", "f_starter_l5", "f_line_z", "f_line_move", "f_fair_move", "f_dk_fd",
     ]
     models = [
@@ -711,7 +721,8 @@ def run_backtest() -> int:
         ("11. Market + ALL features (L2=500)", all_residual_feats, 500.0),
         ("12. Market + ALL features (L2=2000)", all_residual_feats, 2000.0),
         ("13. Market + usg_trend (prev LIVE)", ["logit_mkt", "f_usg_trend"], 50.0),
-        ("14. Market+usg_l5_l20+miss_pts(LIVE)", LIVE_FEATS, LIVE_L2),
+        ("14. Mkt+usg_l5_l20+miss (prev LIVE)", ["logit_mkt", "f_usg_l5_l20", "f_missing_pts"], 50.0),
+        ("15. Mkt+usg+miss+blowout_star(LIVE)", LIVE_FEATS, LIVE_L2),
     ]
 
     for label, feats, l2 in models:
@@ -887,10 +898,33 @@ def run_predict() -> int:
                 sf.write(msg)
         return 0
 
-    # Build quick lookup for each player's latest usage trend and season-avg PTS (for teammate absences)
+    # Build quick lookup for each player's latest usage trend, starter_l5, season-avg PTS, and rolling team margins
     inj_out = load_injuries_out(include_latest=True)
+    opp_map: dict[tuple[str, str], str] = {}
+    if SCHEDULE_CSV.exists():
+        with open(SCHEDULE_CSV, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                gd = (r.get("game_date_et") or "").strip()
+                hm = (r.get("home") or "").strip()
+                aw = (r.get("away") or "").strip()
+                if gd and hm and aw:
+                    opp_map[(gd, hm)] = aw
+                    opp_map[(gd, aw)] = hm
+    if INJ_OFFICIAL_LATEST.exists():
+        with open(INJ_OFFICIAL_LATEST, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                gd = (r.get("game_date_et") or "").strip()
+                mu = (r.get("matchup") or "").strip()
+                if gd and "@" in mu:
+                    aw, hm = [x.strip() for x in mu.split("@", 1)]
+                    if aw and hm:
+                        opp_map.setdefault((gd, aw), hm)
+                        opp_map.setdefault((gd, hm), aw)
+
     p_hist = defaultdict(lambda: deque(maxlen=25))
     p_szn = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0, 0.0])  # games, min, pts, fga, fta
+    team_margin_hist = defaultdict(lambda: deque(maxlen=15))
+    by_game_pts: dict[tuple[str, str, str], float] = defaultdict(float)  # (date, team, opp) -> pts
     latest_sy = None
     with open(GAMES_CSV, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -906,15 +940,22 @@ def run_predict() -> int:
             except ValueError:
                 continue
             pn = norm(r["player"])
-            p_hist[pn].append((mn, fga, fta))
+            st = 1.0 if r.get("starter") == "1" else 0.0
+            p_hist[pn].append((mn, fga, fta, st))
             s = p_szn[(pn, r["season_year"])]
             s[0] += 1.0
             s[1] += mn
             s[2] += pts
             s[3] += fga
             s[4] += fta
+            by_game_pts[(r["game_date_et"], r["team"], r["opp"])] += pts
             if latest_sy is None or r["season_year"] > latest_sy:
                 latest_sy = r["season_year"]
+
+    for (gd, tm, op), pts in sorted(by_game_pts.items()):
+        if pts >= 70:
+            opp_pts = by_game_pts.get((gd, op, tm), pts)
+            team_margin_hist[tm].append(pts - opp_pts)
 
     picks = []
     for p in players:
@@ -952,9 +993,11 @@ def run_predict() -> int:
         if len(l5) >= 3:
             usg_l5 = sum(x[1] + 0.44 * x[2] for x in l5) / max(sum(x[0] for x in l5), 1.0)
             usg_l20 = sum(x[1] + 0.44 * x[2] for x in l20) / max(sum(x[0] for x in l20), 1.0)
+            starter_l5 = sum(x[3] for x in l5) / len(l5)
         else:
             usg_l5 = 0.0
             usg_l20 = 0.0
+            starter_l5 = 0.0
         f_usg_l5_l20 = usg_l5 - usg_l20
 
         missing_pts = 0.0
@@ -965,7 +1008,15 @@ def run_predict() -> int:
             if t_szn and t_szn[0] >= 3 and t_szn[1] >= 30:
                 missing_pts += t_szn[2] / t_szn[0]
 
-        x = [1.0, logit(fair_o), f_usg_l5_l20, missing_pts]
+        opp = opp_map.get((iso_date, team), "")
+        if opp and team_margin_hist[team] and team_margin_hist[opp]:
+            t_mgn = sum(team_margin_hist[team]) / len(team_margin_hist[team])
+            o_mgn = sum(team_margin_hist[opp]) / len(team_margin_hist[opp])
+            f_blowout_star = abs(t_mgn - o_mgn) * starter_l5
+        else:
+            f_blowout_star = 0.0
+
+        x = [1.0, logit(fair_o), f_usg_l5_l20, missing_pts, f_blowout_star]
         xs = apply_standardizer([x], means, stds)[0]
         p_over = sigmoid(sum(wi * xi for wi, xi in zip(w, xs)))
         p_under = 1.0 - p_over
@@ -980,6 +1031,7 @@ def run_predict() -> int:
             "date": p.get("d", ""),
             "player": p.get("n", ""),
             "team": team,
+            "opp": opp,
             "line": line,
             "side": side,
             "price": int(round(price)),
@@ -989,6 +1041,7 @@ def run_predict() -> int:
             "ev": round(ev, 4),
             "usg_trend": round(f_usg_l5_l20, 4),
             "missing_pts": round(missing_pts, 1),
+            "blowout_star": round(f_blowout_star, 1),
         })
 
     picks.sort(key=lambda r: -r["ev"])
@@ -1017,13 +1070,13 @@ def run_predict() -> int:
     if not top:
         md.append("_No PTS singles cleared the +1.0% EV threshold on the current slate._")
     else:
-        md.append("| Player | Team | Line | Side | Price (Book) | Model P | Market P | EV | Usg L5-L20 | Miss PTS |")
-        md.append("|---|---|---:|---|---:|---:|---:|---:|---:|---:|")
+        md.append("| Player | Team | Line | Side | Price (Book) | Model P | Market P | EV | Usg L5-L20 | Miss PTS | Blow* |")
+        md.append("|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|")
         for r in top:
             px = f"{r['price']:+d}"
             md.append(
                 f"| {r['player']} | {r['team']} | {r['line']:g} | **{r['side']}** | {px} ({r['book']}) "
-                f"| {r['model_p']:.1%} | {r['mkt_p']:.1%} | {r['ev']:+.1%} | {r['usg_trend']:+.3f} | {r['missing_pts']:.1f} |"
+                f"| {r['model_p']:.1%} | {r['mkt_p']:.1%} | {r['ev']:+.1%} | {r['usg_trend']:+.3f} | {r['missing_pts']:.1f} | {r['blowout_star']:.1f} |"
             )
     text = "\n".join(md) + "\n"
     print(text)
