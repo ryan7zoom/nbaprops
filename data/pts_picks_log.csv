@@ -85,3 +85,7 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-29T07:53:40Z,2026-12-29,LAC,Aaron Gordon,12.5,UNDER,-102,fanduel,0.5184,0.4688,0.0266,0.1273,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-29T07:53:40Z,2026-12-29,LAL,Jake LaRavia,6.5,UNDER,-101,draftkings,0.5137,0.4717,0.0224,0.0112,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-29T07:53:40Z,2026-12-29,MEM,Cam Spencer,14.5,UNDER,102,fanduel,0.5025,0.5045,0.015,-0.0234,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-29T09:49:09Z,2026-12-29,LAC,Brook Lopez,11.5,UNDER,-120,draftkings,0.5544,0.5159,0.0165,0.0238,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-29T09:49:09Z,2026-12-29,CHA,Ryan Kalkbrenner,4.5,UNDER,-104,fanduel,0.5296,0.5034,0.0388,-0.0286,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-29T09:49:09Z,2026-12-29,SAC,Precious Achiuwa,11.5,UNDER,-102,fanduel,0.5126,0.4955,0.0152,-0.0344,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-29T09:49:09Z,2026-12-29,ATL,Zuby Ejiofor,7.5,UNDER,104,fanduel,0.5055,0.4739,0.0313,0.0562,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star

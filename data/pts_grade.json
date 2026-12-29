@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2026-12-29T07:53:42Z",
-  "total": 86,
+  "updated_utc": "2026-12-29T09:49:11Z",
+  "total": 90,
   "wins": 21,
   "losses": 14,
   "pushes": 0,
   "dnp": 0,
-  "pending": 51,
+  "pending": 55,
   "win_rate": 0.6,
   "units": 4.86,
   "roi": 0.139,
-  "clv_samples": 74,
-  "avg_clv_same_line": -0.0524,
-  "avg_line_move_in_favor": 0.012,
+  "clv_samples": 76,
+  "avg_clv_same_line": -0.0475,
+  "avg_line_move_in_favor": 0.011,
   "picks": [
     {
       "game_date": "2026-12-28",
@@ -618,7 +618,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.053,
+      "clv_same_line": 0.0008,
       "line_move_in_favor": 0.0
     },
     {
@@ -634,7 +634,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 11.5,
-      "clv_same_line": -0.0239,
+      "clv_same_line": -0.0217,
       "line_move_in_favor": 0.0
     },
     {
@@ -650,7 +650,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 14.5,
-      "clv_same_line": 0.012,
+      "clv_same_line": 0.0274,
       "line_move_in_favor": 0.0
     },
     {
@@ -666,7 +666,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 20.5,
-      "clv_same_line": -0.0278,
+      "clv_same_line": -0.0503,
       "line_move_in_favor": 0.0
     },
     {
@@ -682,7 +682,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 7.5,
-      "clv_same_line": -0.1252,
+      "clv_same_line": -0.1172,
       "line_move_in_favor": 0.0
     },
     {
@@ -698,7 +698,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 16.5,
-      "clv_same_line": -0.0938,
+      "clv_same_line": -0.0959,
       "line_move_in_favor": 0.0
     },
     {
@@ -778,7 +778,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.0652,
+      "clv_same_line": -0.0773,
       "line_move_in_favor": 0.0
     },
     {
@@ -794,7 +794,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 31.5,
-      "clv_same_line": -0.0439,
+      "clv_same_line": -0.0583,
       "line_move_in_favor": 0.0
     },
     {
@@ -810,7 +810,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 7.5,
-      "clv_same_line": -0.09,
+      "clv_same_line": -0.0751,
       "line_move_in_favor": 0.0
     },
     {
@@ -826,7 +826,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.0699,
+      "clv_same_line": -0.0678,
       "line_move_in_favor": 0.0
     },
     {
@@ -842,7 +842,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.0721,
+      "clv_same_line": -0.0637,
       "line_move_in_favor": 0.0
     },
     {
@@ -858,7 +858,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.0742,
+      "clv_same_line": -0.0443,
       "line_move_in_favor": 0.0
     },
     {
@@ -874,7 +874,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.0872,
+      "clv_same_line": -0.0327,
       "line_move_in_favor": 0.0
     },
     {
@@ -890,7 +890,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 25.5,
-      "clv_same_line": -0.0415,
+      "clv_same_line": -0.0701,
       "line_move_in_favor": 0.0
     },
     {
@@ -938,7 +938,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 7.5,
-      "clv_same_line": -0.0966,
+      "clv_same_line": -0.087,
       "line_move_in_favor": 0.0
     },
     {
@@ -954,7 +954,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 6.5,
-      "clv_same_line": -0.0547,
+      "clv_same_line": -0.0673,
       "line_move_in_favor": 0.0
     },
     {
@@ -970,7 +970,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 24.5,
-      "clv_same_line": -0.0558,
+      "clv_same_line": -0.0285,
       "line_move_in_favor": 0.0
     },
     {
@@ -986,7 +986,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 14.5,
-      "clv_same_line": -0.0212,
+      "clv_same_line": -0.0314,
       "line_move_in_favor": 0.0
     },
     {
@@ -1034,7 +1034,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 25.5,
-      "clv_same_line": -0.0563,
+      "clv_same_line": -0.052,
       "line_move_in_favor": 0.0
     },
     {
@@ -1066,7 +1066,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 33.5,
-      "clv_same_line": -0.0553,
+      "clv_same_line": -0.0427,
       "line_move_in_favor": 0.0
     },
     {
@@ -1082,7 +1082,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 21.5,
-      "clv_same_line": -0.0579,
+      "clv_same_line": -0.0751,
       "line_move_in_favor": 0.0
     },
     {
@@ -1098,7 +1098,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 19.5,
-      "clv_same_line": -0.0,
+      "clv_same_line": -0.0324,
       "line_move_in_favor": 0.0
     },
     {
@@ -1114,7 +1114,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 22.5,
-      "clv_same_line": -0.055,
+      "clv_same_line": -0.0187,
       "line_move_in_favor": 0.0
     },
     {
@@ -1146,7 +1146,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 18.5,
-      "clv_same_line": -0.0455,
+      "clv_same_line": 0.0043,
       "line_move_in_favor": 0.0
     },
     {
@@ -1162,7 +1162,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 13.5,
-      "clv_same_line": -0.0554,
+      "clv_same_line": -0.0318,
       "line_move_in_favor": 0.0
     },
     {
@@ -1178,7 +1178,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 13.5,
-      "clv_same_line": -0.0235,
+      "clv_same_line": -0.0085,
       "line_move_in_favor": 0.0
     },
     {
@@ -1194,7 +1194,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 21.5,
-      "clv_same_line": -0.023,
+      "clv_same_line": -0.0785,
       "line_move_in_favor": 0.0
     },
     {
@@ -1210,7 +1210,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 13.5,
-      "clv_same_line": -0.0143,
+      "clv_same_line": 0.0082,
       "line_move_in_favor": 0.0
     },
     {
@@ -1226,7 +1226,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 11.5,
-      "clv_same_line": -0.0392,
+      "clv_same_line": -0.0545,
       "line_move_in_favor": 0.0
     },
     {
@@ -1242,7 +1242,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 22.5,
-      "clv_same_line": -0.0281,
+      "clv_same_line": -0.0371,
       "line_move_in_favor": 0.0
     },
     {
@@ -1258,7 +1258,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 10.5,
-      "clv_same_line": -0.0368,
+      "clv_same_line": -0.0569,
       "line_move_in_favor": 0.0
     },
     {
@@ -1274,7 +1274,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 17.5,
-      "clv_same_line": -0.0323,
+      "clv_same_line": 0.0127,
       "line_move_in_favor": 0.0
     },
     {
@@ -1305,9 +1305,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 19.5,
-      "clv_same_line": -0.0278,
-      "line_move_in_favor": 0.0
+      "close_line": 18.5,
+      "clv_same_line": null,
+      "line_move_in_favor": -1.0
     },
     {
       "game_date": "2026-12-29",
@@ -1338,7 +1338,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 22.5,
-      "clv_same_line": -0.0594,
+      "clv_same_line": 0.0078,
       "line_move_in_favor": 0.0
     },
     {
@@ -1354,7 +1354,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 12.5,
-      "clv_same_line": -0.0716,
+      "clv_same_line": -0.0143,
       "line_move_in_favor": 0.0
     },
     {
@@ -1387,6 +1387,70 @@
       "units": null,
       "close_line": 14.5,
       "clv_same_line": 0.0192,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-29",
+      "team": "LAC",
+      "player": "Brook Lopez",
+      "line": 11.5,
+      "side": "UNDER",
+      "price": -120,
+      "book": "draftkings",
+      "ev": 0.0165,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 10.5,
+      "clv_same_line": null,
+      "line_move_in_favor": 1.0
+    },
+    {
+      "game_date": "2026-12-29",
+      "team": "CHA",
+      "player": "Ryan Kalkbrenner",
+      "line": 4.5,
+      "side": "UNDER",
+      "price": -104,
+      "book": "fanduel",
+      "ev": 0.0388,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 4.5,
+      "clv_same_line": -0.0125,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-29",
+      "team": "SAC",
+      "player": "Precious Achiuwa",
+      "line": 11.5,
+      "side": "UNDER",
+      "price": -102,
+      "book": "fanduel",
+      "ev": 0.0152,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 11.5,
+      "clv_same_line": -0.0188,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-29",
+      "team": "ATL",
+      "player": "Zuby Ejiofor",
+      "line": 7.5,
+      "side": "UNDER",
+      "price": 104,
+      "book": "fanduel",
+      "ev": 0.0313,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 7.5,
+      "clv_same_line": -0.0332,
       "line_move_in_favor": 0.0
     }
   ]
