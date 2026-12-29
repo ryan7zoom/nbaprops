@@ -56,3 +56,4 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-29T03:10:04Z,2026-12-29,MIA,Giannis Antetokounmpo,25.5,UNDER,-106,fanduel,0.5305,0.4788,0.031,0.0335,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-29T03:10:04Z,2026-12-29,OKC,Alex Caruso,8.5,OVER,102,fanduel,0.5118,0.4579,0.0338,-0.0297,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-29T03:10:04Z,2026-12-29,OKC,Isaiah Hartenstein,9.5,OVER,100,fanduel,0.5079,0.4643,0.0157,0.0072,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-29T04:50:31Z,2026-12-29,CHA,Grant Williams,7.5,UNDER,-138,fanduel,0.5912,0.5464,0.0196,0.0264,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
