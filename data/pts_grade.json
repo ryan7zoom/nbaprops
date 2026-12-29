@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2026-12-29T15:52:00Z",
-  "total": 90,
+  "updated_utc": "2026-12-29T20:10:57Z",
+  "total": 92,
   "wins": 21,
   "losses": 14,
   "pushes": 0,
   "dnp": 0,
-  "pending": 55,
+  "pending": 57,
   "win_rate": 0.6,
   "units": 4.86,
   "roi": 0.139,
-  "clv_samples": 76,
-  "avg_clv_same_line": -0.0475,
-  "avg_line_move_in_favor": 0.011,
+  "clv_samples": 77,
+  "avg_clv_same_line": -0.0476,
+  "avg_line_move_in_favor": 0.0,
   "picks": [
     {
       "game_date": "2026-12-28",
@@ -1452,6 +1452,38 @@
       "close_line": 7.5,
       "clv_same_line": -0.0332,
       "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-29",
+      "team": "LAC",
+      "player": "Brandon Ingram",
+      "line": 18.5,
+      "side": "OVER",
+      "price": -108,
+      "book": "draftkings",
+      "ev": 0.0138,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 18.5,
+      "clv_same_line": -0.0589,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-29",
+      "team": "MIL",
+      "player": "Brayden Burries",
+      "line": 13.5,
+      "side": "OVER",
+      "price": -102,
+      "book": "draftkings",
+      "ev": 0.0283,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 12.5,
+      "clv_same_line": null,
+      "line_move_in_favor": -1.0
     }
   ]
 }

@@ -9483,3 +9483,17 @@ report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_no
 2026-12-28T20:45-05:00,2026-12-29T01:45+00:00,2026-12-28,22:30,MIN@DEN,DEN,"Hachimura,Rui",rui hachimura,Out,Injury/Illness-Illness,2026-12-28_08_45PM,2
 2026-12-29T00:00-05:00,2026-12-29T05:00+00:00,2026-12-29,19:00,ORL@CHA,ORL,"Banchero,Paolo",paolo banchero,Out,Injury/Illness-RightHighAnkle,2026-12-29_12_00AM,2
 2026-12-29T00:00-05:00,2026-12-29T05:00+00:00,2026-12-29,19:00,ORL@CHA,ORL,"Bitadze,Goga",goga bitadze,Out,Sprain Injury/Illness-LeftRupturedpectoral,2026-12-29_12_00AM,2
+2026-12-29T11:15-05:00,2026-12-29T16:15+00:00,2026-12-29,19:00,CHI@ATL,CHI,"Claxton,Nic",nic claxton,Probable,Injury/Illness-LeftMidfootSprain,2026-12-29_11_15AM,2
+2026-12-29T11:15-05:00,2026-12-29T16:15+00:00,2026-12-29,19:00,CHI@ATL,CHI,"Collins,Zach",zach collins,Questionable,Injury/Illness-Illness,2026-12-29_11_15AM,2
+2026-12-29T11:15-05:00,2026-12-29T16:15+00:00,2026-12-29,19:00,CHI@ATL,CHI,"Swain,Dailyn",dailyn swain,Out,GLeague-OnAssignment,2026-12-29_11_15AM,2
+2026-12-29T12:00-05:00,2026-12-29T17:00+00:00,2026-12-29,19:00,CHI@ATL,ATL,"Castro,Rafael",rafael castro,Doubtful,GLeague-Two-Way,2026-12-29_12_00PM,2
+2026-12-29T12:00-05:00,2026-12-29T17:00+00:00,2026-12-29,19:00,CHI@ATL,ATL,"McCollum,CJ",cj mccollum,Probable,Injury/Illness-LeftCalfStrain,2026-12-29_12_00PM,2
+2026-12-29T12:45-05:00,2026-12-29T17:45+00:00,2026-12-29,19:00,LAC@IND,LAC,"Garland,Darius",darius garland,Doubtful,Injury/Illness-LeftAnkleSprain,2026-12-29_12_45PM,2
+2026-12-29T12:45-05:00,2026-12-29T17:45+00:00,2026-12-29,19:00,LAC@IND,LAC,"Jackson,Isaiah",isaiah jackson,Probable,Injury/Illness-Illness,2026-12-29_12_45PM,2
+2026-12-29T12:45-05:00,2026-12-29T17:45+00:00,2026-12-29,19:00,LAC@IND,LAC,"Miller,Baba",baba miller,Probable,Injury/Illness-RightFoot,2026-12-29_12_45PM,2
+2026-12-29T12:45-05:00,2026-12-29T17:45+00:00,2026-12-29,19:00,ORL@CHA,ORL,"Richardson,Jase",jase richardson,Available,Injury/Illness-ConcussionProtocol,2026-12-29_12_45PM,2
+2026-12-29T13:00-05:00,2026-12-29T18:00+00:00,2026-12-29,20:00,MIL@OKC,MIL,"Rollins,Ryan",ryan rollins,Out,Injury/Illness-LumbarSpineSpasm,2026-12-29_01_00PM,2
+2026-12-29T13:00-05:00,2026-12-29T18:00+00:00,2026-12-29,22:00,PHI@SAC,PHI,"Brown,Jaylen",jaylen brown,Questionable,Injury/Illness-LeftHamstringInjury,2026-12-29_01_00PM,2
+2026-12-29T13:00-05:00,2026-12-29T18:00+00:00,2026-12-29,22:00,PHI@SAC,PHI,"Embiid,Joel",joel embiid,Questionable,Management Injury/Illness-LeftAnkle Sprain/BoneBruiseInjury,2026-12-29_01_00PM,2
+2026-12-29T13:00-05:00,2026-12-29T18:00+00:00,2026-12-29,22:00,PHI@SAC,PHI,"Hukporti,Ariel",ariel hukporti,Out,Management Injury/Illness-RightAchillesTendon Rupture/Tear,2026-12-29_01_00PM,2
+2026-12-29T13:00-05:00,2026-12-29T18:00+00:00,2026-12-29,22:00,PHI@SAC,PHI,"James,LeBron",lebron james,Questionable,Injury/Illness-LowBack/Sciatica Management,2026-12-29_01_00PM,2

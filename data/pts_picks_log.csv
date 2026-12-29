@@ -89,3 +89,5 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-29T09:49:09Z,2026-12-29,CHA,Ryan Kalkbrenner,4.5,UNDER,-104,fanduel,0.5296,0.5034,0.0388,-0.0286,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-29T09:49:09Z,2026-12-29,SAC,Precious Achiuwa,11.5,UNDER,-102,fanduel,0.5126,0.4955,0.0152,-0.0344,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-29T09:49:09Z,2026-12-29,ATL,Zuby Ejiofor,7.5,UNDER,104,fanduel,0.5055,0.4739,0.0313,0.0562,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-29T20:10:56Z,2026-12-29,LAC,Brandon Ingram,18.5,OVER,-108,draftkings,0.5264,0.4886,0.0138,-0.0946,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-29T20:10:56Z,2026-12-29,MIL,Brayden Burries,13.5,OVER,-102,draftkings,0.5192,0.4729,0.0283,-0.048,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
