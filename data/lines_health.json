@@ -1,10 +1,8 @@
 {
-  "run": "30/12/2026 11:44 GMT+8",
+  "run": "30/12/2026 15:37 GMT+8",
   "ok": true,
   "errors": [],
   "warnings": [
-    "PHI at PHX: no player lines posted yet (top keys ['away_team', 'away_team_id', 'away_team_key', 'away_team_logo_url', 'bookmakers', 'commence_time', 'home_team', 'home_team_id', 'home_team_key', 'home_team_logo_url', 'id', 'is_outright']; book keys []; market keys []; outcome keys [])",
-    "HOU at GS: no player lines posted yet (top keys ['away_team', 'away_team_id', 'away_team_key', 'away_team_logo_url', 'bookmakers', 'commence_time', 'home_team', 'home_team_id', 'home_team_key', 'home_team_logo_url', 'id', 'is_outright']; book keys []; market keys []; outcome keys [])",
     "SA at CHA: no player lines posted yet (top keys ['away_team', 'away_team_id', 'away_team_key', 'away_team_logo_url', 'bookmakers', 'commence_time', 'home_team', 'home_team_id', 'home_team_key', 'home_team_logo_url', 'id', 'is_outright']; book keys []; market keys []; outcome keys [])",
     "MIL at ATL: no player lines posted yet (top keys ['away_team', 'away_team_id', 'away_team_key', 'away_team_logo_url', 'bookmakers', 'commence_time', 'home_team', 'home_team_id', 'home_team_key', 'home_team_logo_url', 'id', 'is_outright']; book keys []; market keys []; outcome keys [])",
     "LAC at CLE: no player lines posted yet (top keys ['away_team', 'away_team_id', 'away_team_key', 'away_team_logo_url', 'bookmakers', 'commence_time', 'home_team', 'home_team_id', 'home_team_key', 'home_team_logo_url', 'id', 'is_outright']; book keys []; market keys []; outcome keys [])",
@@ -15,19 +13,23 @@
     "MIA at OKC: no player lines posted yet (top keys ['away_team', 'away_team_id', 'away_team_key', 'away_team_logo_url', 'bookmakers', 'commence_time', 'home_team', 'home_team_id', 'home_team_key', 'home_team_logo_url', 'id', 'is_outright']; book keys []; market keys []; outcome keys [])",
     "NY at PHX: no player lines posted yet (top keys ['away_team', 'away_team_id', 'away_team_key', 'away_team_logo_url', 'bookmakers', 'commence_time', 'home_team', 'home_team_id', 'home_team_key', 'home_team_logo_url', 'id', 'is_outright']; book keys []; market keys []; outcome keys [])"
   ],
-  "warning_count": 11,
-  "events_listed": 59,
+  "warning_count": 9,
+  "events_listed": 53,
   "events_upcoming": 15,
-  "games_with_lines": 4,
-  "players_with_lines": 37,
-  "book_players_unmatched": 0,
-  "unmatched_examples": [],
-  "requests_this_run": 13,
-  "games_reused_from_cache": 3,
-  "requests_left_today": 971,
+  "games_with_lines": 6,
+  "players_with_lines": 73,
+  "book_players_unmatched": 3,
+  "unmatched_examples": [
+    "alexandre sarr",
+    "cameron thomas",
+    "nicolas claxton"
+  ],
+  "requests_this_run": 16,
+  "games_reused_from_cache": 0,
+  "requests_left_today": 955,
   "daily_limit": 1000,
-  "history_rows_added": 12,
+  "history_rows_added": 128,
   "markets_priced": {
-    "pts": 37
+    "pts": 73
   }
 }
