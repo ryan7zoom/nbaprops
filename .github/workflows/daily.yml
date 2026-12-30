@@ -1,15 +1,25 @@
-name: Daily PTS update
+name: Daily NBA Props update
 
+# Runs automatically ONCE per day at 23:30 UTC (07:30 GMT+8),
+# when sportsbooks have posted lines for the day's slate.
+# Use "Run workflow" (workflow_dispatch) anytime for an immediate manual refresh.
 on:
   workflow_dispatch:
     inputs:
       refresh_lines:
-        description: "Ask PropLine for every game again (ignore saved cache)"
+        description: "Ignore saved cache and fetch fresh lines for every game"
         type: boolean
-        default: false
+        default: true
+      source:
+        description: "Lines source (auto prefers PropLine to conserve DunkAPI credits)"
+        type: choice
+        options:
+          - auto
+          - propline
+          - dunkapi
+        default: auto
   schedule:
-    - cron: "20 7 * * *"
-    - cron: "20 12 * * *"
+    - cron: "30 23 * * *"
 
 permissions:
   contents: write
@@ -34,23 +44,27 @@ jobs:
       - name: Fetch official injury reports
         if: always()
         run: python scripts/injury_report.py --mode fetch
-      - name: Fetch sportsbook lines
+      - name: Fetch sportsbook lines (PTS, PRA, REB, AST)
         if: always()
         env:
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
-        run: python scripts/lines.py ${{ inputs.refresh_lines && '--refresh' || '' }}
+          DUNKAPI_API_KEY: ${{ secrets.DUNKAPI_API_KEY }}
+        run: |
+          SOURCE="${{ inputs.source || 'auto' }}"
+          REFRESH="${{ inputs.refresh_lines == false && '' || '--refresh' }}"
+          python scripts/lines.py --source "${SOURCE}" ${REFRESH}
       - name: Predict PTS singles and write Actions Summary
         if: always()
         run: python scripts/pts_model.py --predict
       - name: Grade logged PTS picks and append CLV summary
         if: always()
         run: python scripts/pts_model.py --grade
-      - name: Track PRA closing lines and score when ready
+      - name: Score PRA, REB, and AST lines and update dashboard
         if: always()
-        run: python scripts/pra_model.py --predict
-      - name: Grade logged PRA picks
+        run: python scripts/props_model.py --predict
+      - name: Grade logged PRA, REB, and AST picks
         if: always()
-        run: python scripts/pra_model.py --grade
+        run: python scripts/props_model.py --grade
       - name: Commit data
         if: always()
         run: |
@@ -60,7 +74,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes"
           else
-            git commit -m "Daily PTS update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "Daily NBA Props update $(date -u +%Y-%m-%dT%H:%MZ)"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NBA Points Picks — Daily Value Bets</title>
-  <meta name="description" content="Clean, easy-to-read daily NBA points player prop picks ranked by win probability, with recent 5-game form and this season's head-to-head matchup stats.">
+  <title>NBA Prop Picks — Points, PRA, Rebounds &amp; Assists</title>
+  <meta name="description" content="Clean, easy-to-read daily NBA player prop picks for Points, PRA, Rebounds, and Assists with decimal odds, recent 5-game form, and season head-to-head stats.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -843,8 +843,8 @@
   <main class="container">
     <header class="hero">
       <div>
-        <h1>NBA Points Picks</h1>
-        <p>Highest-probability value bets, ranked from strongest chance to hit.</p>
+        <h1>NBA Prop Picks</h1>
+        <p>Daily Over/Under lines for Points, PRA, Rebounds, and Assists.</p>
       </div>
       <div class="updated-chip" id="updatedChip">
         <span class="updated-dot" id="updatedDot"></span>
@@ -857,21 +857,35 @@
       <div id="staleText"></div>
     </div>
 
+    <div class="notice" id="marketNotice" role="status">
+      <span style="font-size:1.1rem;line-height:1.2;">📊</span>
+      <div id="marketNoticeText"></div>
+    </div>
+
     <section class="kpi-grid" aria-label="Summary">
       <div class="kpi-card">
-        <div class="kpi-label">Value Picks</div>
+        <div class="kpi-label" id="kpiLabel1">Value Picks</div>
         <div class="kpi-value tabular" id="kpiCount">—</div>
         <div class="kpi-sub" id="kpiSlate">Loading slate…</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Highest Win Chance</div>
+        <div class="kpi-label" id="kpiLabel2">Highest Win Chance</div>
         <div class="kpi-value tabular" id="kpiTopProb">—</div>
         <div class="kpi-sub" id="kpiTopPlayer">Ranked top pick</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Avg Expected Profit</div>
+        <div class="kpi-label" id="kpiLabel3">Avg Expected Profit</div>
         <div class="kpi-value tabular" id="kpiAvgEv">—</div>
-        <div class="kpi-sub">Across displayed picks</div>
+        <div class="kpi-sub" id="kpiSub3">Across displayed picks</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Market Selector" style="margin-bottom:12px;">
+      <div class="chip-group" id="marketGroup">
+        <button class="chip-btn active" data-market="pts">Points (PTS)</button>
+        <button class="chip-btn" data-market="pra">PRA</button>
+        <button class="chip-btn" data-market="reb">Rebounds (REB)</button>
+        <button class="chip-btn" data-market="ast">Assists (AST)</button>
       </div>
     </section>
 
@@ -900,10 +914,23 @@
   <script>
     const state = {
       data: null,
+      market: 'pts',
       side: 'ALL',
       query: '',
       expanded: new Set([0]),
       allExpanded: false,
+    };
+
+    const MARKET_META = {
+      pts: { label: 'PTS', unit: 'pts', name: 'points scored' },
+      pra: { label: 'PRA', unit: 'pra', name: 'pts + reb + ast' },
+      reb: { label: 'REB', unit: 'reb', name: 'rebounds' },
+      ast: { label: 'AST', unit: 'ast', name: 'assists' },
+    };
+
+    const statVal = (g, mk) => {
+      if (mk === 'pra') return (g.pra != null ? g.pra : (Number(g.pts || 0) + Number(g.reb || 0) + Number(g.ast || 0)));
+      return Number(g[mk] || 0);
     };
 
     const fmtPct = (v) => (v == null ? '—' : `${(v * 100).toFixed(1)}%`);
@@ -953,36 +980,42 @@
       return 'Bench role or even game';
     }
 
-    function renderLast5(last5, line) {
+    function renderLast5(last5, line, mk = 'pts') {
+      const meta = MARKET_META[mk] || MARKET_META.pts;
       if (!last5 || !last5.length) {
         return `<div class="section-box"><div class="section-title">Last 5 Games</div><div class="h2h-empty" style="margin-top:10px;">No recent games available.</div></div>`;
       }
-      const avg = last5.reduce((s, g) => s + g.pts, 0) / last5.length;
-      const hits = last5.filter((g) => g.pts > line).length;
-      const maxPts = Math.max(line * 1.25, ...last5.map((g) => g.pts), 10);
-      const lineBottom = Math.min(92, Math.max(8, (line / maxPts) * 100));
+      const vals = last5.map((g) => statVal(g, mk));
+      const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
+      const hits = vals.filter((v) => v > line).length;
+      const maxVal = Math.max(line * 1.25, ...vals, mk === 'ast' || mk === 'reb' ? 5 : 10);
+      const lineBottom = Math.min(92, Math.max(8, (line / maxVal) * 100));
 
-      // Display chart oldest -> newest left to right for natural reading
       const chartGames = [...last5].reverse();
       const bars = chartGames.map((g) => {
-        const pct = Math.max(6, Math.min(100, (g.pts / maxPts) * 100));
-        const cls = g.pts > line ? 'hit' : 'miss';
+        const val = statVal(g, mk);
+        const pct = Math.max(6, Math.min(100, (val / maxVal) * 100));
+        const cls = val > line ? 'hit' : 'miss';
         return `
-          <div class="bar-col" title="${fmtShortDate(g.date)} ${g.home ? 'vs' : '@'} ${g.opp}: ${g.pts} pts">
-            <div class="bar-val tabular">${g.pts}</div>
+          <div class="bar-col" title="${fmtShortDate(g.date)} ${g.home ? 'vs' : '@'} ${g.opp}: ${val} ${meta.unit}">
+            <div class="bar-val tabular">${val}</div>
             <div class="bar-rect ${cls}" style="height:${pct.toFixed(1)}%"></div>
           </div>`;
       }).join('');
 
       const rows = last5.map((g) => {
-        const cls = g.pts > line ? 'hit' : 'miss';
+        const val = statVal(g, mk);
+        const cls = val > line ? 'hit' : 'miss';
         const loc = g.home ? 'vs' : '@';
+        const extra = mk === 'pts'
+          ? `${Math.round(g.min)}m · ${g.reb}r · ${g.ast}a · ${g.fgm}/${g.fga} FG`
+          : `${Math.round(g.min)}m · ${g.pts}p · ${g.reb}r · ${g.ast}a`;
         return `
           <div class="game-row">
             <span class="game-date">${fmtShortDate(g.date)}</span>
             <span class="game-opp">${loc} ${g.opp || '—'}</span>
-            <span class="game-pts tabular ${cls}">${g.pts} pts</span>
-            <span class="game-extra tabular">${Math.round(g.min)}m · ${g.reb}r · ${g.ast}a · ${g.fgm}/${g.fga} FG</span>
+            <span class="game-pts tabular ${cls}">${val} ${meta.unit}</span>
+            <span class="game-extra tabular">${extra}</span>
           </div>`;
       }).join('');
 
@@ -990,7 +1023,7 @@
         <div class="section-box">
           <div class="section-head">
             <div class="section-title">Last ${last5.length} Games</div>
-            <div class="section-meta tabular">Avg ${avg.toFixed(1)} pts · ${hits}/${last5.length} Over ${line}</div>
+            <div class="section-meta tabular">Avg ${avg.toFixed(1)} ${meta.unit} · ${hits}/${last5.length} Over ${line}</div>
           </div>
           <div class="bar-chart">
             <div class="line-ref" style="bottom:${lineBottom.toFixed(1)}%"><span>Line ${line}</span></div>
@@ -1000,7 +1033,8 @@
         </div>`;
     }
 
-    function renderH2H(h2h, opp, line) {
+    function renderH2H(h2h, opp, line, mk = 'pts') {
+      const meta = MARKET_META[mk] || MARKET_META.pts;
       const oppLabel = opp || 'Opponent';
       if (!h2h) {
         return `
@@ -1012,7 +1046,8 @@
             <div class="h2h-empty">First meeting against <strong>${oppLabel}</strong> this season — no prior box score yet.</div>
           </div>`;
       }
-      const isOver = h2h.pts > line;
+      const val = statVal(h2h, mk);
+      const isOver = val > line;
       const loc = h2h.home ? 'vs' : 'at';
       return `
         <div class="section-box">
@@ -1022,13 +1057,17 @@
           </div>
           <div class="h2h-card">
             <div class="h2h-top">
-              <div class="h2h-pts tabular">${h2h.pts}<small>points scored</small></div>
+              <div class="h2h-pts tabular">${val}<small>${meta.name}</small></div>
               <span class="h2h-badge ${isOver ? 'hit' : 'miss'}">${isOver ? 'OVER' : 'UNDER'} ${line}</span>
             </div>
             <div class="h2h-stats">
               <div class="h2h-stat">
                 <div class="h2h-stat-k">Minutes</div>
                 <div class="h2h-stat-v tabular">${Math.round(h2h.min)}</div>
+              </div>
+              <div class="h2h-stat">
+                <div class="h2h-stat-k">Points</div>
+                <div class="h2h-stat-v tabular">${h2h.pts}</div>
               </div>
               <div class="h2h-stat">
                 <div class="h2h-stat-k">Rebounds</div>
@@ -1046,10 +1085,6 @@
                 <div class="h2h-stat-k">3-Pointers</div>
                 <div class="h2h-stat-v tabular">${h2h.tpm}/${h2h.tpa}</div>
               </div>
-              <div class="h2h-stat">
-                <div class="h2h-stat-k">Free Throws</div>
-                <div class="h2h-stat-v tabular">${h2h.ftm}/${h2h.fta}</div>
-              </div>
             </div>
           </div>
         </div>`;
@@ -1059,8 +1094,16 @@
       const data = state.data;
       if (!data) return;
 
+      const mk = state.market || 'pts';
+      const meta = MARKET_META[mk] || MARKET_META.pts;
+      const mkObj = (mk === 'pts')
+        ? { model_ready: true, picks: data.picks || [], label: 'PTS' }
+        : ((data.markets && data.markets[mk]) || { model_ready: false, days_collected: 0, rows_collected: 0, min_days: 15, min_rows: 300, picks: [], label: meta.label });
+      const isLiveModel = Boolean(mkObj.model_ready);
+      const rawPicks = mkObj.picks || [];
+
       const q = state.query.trim().toLowerCase();
-      const filtered = (data.picks || []).filter((p) => {
+      const filtered = rawPicks.filter((p) => {
         if (state.side !== 'ALL' && p.side !== state.side) return false;
         if (q) {
           const hay = `${p.player} ${p.team} ${p.opp}`.toLowerCase();
@@ -1074,35 +1117,65 @@
       const updatedText = document.getElementById('updatedText');
       const staleBanner = document.getElementById('staleBanner');
       const staleText = document.getElementById('staleText');
+      const marketNotice = document.getElementById('marketNotice');
+      const marketNoticeText = document.getElementById('marketNoticeText');
 
       dot.classList.toggle('stale', Boolean(data.stale_lines));
       updatedText.textContent = fmtUpdated(data.updated_utc);
 
       if (data.stale_lines) {
         staleBanner.classList.add('show');
-        staleText.innerHTML = `<strong>Waiting for today's lines (${fmtShortDate(data.today_et)}).</strong> Showing picks from the most recent posted slate (<strong>${fmtShortDate(data.slate_date)}</strong>) so you can still review the layout and stats. Fresh picks update automatically once sportsbooks post today's lines.`;
+        staleText.innerHTML = `<strong>Waiting for today's lines (${fmtShortDate(data.today_et)}).</strong> Showing picks from the most recent posted slate (<strong>${fmtShortDate(data.slate_date)}</strong>) so you can still review the layout and stats. Fresh picks update automatically once daily.`;
       } else {
         staleBanner.classList.remove('show');
+      }
+
+      if (!isLiveModel && mk !== 'pts') {
+        marketNotice.classList.add('show');
+        marketNoticeText.innerHTML = `<strong>${meta.label} lines are live — collecting closing history (${mkObj.days_collected || 0}/${mkObj.min_days || 15} days, ${mkObj.rows_collected || 0}/${mkObj.min_rows || 300} rows).</strong> Showing every player's Over/Under line, decimal odds, fair market %, and L10 average. Model EV automatically activates once enough closing lines are recorded.`;
+      } else {
+        marketNotice.classList.remove('show');
       }
 
       // KPIs
       document.getElementById('kpiCount').textContent = filtered.length;
       document.getElementById('kpiSlate').textContent = data.slate_date ? `Slate: ${fmtShortDate(data.slate_date)}` : 'Today\'s slate';
-      if (filtered.length) {
-        const best = filtered[0];
-        const avgEv = filtered.reduce((s, p) => s + p.ev, 0) / filtered.length;
-        document.getElementById('kpiTopProb').textContent = fmtPct(best.model_p);
-        document.getElementById('kpiTopPlayer').textContent = `${best.player} · ${best.side} ${best.line}`;
-        document.getElementById('kpiAvgEv').textContent = fmtSignedPct(avgEv);
+      if (isLiveModel) {
+        document.getElementById('kpiLabel1').textContent = `${meta.label} Value Picks`;
+        document.getElementById('kpiLabel2').textContent = 'Highest Win Chance';
+        document.getElementById('kpiLabel3').textContent = 'Avg Expected Profit';
+        document.getElementById('kpiSub3').textContent = 'Across displayed picks';
+        if (filtered.length) {
+          const best = filtered[0];
+          const avgEv = filtered.reduce((s, p) => s + (p.ev || 0), 0) / filtered.length;
+          document.getElementById('kpiTopProb').textContent = fmtPct(best.model_p);
+          document.getElementById('kpiTopPlayer').textContent = `${best.player} · ${best.side} ${best.line}`;
+          document.getElementById('kpiAvgEv').textContent = fmtSignedPct(avgEv);
+        } else {
+          document.getElementById('kpiTopProb').textContent = '—';
+          document.getElementById('kpiTopPlayer').textContent = 'No matches';
+          document.getElementById('kpiAvgEv').textContent = '—';
+        }
       } else {
-        document.getElementById('kpiTopProb').textContent = '—';
-        document.getElementById('kpiTopPlayer').textContent = 'No matches';
-        document.getElementById('kpiAvgEv').textContent = '—';
+        document.getElementById('kpiLabel1').textContent = `${meta.label} Players Priced`;
+        document.getElementById('kpiLabel2').textContent = 'Largest L10 vs Line';
+        document.getElementById('kpiLabel3').textContent = 'Closing Lines Logged';
+        document.getElementById('kpiSub3').textContent = `Goal: ${mkObj.min_days || 15} days / ${mkObj.min_rows || 300} rows`;
+        if (filtered.length) {
+          const best = filtered[0];
+          const diff = (best.l10_avg || 0) - best.line;
+          document.getElementById('kpiTopProb').textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(1)}`;
+          document.getElementById('kpiTopPlayer').textContent = `${best.player} (${best.l10_avg} vs ${best.line})`;
+        } else {
+          document.getElementById('kpiTopProb').textContent = '—';
+          document.getElementById('kpiTopPlayer').textContent = 'No lines yet';
+        }
+        document.getElementById('kpiAvgEv').textContent = `${mkObj.rows_collected || 0}`;
       }
 
       const list = document.getElementById('picksList');
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty-state">No picks match your current filter.</div>`;
+        list.innerHTML = `<div class="empty-state">${rawPicks.length ? 'No picks match your current filter.' : `No ${meta.label} lines fetched yet. Run the daily update workflow to pull fresh ${meta.label} lines.`}</div>`;
         return;
       }
 
@@ -1110,25 +1183,44 @@
         const isOver = p.side === 'OVER';
         const isOpen = state.allExpanded || state.expanded.has(idx);
         const matchLabel = p.opp ? `${p.team} vs ${p.opp}` : p.team;
-        const fillW = Math.min(100, Math.max(0, p.model_p * 100));
-        const mktW = Math.min(100, Math.max(0, p.mkt_p * 100));
+        const missingVal = p.missing_pts != null ? p.missing_pts : (p.missing_stat || 0);
+        const collecting = Boolean(p.collecting) || p.model_p == null;
 
-        return `
-          <article class="pick-card ${isOpen ? 'open' : ''}" data-idx="${idx}">
-            <div class="card-top">
-              <div class="player-meta">
-                <div class="rank-badge tabular">#${idx + 1}</div>
-                <div>
-                  <div class="player-name">${p.player}</div>
-                  <div class="matchup-line">${matchLabel} · ${fmtShortDate(p.iso_date || p.date)}</div>
-                </div>
+        let probSection = '';
+        let betWrap = '';
+        if (collecting) {
+          const overProb = p.mkt_over_p != null ? p.mkt_over_p : 0.5;
+          const underProb = 1 - overProb;
+          const l10Diff = (p.l10_avg || 0) - p.line;
+          betWrap = `
+            <div class="bet-wrap">
+              <span class="bet-pill over">O ${p.line} @ ${fmtOdds(p.over_price)}</span>
+              <span class="bet-pill under">U ${p.line} @ ${fmtOdds(p.under_price)}</span>
+            </div>`;
+          probSection = `
+            <div class="prob-grid">
+              <div class="prob-box highlight">
+                <div class="prob-label">L10 Average</div>
+                <div class="prob-num tabular">${p.l10_avg != null ? p.l10_avg.toFixed(1) : '—'} <small style="font-size:0.78rem;font-weight:600;color:var(--text-muted);">(${l10Diff >= 0 ? '+' : ''}${l10Diff.toFixed(1)})</small></div>
               </div>
-              <div class="bet-wrap">
-                <span class="bet-pill ${isOver ? 'over' : 'under'}">${p.side} ${p.line} PTS</span>
-                <span class="odds-pill tabular">${fmtOdds(p.price)} · ${fmtBook(p.book)}</span>
+              <div class="prob-box">
+                <div class="prob-label">Fair Over %</div>
+                <div class="prob-num tabular">${fmtPct(overProb)}</div>
               </div>
-            </div>
-
+              <div class="prob-box">
+                <div class="prob-label">Fair Under %</div>
+                <div class="prob-num tabular">${fmtPct(underProb)}</div>
+              </div>
+            </div>`;
+        } else {
+          const fillW = Math.min(100, Math.max(0, p.model_p * 100));
+          const mktW = Math.min(100, Math.max(0, p.mkt_p * 100));
+          betWrap = `
+            <div class="bet-wrap">
+              <span class="bet-pill ${isOver ? 'over' : 'under'}">${p.side} ${p.line} ${meta.label}</span>
+              <span class="odds-pill tabular">${fmtOdds(p.price)} · ${fmtBook(p.book)}</span>
+            </div>`;
+          probSection = `
             <div class="prob-grid">
               <div class="prob-box highlight">
                 <div class="prob-label">Our Win Chance</div>
@@ -1143,7 +1235,6 @@
                 <div class="prob-num tabular pos">${fmtSignedPct(p.ev)}</div>
               </div>
             </div>
-
             <div class="meter-wrap">
               <div class="meter-track">
                 <div class="meter-fill ${isOver ? 'over' : 'under'}" style="width:${fillW.toFixed(1)}%"></div>
@@ -1153,23 +1244,39 @@
                 <span>Our Win Chance (${fmtPct(p.model_p)})</span>
                 <span>Line marker = Sportsbook (${fmtPct(p.mkt_p)})</span>
               </div>
+            </div>`;
+        }
+
+        return `
+          <article class="pick-card ${isOpen ? 'open' : ''}" data-idx="${idx}">
+            <div class="card-top">
+              <div class="player-meta">
+                <div class="rank-badge tabular">#${idx + 1}</div>
+                <div>
+                  <div class="player-name">${p.player}</div>
+                  <div class="matchup-line">${matchLabel} · ${fmtShortDate(p.iso_date || p.date)}</div>
+                </div>
+              </div>
+              ${betWrap}
             </div>
+
+            ${probSection}
 
             <div class="context-grid">
               <div class="ctx-chip">
                 <div class="ctx-title">Recent Shot Load</div>
-                <div class="ctx-val tabular">${p.usg_trend >= 0 ? '+' : ''}${p.usg_trend.toFixed(3)}</div>
-                <div class="ctx-desc">${shotLoadDesc(p.usg_trend)}</div>
+                <div class="ctx-val tabular">${(p.usg_trend || 0) >= 0 ? '+' : ''}${(p.usg_trend || 0).toFixed(3)}</div>
+                <div class="ctx-desc">${shotLoadDesc(p.usg_trend || 0)}</div>
               </div>
               <div class="ctx-chip">
-                <div class="ctx-title">Missing Teammate Pts</div>
-                <div class="ctx-val tabular">${p.missing_pts.toFixed(1)} pts out</div>
-                <div class="ctx-desc">${missingDesc(p.missing_pts)}</div>
+                <div class="ctx-title">Missing Teammate ${meta.label}</div>
+                <div class="ctx-val tabular">${missingVal.toFixed(1)} out</div>
+                <div class="ctx-desc">${missingDesc(missingVal)}</div>
               </div>
               <div class="ctx-chip">
                 <div class="ctx-title">Lopsided Game (Starter)</div>
-                <div class="ctx-val tabular">${p.blowout_star > 0 ? `${p.blowout_star.toFixed(1)} pt gap` : 'Even / Bench'}</div>
-                <div class="ctx-desc">${blowoutDesc(p.blowout_star)}</div>
+                <div class="ctx-val tabular">${(p.blowout_star || 0) > 0 ? `${p.blowout_star.toFixed(1)} pt gap` : 'Even / Bench'}</div>
+                <div class="ctx-desc">${blowoutDesc(p.blowout_star || 0)}</div>
               </div>
             </div>
 
@@ -1179,8 +1286,8 @@
             </button>
 
             <div class="details-panel">
-              ${renderLast5(p.last5, p.line)}
-              ${renderH2H(p.h2h_season, p.opp, p.line)}
+              ${renderLast5(p.last5, p.line, mk)}
+              ${renderH2H(p.h2h_season, p.opp, p.line, mk)}
             </div>
           </article>`;
       }).join('');
@@ -1201,6 +1308,16 @@
         });
       });
     }
+
+    document.querySelectorAll('[data-market]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-market]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.market = btn.getAttribute('data-market');
+        state.expanded = new Set([0]);
+        render();
+      });
+    });
 
     document.querySelectorAll('[data-side]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1234,7 +1351,7 @@
       })
       .catch(() => {
         document.getElementById('updatedText').textContent = 'Unavailable';
-        document.getElementById('picksList').innerHTML = `<div class="empty-state">Could not load picks data yet. Run the Pre-game PTS refresh workflow to generate fresh picks.</div>`;
+        document.getElementById('picksList').innerHTML = `<div class="empty-state">Could not load picks data yet. Run the Daily NBA Props update workflow to generate fresh picks.</div>`;
       });
   </script>
 </body>

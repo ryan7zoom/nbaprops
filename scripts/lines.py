@@ -38,8 +38,14 @@ HEALTH = DATA / "lines_health.json"
 CACHE = DATA / "lines_cache.json"
 
 BASE = "https://api.prop-line.com/v1"
+DUNKAPI_BASE = "https://mcp.dunkapi.com/v1"
 SPORT = "basketball_nba"
-MARKETS = {"player_points": "pts", "player_points_rebounds_assists": "pra"}
+MARKETS = {
+    "player_points": "pts",
+    "player_rebounds": "reb",
+    "player_assists": "ast",
+    "player_points_rebounds_assists": "pra",
+}
 MARKET_KEYS = tuple(MARKETS.values())
 BOOKS = ["draftkings", "fanduel"]
 MAX_EVENTS = 20
@@ -402,12 +408,240 @@ def run(key, now=None, api_fn=None, refresh=False):
     return health
 
 
+DUNK_CREDITS = {"used": 0, "remaining": None}
+
+
+def dunkapi_call(tool, body, key):
+    url = f"{DUNKAPI_BASE}/{tool}"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body or {}).encode("utf-8"),
+        headers={"x-api-key": key, "Content-Type": "application/json", "User-Agent": "nba-props/1.0", "Accept": "application/json"},
+        method="POST",
+    )
+    last = None
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                used = r.headers.get("X-Credits-Used")
+                rem = r.headers.get("X-Credits-Remaining")
+                if used is not None and used.isdigit():
+                    DUNK_CREDITS["used"] += int(used)
+                if rem is not None and rem.isdigit():
+                    DUNK_CREDITS["remaining"] = int(rem)
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "replace")[:200]
+            if e.code == 401:
+                raise LinesError("the DunkAPI key was rejected (401). Check the DUNKAPI_API_KEY secret")
+            if e.code == 429:
+                raise LinesError(f"DunkAPI rate limit or credit limit reached (429): {msg}")
+            if e.code >= 500 and attempt == 0:
+                last = f"{e.code} {msg}"
+                time.sleep(3)
+                continue
+            raise LinesError(f"DunkAPI returned {e.code} for {tool}: {msg}")
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last = str(e)
+            if attempt == 0:
+                time.sleep(3)
+                continue
+            raise LinesError(f"could not reach DunkAPI ({last})")
+    raise LinesError(f"DunkAPI request failed: {last}")
+
+
+def parse_dunkapi_props(props):
+    """-> {(player_norm, 'pts'|'reb'|'ast'|'pra', book, point): {'o': price, 'u': price, 'type': 'main', 'name': display}}"""
+    found = {}
+    allowed_books = set(BOOKS)
+    for row in props or []:
+        if row.get("stale"):
+            continue
+        mk = MARKETS.get(row.get("market"))
+        if not mk:
+            continue
+        book = str(row.get("bookmaker") or "").strip().lower()
+        if book not in allowed_books:
+            continue
+        player = row.get("player_name")
+        point, over, under = row.get("line"), row.get("over_odds"), row.get("under_odds")
+        if not player or point is None or over is None or under is None:
+            continue
+        try:
+            point = float(point)
+            over = int(round(float(over)))
+            under = int(round(float(under)))
+        except (TypeError, ValueError):
+            continue
+        found[(norm(player), mk, book, point)] = {
+            "o": over,
+            "u": under,
+            "type": "main",
+            "name": re.sub(r"\s*\([^)]*\)\s*$", "", str(player)),
+        }
+    return found
+
+
+def run_dunkapi(key, now=None, api_fn=None, refresh=False):
+    """Fetch upcoming NBA player props (pts, reb, ast, pra) from DunkAPI in one call per game."""
+    api_fn = api_fn or dunkapi_call
+    DUNK_CREDITS["used"] = 0
+    DUNK_CREDITS["remaining"] = None
+    cache = {} if refresh else load_cache()
+    new_cache, fresh_keys, games_cached = {}, set(), 0
+    now = now or datetime.now(timezone.utc)
+    errors, warnings = [], []
+    proj_by_key = {}
+    opp_by_game_team = {}
+    if PROJECTIONS.exists():
+        proj = json.loads(PROJECTIONS.read_text(encoding="utf-8"))
+        ours_by_game = {}
+        for p in proj["players"]:
+            ours_by_game.setdefault((p["game_date"], p["team"] if p["home"] else p["opp"], p["opp"] if p["home"] else p["team"]), {})[norm(p["name"])] = p
+            proj_by_key[(p["game_date"], p["team"], p["name"])] = p
+            opp_by_game_team[(p["game_date"], p["team"])] = p["opp"]
+    else:
+        log(f"Note: {PROJECTIONS} not found; building roster lookup from {SCHEDULE_CSV} + {GAMES_CSV}")
+        ours_by_game, opp_by_game_team = build_ours_from_csv()
+
+    sched = api_fn("get_schedule", {"days": 2}, key)
+    events = (sched.get("data") or {}).get("games") if isinstance(sched, dict) else []
+    if not isinstance(events, list):
+        raise LinesError(f"unexpected DunkAPI schedule answer: {str(sched)[:150]}")
+    horizon = now + timedelta(hours=LOOKAHEAD_HOURS)
+    upcoming = []
+    for e in events:
+        try:
+            t = datetime.fromisoformat(str(e["starts_at"]).replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if now - timedelta(minutes=1) <= t <= horizon:
+            upcoming.append((t, e))
+    upcoming.sort(key=lambda x: x[0])
+    upcoming = upcoming[:MAX_EVENTS]
+    log(f"DunkAPI lists {len(events)} NBA games, {len(upcoming)} start in the next {LOOKAHEAD_HOURS} hours")
+
+    out_players, unmatched, book_players, matched_players, games_matched, requests = {}, [], 0, 0, 0, 1
+    for t, e in upcoming:
+        home_info = e.get("home") or {}
+        away_info = e.get("away") or {}
+        home = TEAM_CODES.get(home_info.get("name")) or home_info.get("abbrev")
+        away = TEAM_CODES.get(away_info.get("name")) or away_info.get("abbrev")
+        if not home or not away:
+            warnings.append(f"unknown team in DunkAPI game {e.get('game_id')}: {away_info} / {home_info}")
+            continue
+        d = et_date(e["starts_at"])
+        ours = None
+        for off in (0, -1, 1):
+            gd = (d + timedelta(days=off)).strftime("%d/%m/%Y")
+            if (gd, home, away) in ours_by_game:
+                ours, game_date = ours_by_game[(gd, home, away)], gd
+                break
+        if ours is None:
+            warnings.append(f"no projections for {away} at {home} on {d.strftime('%d/%m/%Y')} (lines skipped)")
+            continue
+        eid = f"dunk:{e['game_id']}"
+        cached = cache.get(eid)
+        if cached and cached.get("game_date") == game_date and cached.get("markets") == list(MARKET_KEYS) and cached.get("players"):
+            for ent in cached["players"]:
+                out_players[(ent["d"], ent["t"], ent["n"])] = ent
+            games_matched += 1
+            games_cached += 1
+            new_cache[eid] = cached
+            continue
+        before = set(out_players)
+        resp = api_fn("get_player_props", {"game_id": str(e["game_id"]), "limit": 2000}, key)
+        requests += 1
+        props = (resp.get("data") or {}).get("props") if isinstance(resp, dict) else []
+        found = parse_dunkapi_props(props)
+        if not found:
+            warnings.append(f"{away} at {home}: no player lines posted yet on DunkAPI")
+            continue
+        games_matched += 1
+        names_seen = set()
+        for (pn, mk, book, point), rec in found.items():
+            names_seen.add(pn)
+            p = ours.get(pn)
+            if p is None:
+                continue
+            ent = out_players.setdefault((game_date, p["team"], p["name"]), {"n": p["name"], "t": p["team"], "d": game_date})
+            ent.setdefault(mk, {"m": [], "a": []})
+            ent[mk]["m"].append([book, point, rec["o"], rec["u"]])
+        keys_game = set(out_players) - before
+        fresh_keys |= keys_game
+        if len(keys_game) >= MIN_PLAYERS_TO_CACHE:
+            new_cache[eid] = {"game_date": game_date, "commence": e["starts_at"], "fetched": stamp(now),
+                              "markets": list(MARKET_KEYS),
+                              "players": [out_players[k] for k in keys_game]}
+        book_players += len(names_seen)
+        matched_players += len([n for n in names_seen if n in ours])
+        for n in names_seen:
+            if n not in ours:
+                unmatched.append(n)
+    if upcoming and games_matched == 0:
+        errors.append("no game had readable player lines on DunkAPI (see warnings)")
+    share = matched_players / book_players if book_players else 1.0
+    if book_players and share < MIN_MATCH_SHARE:
+        warnings.append(f"only {matched_players} of {book_players} book players matched our players ({share:.0%})")
+    players = list(out_players.values())
+    for p in players:
+        for mk in MARKET_KEYS:
+            if mk in p:
+                p[mk]["m"].sort(key=lambda r: (r[0], r[1]))
+                p[mk]["a"].sort(key=lambda r: (r[0], r[1]))
+    DATA.mkdir(exist_ok=True)
+    save_cache(new_cache)
+    OUT.write_text(json.dumps({
+        "fetched": stamp(now), "epoch": int(now.timestamp()), "books": BOOKS, "source": "DunkAPI",
+        "games": games_matched, "players": players}, separators=(",", ":")), encoding="utf-8")
+    health = {"run": stamp(now), "source": "DunkAPI", "ok": not errors, "errors": errors, "warnings": warnings, "warning_count": len(warnings),
+              "events_listed": len(events), "events_upcoming": len(upcoming), "games_with_lines": games_matched,
+              "players_with_lines": len(players), "book_players_unmatched": len(set(unmatched)), "unmatched_examples": sorted(set(unmatched))[:15],
+              "requests_this_run": requests, "games_reused_from_cache": games_cached,
+              "credits_used_this_run": DUNK_CREDITS["used"], "credits_remaining": DUNK_CREDITS["remaining"]}
+    health["history_rows_added"] = append_history(now, [out_players[k] for k in fresh_keys], proj_by_key, opp_by_game_team)
+    health["markets_priced"] = {mk: sum(1 for p in players if p.get(mk, {}).get("m")) for mk in MARKET_KEYS}
+    HEALTH.write_text(json.dumps(health, indent=2), encoding="utf-8")
+    log(f"Lines (DunkAPI) for {len(players)} players in {games_matched} games ({requests} requests, {DUNK_CREDITS['used']} credits used, {DUNK_CREDITS['remaining']} remaining). Wrote {OUT}")
+    for w in warnings:
+        log(f"  WARNING: {w}")
+    for er in errors:
+        log(f"  ERROR: {er}")
+    return health
+
+
 def main():
-    key = os.environ.get("PROPLINE_API_KEY", "").strip()
+    propline_key = os.environ.get("PROPLINE_API_KEY", "").strip()
+    dunk_key = os.environ.get("DUNKAPI_API_KEY", "").strip()
+    refresh = "--refresh" in sys.argv
+    source = "auto"
+    if "--source" in sys.argv:
+        idx = sys.argv.index("--source")
+        if idx + 1 < len(sys.argv):
+            source = sys.argv[idx + 1].strip().lower()
     try:
-        if not key:
-            raise LinesError("PROPLINE_API_KEY is not set. Add it as a repository secret (Settings > Secrets and variables > Actions)")
-        health = run(key, refresh="--refresh" in sys.argv)
+        if source == "dunkapi":
+            if not dunk_key:
+                raise LinesError("DUNKAPI_API_KEY is not set.")
+            health = run_dunkapi(dunk_key, refresh=refresh)
+        elif source == "propline":
+            if not propline_key:
+                raise LinesError("PROPLINE_API_KEY is not set.")
+            health = run(propline_key, refresh=refresh)
+        else:
+            # Prefer PropLine (1,000 req/day free) to conserve DunkAPI's monthly credit balance.
+            if propline_key:
+                try:
+                    health = run(propline_key, refresh=refresh)
+                except LinesError as e:
+                    if not dunk_key:
+                        raise
+                    log(f"PropLine failed ({e}); falling back to DunkAPI")
+                    health = run_dunkapi(dunk_key, refresh=refresh)
+            elif dunk_key:
+                health = run_dunkapi(dunk_key, refresh=refresh)
+            else:
+                raise LinesError("Neither PROPLINE_API_KEY nor DUNKAPI_API_KEY is set. Add a repository secret in Settings > Secrets and variables > Actions")
     except LinesError as e:
         DATA.mkdir(exist_ok=True)
         HEALTH.write_text(json.dumps({"run": stamp(datetime.now(timezone.utc)), "ok": False, "errors": [str(e)], "warnings": [], "warning_count": 0}, indent=2), encoding="utf-8")

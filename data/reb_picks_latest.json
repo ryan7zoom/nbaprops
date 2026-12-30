@@ -1,0 +1,13 @@
+{
+  "updated_utc": "2026-12-30T20:41:16Z",
+  "market": "reb",
+  "label": "REB",
+  "model_ready": false,
+  "days_collected": 0,
+  "rows_collected": 0,
+  "min_days": 15,
+  "min_rows": 300,
+  "logged_new": 0,
+  "picks": [],
+  "top": []
+}

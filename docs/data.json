@@ -1570,5 +1570,37 @@
         "fta": 5
       }
     }
-  ]
+  ],
+  "markets": {
+    "pra": {
+      "label": "PRA",
+      "model_ready": false,
+      "days_collected": 0,
+      "rows_collected": 0,
+      "min_days": 15,
+      "min_rows": 300,
+      "count": 0,
+      "picks": []
+    },
+    "reb": {
+      "label": "REB",
+      "model_ready": false,
+      "days_collected": 0,
+      "rows_collected": 0,
+      "min_days": 15,
+      "min_rows": 300,
+      "count": 0,
+      "picks": []
+    },
+    "ast": {
+      "label": "AST",
+      "model_ready": false,
+      "days_collected": 0,
+      "rows_collected": 0,
+      "min_days": 15,
+      "min_rows": 300,
+      "count": 0,
+      "picks": []
+    }
+  }
 }
