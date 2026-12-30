@@ -31,8 +31,10 @@ import json
 import math
 import sys
 from collections import defaultdict, deque
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+GMT8 = timezone(timedelta(hours=8))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grade_lines import dec, fair_power, norm  # noqa: E402
@@ -1130,8 +1132,9 @@ def run_predict() -> int:
         "top": top,
     }, indent=2), encoding="utf-8")
 
+    updated_gmt8 = datetime.now(GMT8).strftime("%Y-%m-%d %H:%M GMT+8")
     md = [
-        "## Today's Top NBA Points Picks",
+        f"## Today's Top NBA Points Picks ({updated_gmt8})",
         "",
     ]
     if not top:
@@ -1143,7 +1146,7 @@ def run_predict() -> int:
         )
         md.append("|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|")
         for r in top:
-            px = f"{r['price']:+d}"
+            px = f"{dec(r['price']):.2f}"
             md.append(
                 f"| {r['player']} | {r['team']} | {r['line']:g} | **{r['side']}** | {px} ({r['book']}) "
                 f"| {r['model_p']:.1%} | {r['mkt_p']:.1%} | {r['ev']:+.1%} | {r['usg_trend']:+.3f} "
@@ -1297,9 +1300,10 @@ def run_grade() -> int:
     roi_s = f"{roi:+.2%}" if roi is not None else "—"
     clv_s = f"{avg_clv:+.2%}" if avg_clv is not None else "—"
     move_s = f"{avg_move:+.2f}" if avg_move is not None else "—"
+    updated_gmt8 = datetime.now(GMT8).strftime("%Y-%m-%d %H:%M GMT+8")
     md = [
         "",
-        "## PTS Singles — Running Grade & CLV Tracker",
+        f"## PTS Singles — Running Grade & CLV Tracker ({updated_gmt8})",
         "",
         "| Record (W-L-P) | DNP | Pending | Win Rate | Units | ROI | Avg CLV (same line) | Avg Line Move |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -1308,7 +1312,7 @@ def run_grade() -> int:
     ]
     recent = graded_rows[-15:]
     if recent:
-        md.append("| Date | Player | Team | Pick | Price | Actual | Status | Close | CLV |")
+        md.append("| Date | Player | Team | Pick | Odds | Actual | Status | Close | CLV |")
         md.append("|---|---|---|---:|---:|---:|---|---:|---:|")
         for g in reversed(recent):
             act_s = f"{g['actual_pts']:g}" if g["actual_pts"] is not None else "—"
@@ -1316,7 +1320,7 @@ def run_grade() -> int:
             c_s = f"{g['clv_same_line']:+.2%}" if g["clv_same_line"] is not None else "—"
             md.append(
                 f"| {g['game_date']} | {g['player']} | {g['team']} | {g['side']} {g['line']:g} | "
-                f"{g['price']:+d} | {act_s} | {g['status']} | {cl_s} | {c_s} |"
+                f"{dec(g['price']):.2f} | {act_s} | {g['status']} | {cl_s} | {c_s} |"
             )
     text = "\n".join(md) + "\n"
     print(text)

@@ -908,7 +908,12 @@
 
     const fmtPct = (v) => (v == null ? '—' : `${(v * 100).toFixed(1)}%`);
     const fmtSignedPct = (v) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}%`);
-    const fmtOdds = (v) => (v == null ? '—' : `${v > 0 ? '+' : ''}${v}`);
+    const fmtOdds = (v) => {
+      if (v == null || Number.isNaN(Number(v))) return '—';
+      const n = Number(v);
+      const d = n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n);
+      return d.toFixed(2);
+    };
     const fmtBook = (b) => {
       const map = { draftkings: 'DraftKings', fanduel: 'FanDuel', betmgm: 'BetMGM', caesars: 'Caesars' };
       return map[String(b || '').toLowerCase()] || (b || '');
@@ -923,7 +928,7 @@
       if (!utc) return 'Just updated';
       const dt = new Date(utc);
       if (Number.isNaN(dt.getTime())) return utc;
-      return `Updated ${dt.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
+      return `Updated ${dt.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Etc/GMT-8' })} GMT+8`;
     };
 
     function shotLoadDesc(v) {

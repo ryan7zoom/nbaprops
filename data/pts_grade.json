@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2026-12-30T19:44:30Z",
-  "total": 131,
+  "updated_utc": "2026-12-30T20:21:24Z",
+  "total": 134,
   "wins": 56,
   "losses": 33,
   "pushes": 0,
   "dnp": 1,
-  "pending": 41,
+  "pending": 44,
   "win_rate": 0.6292,
   "units": 17.21,
   "roi": 0.1934,
-  "clv_samples": 110,
-  "avg_clv_same_line": -0.0462,
-  "avg_line_move_in_favor": -0.023,
+  "clv_samples": 112,
+  "avg_clv_same_line": -0.0461,
+  "avg_line_move_in_favor": -0.03,
   "picks": [
     {
       "game_date": "2026-12-28",
@@ -2108,6 +2108,54 @@
       "close_line": 19.5,
       "clv_same_line": -0.0235,
       "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-30",
+      "team": "UTAH",
+      "player": "Ace Bailey",
+      "line": 13.5,
+      "side": "UNDER",
+      "price": -118,
+      "book": "fanduel",
+      "ev": 0.0309,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 13.5,
+      "clv_same_line": -0.0365,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-30",
+      "team": "PHX",
+      "player": "Khaman Maluach",
+      "line": 9.5,
+      "side": "UNDER",
+      "price": -114,
+      "book": "fanduel",
+      "ev": 0.0135,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 9.5,
+      "clv_same_line": -0.0464,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-30",
+      "team": "NY",
+      "player": "OG Anunoby",
+      "line": 15.5,
+      "side": "UNDER",
+      "price": -105,
+      "book": "draftkings",
+      "ev": 0.0194,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 16.5,
+      "clv_same_line": null,
+      "line_move_in_favor": -1.0
     }
   ]
 }

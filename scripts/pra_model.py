@@ -625,14 +625,15 @@ def run_predict() -> int:
         qualified = [r for r in picks if r["ev"] >= 0.01]
         top = qualified[:15]
         logged_new = _log_picks(qualified, now_utc)
-        md = ["", "## Today's Top NBA PRA Picks", ""]
+        updated_gmt8 = datetime.now(pm.GMT8).strftime("%Y-%m-%d %H:%M GMT+8")
+        md = ["", f"## Today's Top NBA PRA Picks ({updated_gmt8})", ""]
         if not top:
             md.append("_No PRA picks met the minimum edge threshold today._")
         else:
             md.append("| Player | Team | PRA Line | Bet | Odds (Book) | Our Win Chance | Sportsbook Chance | Expected Profit | Missing PRA |")
             md.append("|---|---|---:|---|---:|---:|---:|---:|---:|")
             for r in top:
-                md.append(f"| {r['player']} | {r['team']} | {r['line']:g} | **{r['side']}** | {r['price']:+d} ({r['book']}) | {r['model_p']:.1%} | {r['mkt_p']:.1%} | {r['ev']:+.1%} | {r['missing_pra']:.1f} |")
+                md.append(f"| {r['player']} | {r['team']} | {r['line']:g} | **{r['side']}** | {dec(r['price']):.2f} ({r['book']}) | {r['model_p']:.1%} | {r['mkt_p']:.1%} | {r['ev']:+.1%} | {r['missing_pra']:.1f} |")
     else:
         picks.sort(key=lambda r: -r["missing_pra"])
         top = picks[:15]
