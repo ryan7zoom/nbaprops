@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2026-12-30T07:37:39Z",
-  "total": 128,
+  "updated_utc": "2026-12-30T09:40:27Z",
+  "total": 129,
   "wins": 56,
   "losses": 33,
   "pushes": 0,
   "dnp": 1,
-  "pending": 38,
+  "pending": 39,
   "win_rate": 0.6292,
   "units": 17.21,
   "roi": 0.1934,
-  "clv_samples": 109,
-  "avg_clv_same_line": -0.0471,
-  "avg_line_move_in_favor": -0.039,
+  "clv_samples": 108,
+  "avg_clv_same_line": -0.0468,
+  "avg_line_move_in_favor": -0.023,
   "picks": [
     {
       "game_date": "2026-12-28",
@@ -1498,7 +1498,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 10.5,
-      "clv_same_line": -0.0972,
+      "clv_same_line": -0.0914,
       "line_move_in_favor": 0.0
     },
     {
@@ -1530,7 +1530,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.0054,
+      "clv_same_line": -0.0095,
       "line_move_in_favor": 0.0
     },
     {
@@ -1546,7 +1546,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 14.5,
-      "clv_same_line": -0.0639,
+      "clv_same_line": -0.0553,
       "line_move_in_favor": 0.0
     },
     {
@@ -1562,7 +1562,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 5.5,
-      "clv_same_line": -0.06,
+      "clv_same_line": -0.0622,
       "line_move_in_favor": 0.0
     },
     {
@@ -1593,9 +1593,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 28.5,
-      "clv_same_line": -0.0449,
-      "line_move_in_favor": 0.0
+      "close_line": 27.5,
+      "clv_same_line": null,
+      "line_move_in_favor": 1.0
     },
     {
       "game_date": "2026-12-30",
@@ -1610,7 +1610,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": 0.0084,
+      "clv_same_line": -0.0595,
       "line_move_in_favor": 0.0
     },
     {
@@ -1690,7 +1690,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.0576,
+      "clv_same_line": -0.0503,
       "line_move_in_favor": 0.0
     },
     {
@@ -1770,7 +1770,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 29.5,
-      "clv_same_line": -0.0542,
+      "clv_same_line": -0.0625,
       "line_move_in_favor": 0.0
     },
     {
@@ -1786,7 +1786,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 26.5,
-      "clv_same_line": -0.0614,
+      "clv_same_line": -0.0657,
       "line_move_in_favor": 0.0
     },
     {
@@ -1802,7 +1802,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 13.5,
-      "clv_same_line": -0.0235,
+      "clv_same_line": -0.0493,
       "line_move_in_favor": 0.0
     },
     {
@@ -1818,7 +1818,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.0531,
+      "clv_same_line": -0.0349,
       "line_move_in_favor": 0.0
     },
     {
@@ -1866,7 +1866,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 16.5,
-      "clv_same_line": -0.0062,
+      "clv_same_line": 0.0135,
       "line_move_in_favor": 0.0
     },
     {
@@ -1881,9 +1881,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 14.5,
-      "clv_same_line": -0.0171,
-      "line_move_in_favor": 0.0
+      "close_line": 13.5,
+      "clv_same_line": null,
+      "line_move_in_favor": 1.0
     },
     {
       "game_date": "2026-12-30",
@@ -1914,7 +1914,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 20.5,
-      "clv_same_line": -0.0589,
+      "clv_same_line": -0.0195,
       "line_move_in_favor": 0.0
     },
     {
@@ -1946,7 +1946,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 17.5,
-      "clv_same_line": -0.0221,
+      "clv_same_line": -0.075,
       "line_move_in_favor": 0.0
     },
     {
@@ -1962,7 +1962,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.0593,
+      "clv_same_line": -0.0614,
       "line_move_in_favor": 0.0
     },
     {
@@ -1978,7 +1978,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 21.5,
-      "clv_same_line": -0.0714,
+      "clv_same_line": -0.0624,
       "line_move_in_favor": 0.0
     },
     {
@@ -1994,7 +1994,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 5.5,
-      "clv_same_line": -0.0632,
+      "clv_same_line": 0.0278,
       "line_move_in_favor": 0.0
     },
     {
@@ -2010,7 +2010,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 5.5,
-      "clv_same_line": -0.0171,
+      "clv_same_line": 0.0107,
       "line_move_in_favor": 0.0
     },
     {
@@ -2026,7 +2026,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 13.5,
-      "clv_same_line": -0.0434,
+      "clv_same_line": -0.0614,
       "line_move_in_favor": 0.0
     },
     {
@@ -2058,7 +2058,23 @@
       "status": "PENDING",
       "units": null,
       "close_line": 17.5,
-      "clv_same_line": 0.0409,
+      "clv_same_line": 0.0182,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-30",
+      "team": "PHX",
+      "player": "Collin Gillespie",
+      "line": 10.5,
+      "side": "UNDER",
+      "price": -102,
+      "book": "fanduel",
+      "ev": 0.0687,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 10.5,
+      "clv_same_line": -0.0008,
       "line_move_in_favor": 0.0
     }
   ]

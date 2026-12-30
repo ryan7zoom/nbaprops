@@ -127,3 +127,4 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-30T07:37:38Z,2026-12-30,NO,Jeremiah Fears,13.5,UNDER,-102,fanduel,0.5104,0.483,0.0109,-0.0389,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-30T07:37:38Z,2026-12-30,DET,Paul Reed,12.5,UNDER,102,fanduel,0.5071,0.4739,0.0244,0.0808,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-30T07:37:38Z,2026-12-30,WSH,Kyshawn George,17.5,OVER,100,fanduel,0.5059,0.5205,0.0119,0.0396,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-30T09:40:25Z,2026-12-30,PHX,Collin Gillespie,10.5,UNDER,-102,fanduel,0.5396,0.5045,0.0687,-0.0118,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
