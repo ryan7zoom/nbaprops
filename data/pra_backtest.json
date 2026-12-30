@@ -1,0 +1,9 @@
+{
+  "ready": false,
+  "days_collected": 0,
+  "days_required": 15,
+  "rows_collected": 0,
+  "rows_required": 300,
+  "lines_in_history": 0,
+  "note": "PRA closing-line collection is active in scripts/lines.py. Market-anchored walk-forward backtest unlocks automatically once enough closing lines accumulate."
+}

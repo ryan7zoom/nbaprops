@@ -39,7 +39,7 @@ CACHE = DATA / "lines_cache.json"
 
 BASE = "https://api.prop-line.com/v1"
 SPORT = "basketball_nba"
-MARKETS = {"player_points": "pts"}
+MARKETS = {"player_points": "pts", "player_points_rebounds_assists": "pra"}
 MARKET_KEYS = tuple(MARKETS.values())
 BOOKS = ["draftkings", "fanduel"]
 MAX_EVENTS = 20
@@ -336,7 +336,7 @@ def run(key, now=None, api_fn=None, refresh=False):
             continue
         eid = str(e["id"])
         cached = cache.get(eid)
-        if cached and cached.get("game_date") == game_date and cached.get("players"):
+        if cached and cached.get("game_date") == game_date and cached.get("markets") == list(MARKET_KEYS) and cached.get("players"):
             for ent in cached["players"]:
                 out_players[(ent["d"], ent["t"], ent["n"])] = ent
             games_matched += 1
@@ -364,6 +364,7 @@ def run(key, now=None, api_fn=None, refresh=False):
         fresh_keys |= keys_game
         if len(keys_game) >= MIN_PLAYERS_TO_CACHE:
             new_cache[eid] = {"game_date": game_date, "commence": e["commence_time"], "fetched": stamp(now),
+                              "markets": list(MARKET_KEYS),
                               "players": [out_players[k] for k in keys_game]}
         book_players += len(names_seen)
         matched_players += len([n for n in names_seen if n in ours])
