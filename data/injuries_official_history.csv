@@ -9577,3 +9577,20 @@ report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_no
 2026-12-29T21:30-05:00,2026-12-30T02:30+00:00,2026-12-29,22:00,PHI@SAC,PHI,"James,LeBron",lebron james,Available,Rupture/Tear Injury/Illness-LowBack/Sciatica Management,2026-12-29_09_30PM,2
 2026-12-29T21:45-05:00,2026-12-30T02:45+00:00,2026-12-29,22:30,HOU@LAL,HOU,"Eason,Tari",tari eason,Out,Injury/Illness-LeftITBandTightness,2026-12-29_09_45PM,2
 2026-12-29T21:45-05:00,2026-12-30T02:45+00:00,2026-12-29,22:30,HOU@LAL,LAL,"Doncic,Luka",luka doncic,Available,Injury/Illness-RightQuadriceps Contusion,2026-12-29_09_45PM,2
+2026-12-30T12:00-05:00,2026-12-30T17:00+00:00,2026-12-30,19:00,NO@DET,NO,"Bey,Saddiq",saddiq bey,Out,Injury/Illness-Illness,2026-12-30_12_00PM,2
+2026-12-30T12:00-05:00,2026-12-30T17:00+00:00,2026-12-30,19:00,NO@DET,NO,"PorterJr.,Michael",michael porter,Questionable,Injury/Illness-Illness,2026-12-30_12_00PM,2
+2026-12-30T12:15-05:00,2026-12-30T17:15+00:00,2026-12-30,19:30,WSH@TOR,TOR,"Key,Tyreke",tyreke key,Out,GLeague-Two-Way,2026-12-30_12_15PM,2
+2026-12-30T12:15-05:00,2026-12-30T17:15+00:00,2026-12-30,19:30,WSH@TOR,TOR,"Smith,Malachi",malachi smith,Out,GLeague-Two-Way,2026-12-30_12_15PM,2
+2026-12-30T12:15-05:00,2026-12-30T17:15+00:00,2026-12-30,21:00,NY@UTAH,NY,"Shamet,Landry",landry shamet,Available,Injury/Illness-RightCalfStrain,2026-12-30_12_15PM,2
+2026-12-30T12:30-05:00,2026-12-30T17:30+00:00,2026-12-30,19:30,WSH@TOR,TOR,"Key,Tyreke",tyreke key,Available,GLeague-Two-Way,2026-12-30_12_30PM,2
+2026-12-30T12:30-05:00,2026-12-30T17:30+00:00,2026-12-30,19:30,WSH@TOR,TOR,"Smith,Malachi",malachi smith,Available,GLeague-Two-Way,2026-12-30_12_30PM,2
+2026-12-30T12:45-05:00,2026-12-30T17:45+00:00,2026-12-30,19:30,WSH@TOR,WSH,"George,Kyshawn",kyshawn george,Out,Injury/Illness-RightGroinStrain,2026-12-30_12_45PM,2
+2026-12-30T12:45-05:00,2026-12-30T17:45+00:00,2026-12-30,19:30,WSH@TOR,WSH,"Riley,Will",will riley,Out,Injury/Illness-Migraine,2026-12-30_12_45PM,2
+2026-12-30T13:15-05:00,2026-12-30T18:15+00:00,2026-12-30,20:00,BOS@CHI,BOS,"Carter,Devin",devin carter,Out,Injury/Illness-RightWristSprain,2026-12-30_01_15PM,2
+2026-12-30T13:30-05:00,2026-12-30T18:30+00:00,2026-12-30,20:00,BOS@CHI,CHI,"Awaka,Tobe",tobe awaka,Out,GLeague-Two-Way,2026-12-30_01_30PM,2
+2026-12-30T13:30-05:00,2026-12-30T18:30+00:00,2026-12-30,20:00,BOS@CHI,CHI,"Claxton,Nic",nic claxton,Probable,Injury/Illness-LeftMidfootSprain,2026-12-30_01_30PM,2
+2026-12-30T13:30-05:00,2026-12-30T18:30+00:00,2026-12-30,20:00,BOS@CHI,CHI,"Collins,Zach",zach collins,Probable,Injury/Illness-Illness,2026-12-30_01_30PM,2
+2026-12-30T13:30-05:00,2026-12-30T18:30+00:00,2026-12-30,20:00,BOS@CHI,CHI,"Sellers,Jaylin",jaylin sellers,Out,GLeague-Two-Way,2026-12-30_01_30PM,2
+2026-12-30T13:30-05:00,2026-12-30T18:30+00:00,2026-12-30,20:00,BOS@CHI,CHI,"Smith,Jalen",jalen smith,Out,Injury/Illness-LeftCalfStrain,2026-12-30_01_30PM,2
+2026-12-30T13:30-05:00,2026-12-30T18:30+00:00,2026-12-30,20:00,BOS@CHI,CHI,"Swain,Dailyn",dailyn swain,Out,GLeague-OnAssignment,2026-12-30_01_30PM,2
+2026-12-30T13:30-05:00,2026-12-30T18:30+00:00,2026-12-30,21:00,NY@UTAH,UTAH,"Hayes,Jaxson",jaxson hayes,Questionable,Injury/Illness-LeftKneeTendinitis,2026-12-30_01_30PM,2

@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-30T15:18:24Z",
-  "total": 129,
+  "updated_utc": "2026-12-30T19:44:30Z",
+  "total": 131,
   "wins": 56,
   "losses": 33,
   "pushes": 0,
   "dnp": 1,
-  "pending": 39,
+  "pending": 41,
   "win_rate": 0.6292,
   "units": 17.21,
   "roi": 0.1934,
-  "clv_samples": 108,
-  "avg_clv_same_line": -0.0468,
+  "clv_samples": 110,
+  "avg_clv_same_line": -0.0462,
   "avg_line_move_in_favor": -0.023,
   "picks": [
     {
@@ -2075,6 +2075,38 @@
       "units": null,
       "close_line": 10.5,
       "clv_same_line": -0.0008,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-30",
+      "team": "WSH",
+      "player": "Bilal Coulibaly",
+      "line": 7.5,
+      "side": "OVER",
+      "price": -118,
+      "book": "fanduel",
+      "ev": 0.0384,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 7.5,
+      "clv_same_line": -0.0054,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-30",
+      "team": "WSH",
+      "player": "AJ Dybantsa",
+      "line": 19.5,
+      "side": "OVER",
+      "price": -112,
+      "book": "fanduel",
+      "ev": 0.0561,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 19.5,
+      "clv_same_line": -0.0235,
       "line_move_in_favor": 0.0
     }
   ]
