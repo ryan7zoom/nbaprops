@@ -133,3 +133,8 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-30T20:07:42Z,2026-12-30,UTAH,Ace Bailey,13.5,UNDER,-118,fanduel,0.558,0.5215,0.0309,0.0045,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2026-12-30T20:07:42Z,2026-12-30,PHX,Khaman Maluach,9.5,UNDER,-114,fanduel,0.5399,0.508,0.0135,-0.0626,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2026-12-30T20:07:42Z,2026-12-30,NY,OG Anunoby,15.5,UNDER,-105,draftkings,0.5221,0.4818,0.0194,-0.0461,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-30T21:15:45Z,2026-12-30,GS,Charles Bassey,11.5,OVER,-108,fanduel,0.5376,0.5238,0.0353,-0.0438,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-30T21:15:45Z,2026-12-30,TOR,Collin Murray-Boyles,15.5,UNDER,-113,fanduel,0.5368,0.5057,0.0119,0.061,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-30T21:15:45Z,2026-12-30,DET,Ausar Thompson,11.5,UNDER,100,fanduel,0.5232,0.4977,0.0464,0.053,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-30T21:15:45Z,2026-12-30,CHI,Caleb Wilson,11.5,UNDER,101,draftkings,0.5191,0.5205,0.0434,-0.0264,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-30T21:15:45Z,2026-12-30,WSH,Tre Johnson,12.5,OVER,100,draftkings,0.5151,0.4694,0.0301,0.0022,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter

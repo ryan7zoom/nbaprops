@@ -1,5 +1,5 @@
 {
-  "run": "31/12/2026 03:44 GMT+8",
+  "run": "31/12/2026 05:15 GMT+8",
   "ok": true,
   "errors": [],
   "warnings": [
@@ -22,15 +22,23 @@
   "events_listed": 54,
   "events_upcoming": 20,
   "games_with_lines": 6,
-  "players_with_lines": 73,
-  "book_players_unmatched": 0,
-  "unmatched_examples": [],
-  "requests_this_run": 15,
-  "games_reused_from_cache": 6,
-  "requests_left_today": 909,
+  "players_with_lines": 85,
+  "book_players_unmatched": 4,
+  "unmatched_examples": [
+    "alexandre sarr",
+    "cameron thomas",
+    "carlton carrington",
+    "nicolas claxton"
+  ],
+  "requests_this_run": 21,
+  "games_reused_from_cache": 0,
+  "requests_left_today": 888,
   "daily_limit": 1000,
-  "history_rows_added": 0,
+  "history_rows_added": 542,
   "markets_priced": {
-    "pts": 73
+    "pts": 84,
+    "reb": 80,
+    "ast": 63,
+    "pra": 67
   }
 }
