@@ -61,13 +61,14 @@ A cached run uses existing results where possible. Use `--refresh` to ignore the
 
 `scripts/pts_model.py --backtest` performs a strict chronological walk-forward backtest. Features are built only from information available before each game, preventing same-day and future information from leaking into a prediction.
 
-The live model anchors to the de-vigged closing-market probability and adds three residual features:
+The live model anchors to the de-vigged closing-market probability and adds four residual features:
 
 | Feature | Meaning |
 |---|---|
 | `f_usg_l5_l20` | Recent 5-game usage relative to the 20-game baseline |
 | `f_missing_pts` | Points per game removed by teammates listed Out or Doubtful |
 | `f_blowout_star` | Blowout-margin mismatch adjusted for the player's recent starting rate |
+| `f_miss_x_starter` | Missing teammate PPG interacted with recent starting rate (books under-adjust bench/role players more than starters) |
 
 The backtest compares the live model with a coin flip, the closing market, the previous model, and several alternative feature sets. It writes `data/pts_backtest.json` with out-of-sample log-loss, Brier score, ROI, and closing-line value.
 

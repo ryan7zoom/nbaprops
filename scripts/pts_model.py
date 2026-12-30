@@ -51,9 +51,9 @@ OUT_GRADE = DATA / "pts_grade.json"
 DOCS_DIR = Path("docs")
 OUT_DOCS_DATA = DOCS_DIR / "data.json"
 
-LIVE_FEATS = ["logit_mkt", "f_usg_l5_l20", "f_missing_pts", "f_blowout_star"]
+LIVE_FEATS = ["logit_mkt", "f_usg_l5_l20", "f_missing_pts", "f_blowout_star", "f_miss_x_starter"]
 LIVE_L2 = 50.0
-LIVE_MODEL_NAME = "Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star"
+LIVE_MODEL_NAME = "Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter"
 LOG_COLS = [
     "logged_utc", "game_date", "team", "player", "line", "side",
     "price", "book", "model_p", "mkt_p", "ev", "usg_trend", "model",
@@ -526,6 +526,7 @@ def build_dataset(lines_map: dict[tuple[str, str, str], dict]) -> list[dict]:
             t_mgn = (sum(team_margin_hist[r["team"]]) / len(team_margin_hist[r["team"]])) if team_margin_hist[r["team"]] else 0.0
             o_mgn = (sum(team_margin_hist[opp]) / len(team_margin_hist[opp])) if team_margin_hist[opp] else 0.0
             f_blowout_star = abs(t_mgn - o_mgn) * starter_l5
+            f_miss_x_starter = missing_pts * starter_l5
 
             dataset.append({
                 "game_date": gdate,
@@ -559,6 +560,7 @@ def build_dataset(lines_map: dict[tuple[str, str, str], dict]) -> list[dict]:
                 "f_usg_l5_l20": f_usg_l5_l20,
                 "f_missing_pts": missing_pts,
                 "f_blowout_star": f_blowout_star,
+                "f_miss_x_starter": f_miss_x_starter,
                 "f_ts_diff": ts_diff,
                 "f_opp_def": opp_def - 1.0,
                 "f_env": (opp_pa + team_pf - 226.0) / 10.0,
@@ -709,7 +711,7 @@ def run_backtest() -> int:
     # Walk-forward market-anchored models
     all_residual_feats = [
         "logit_mkt", "f_proj_diff", "f_l5_diff", "f_l10_diff", "f_ewma_diff", "f_szn_diff",
-        "f_min_trend", "f_usg_trend", "f_usg_l5_l20", "f_missing_pts", "f_blowout_star", "f_ts_diff", "f_opp_def", "f_env",
+        "f_min_trend", "f_usg_trend", "f_usg_l5_l20", "f_missing_pts", "f_blowout_star", "f_miss_x_starter", "f_ts_diff", "f_opp_def", "f_env",
         "f_b2b", "f_home", "f_starter_l5", "f_line_z", "f_line_move", "f_fair_move", "f_dk_fd",
     ]
     models = [
@@ -724,7 +726,8 @@ def run_backtest() -> int:
         ("12. Market + ALL features (L2=2000)", all_residual_feats, 2000.0),
         ("13. Market + usg_trend (prev LIVE)", ["logit_mkt", "f_usg_trend"], 50.0),
         ("14. Mkt+usg_l5_l20+miss (prev LIVE)", ["logit_mkt", "f_usg_l5_l20", "f_missing_pts"], 50.0),
-        ("15. Mkt+usg+miss+blowout_star(LIVE)", LIVE_FEATS, LIVE_L2),
+        ("15. Mkt+usg+miss+blowout (prev LIVE)", ["logit_mkt", "f_usg_l5_l20", "f_missing_pts", "f_blowout_star"], 50.0),
+        ("16. Mkt+usg+miss+blow+m*st(LIVE)", LIVE_FEATS, LIVE_L2),
     ]
 
     for label, feats, l2 in models:
@@ -1026,7 +1029,8 @@ def run_predict() -> int:
         else:
             f_blowout_star = 0.0
 
-        x = [1.0, logit(fair_o), f_usg_l5_l20, missing_pts, f_blowout_star]
+        f_miss_x_starter = missing_pts * starter_l5
+        x = [1.0, logit(fair_o), f_usg_l5_l20, missing_pts, f_blowout_star, f_miss_x_starter]
         xs = apply_standardizer([x], means, stds)[0]
         p_over = sigmoid(sum(wi * xi for wi, xi in zip(w, xs)))
         p_under = 1.0 - p_over
