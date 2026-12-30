@@ -102,3 +102,4 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-30T03:41:15Z,2026-12-30,BOS,Payton Pritchard,14.5,UNDER,-106,fanduel,0.5489,0.4788,0.0668,0.0221,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-30T03:41:15Z,2026-12-30,BOS,Jayson Tatum,27.5,UNDER,-114,fanduel,0.5485,0.5,0.0297,0.0719,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
 2026-12-30T03:41:15Z,2026-12-30,BOS,Neemias Queta,11.5,UNDER,-114,fanduel,0.5449,0.5,0.0228,0.0581,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star
+2026-12-30T03:44:09Z,2026-12-30,NY,Karl-Anthony Towns,20.5,UNDER,-108,fanduel,0.5297,0.5034,0.0202,-0.0736,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star

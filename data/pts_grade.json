@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-30T03:41:16Z",
-  "total": 103,
+  "updated_utc": "2026-12-30T03:44:11Z",
+  "total": 104,
   "wins": 38,
   "losses": 24,
   "pushes": 0,
   "dnp": 0,
-  "pending": 41,
+  "pending": 42,
   "win_rate": 0.6129,
   "units": 10.46,
   "roi": 0.1688,
-  "clv_samples": 88,
-  "avg_clv_same_line": -0.0496,
+  "clv_samples": 89,
+  "avg_clv_same_line": -0.0486,
   "avg_line_move_in_favor": 0.0,
   "picks": [
     {
@@ -1530,7 +1530,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.0639,
+      "clv_same_line": -0.0385,
       "line_move_in_favor": 0.0
     },
     {
@@ -1594,7 +1594,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 28.5,
-      "clv_same_line": -0.0639,
+      "clv_same_line": -0.0805,
       "line_move_in_favor": 0.0
     },
     {
@@ -1610,7 +1610,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.0639,
+      "clv_same_line": 0.0005,
       "line_move_in_favor": 0.0
     },
     {
@@ -1659,6 +1659,22 @@
       "units": null,
       "close_line": 11.5,
       "clv_same_line": -0.0614,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-30",
+      "team": "NY",
+      "player": "Karl-Anthony Towns",
+      "line": 20.5,
+      "side": "UNDER",
+      "price": -108,
+      "book": "fanduel",
+      "ev": 0.0202,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 20.5,
+      "clv_same_line": -0.0305,
       "line_move_in_favor": 0.0
     }
   ]
