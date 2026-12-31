@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2026-12-30T21:15:46Z",
-  "total": 139,
+  "updated_utc": "2026-12-31T01:11:29Z",
+  "total": 156,
   "wins": 56,
   "losses": 33,
   "pushes": 0,
   "dnp": 1,
-  "pending": 49,
+  "pending": 66,
   "win_rate": 0.6292,
   "units": 17.21,
   "roi": 0.1934,
-  "clv_samples": 110,
-  "avg_clv_same_line": -0.0483,
-  "avg_line_move_in_favor": -0.022,
+  "clv_samples": 125,
+  "avg_clv_same_line": -0.0515,
+  "avg_line_move_in_favor": -0.064,
   "picks": [
     {
       "game_date": "2026-12-28",
@@ -1530,7 +1530,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.0197,
+      "clv_same_line": -0.0095,
       "line_move_in_favor": 0.0
     },
     {
@@ -1546,7 +1546,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 14.5,
-      "clv_same_line": -0.1077,
+      "clv_same_line": -0.0553,
       "line_move_in_favor": 0.0
     },
     {
@@ -1610,7 +1610,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.0887,
+      "clv_same_line": -0.1057,
       "line_move_in_favor": 0.0
     },
     {
@@ -1674,7 +1674,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 20.5,
-      "clv_same_line": -0.037,
+      "clv_same_line": -0.0545,
       "line_move_in_favor": 0.0
     },
     {
@@ -1689,9 +1689,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 9.5,
-      "clv_same_line": -0.1377,
-      "line_move_in_favor": 0.0
+      "close_line": 12.5,
+      "clv_same_line": null,
+      "line_move_in_favor": -3.0
     },
     {
       "game_date": "2026-12-30",
@@ -1705,9 +1705,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 9.5,
-      "clv_same_line": null,
-      "line_move_in_favor": 1.0
+      "close_line": 10.5,
+      "clv_same_line": -0.1102,
+      "line_move_in_favor": 0.0
     },
     {
       "game_date": "2026-12-30",
@@ -1721,9 +1721,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 10.5,
-      "clv_same_line": -0.1102,
-      "line_move_in_favor": 0.0
+      "close_line": 11.5,
+      "clv_same_line": null,
+      "line_move_in_favor": -1.0
     },
     {
       "game_date": "2026-12-30",
@@ -1738,7 +1738,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 7.5,
-      "clv_same_line": -0.0576,
+      "clv_same_line": -0.1279,
       "line_move_in_favor": 0.0
     },
     {
@@ -1769,9 +1769,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 29.5,
-      "clv_same_line": -0.075,
-      "line_move_in_favor": 0.0
+      "close_line": 30.5,
+      "clv_same_line": null,
+      "line_move_in_favor": -1.0
     },
     {
       "game_date": "2026-12-30",
@@ -1785,9 +1785,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 27.5,
-      "clv_same_line": null,
-      "line_move_in_favor": -1.0
+      "close_line": 26.5,
+      "clv_same_line": -0.1103,
+      "line_move_in_favor": 0.0
     },
     {
       "game_date": "2026-12-30",
@@ -1802,7 +1802,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 13.5,
-      "clv_same_line": -0.1072,
+      "clv_same_line": -0.1135,
       "line_move_in_favor": 0.0
     },
     {
@@ -1818,7 +1818,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.0735,
+      "clv_same_line": -0.0632,
       "line_move_in_favor": 0.0
     },
     {
@@ -1833,9 +1833,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 13.5,
+      "close_line": 14.5,
       "clv_same_line": null,
-      "line_move_in_favor": -1.0
+      "line_move_in_favor": -2.0
     },
     {
       "game_date": "2026-12-30",
@@ -1850,7 +1850,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 11.5,
-      "clv_same_line": -0.074,
+      "clv_same_line": -0.0614,
       "line_move_in_favor": 0.0
     },
     {
@@ -1866,7 +1866,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 16.5,
-      "clv_same_line": -0.079,
+      "clv_same_line": -0.0898,
       "line_move_in_favor": 0.0
     },
     {
@@ -1977,9 +1977,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 21.5,
-      "clv_same_line": 0.0136,
-      "line_move_in_favor": 0.0
+      "close_line": 22.5,
+      "clv_same_line": null,
+      "line_move_in_favor": -1.0
     },
     {
       "game_date": "2026-12-30",
@@ -1994,7 +1994,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 5.5,
-      "clv_same_line": 0.0096,
+      "clv_same_line": -0.0676,
       "line_move_in_favor": 0.0
     },
     {
@@ -2010,7 +2010,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 5.5,
-      "clv_same_line": 0.013,
+      "clv_same_line": 0.0154,
       "line_move_in_favor": 0.0
     },
     {
@@ -2074,7 +2074,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 10.5,
-      "clv_same_line": -0.0233,
+      "clv_same_line": 0.006,
       "line_move_in_favor": 0.0
     },
     {
@@ -2122,7 +2122,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 13.5,
-      "clv_same_line": -0.097,
+      "clv_same_line": -0.0889,
       "line_move_in_favor": 0.0
     },
     {
@@ -2154,7 +2154,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 15.5,
-      "clv_same_line": -0.0416,
+      "clv_same_line": -0.0593,
       "line_move_in_favor": 0.0
     },
     {
@@ -2170,7 +2170,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 11.5,
-      "clv_same_line": 0.0088,
+      "clv_same_line": -0.0872,
       "line_move_in_favor": 0.0
     },
     {
@@ -2235,6 +2235,278 @@
       "units": null,
       "close_line": 12.5,
       "clv_same_line": -0.0612,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "MIN",
+      "player": "Trey Lyles",
+      "line": 8.5,
+      "side": "OVER",
+      "price": -122,
+      "book": "fanduel",
+      "ev": 0.1507,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 8.5,
+      "clv_same_line": -0.0616,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "SA",
+      "player": "Devin Vassell",
+      "line": 11.5,
+      "side": "UNDER",
+      "price": -138,
+      "book": "fanduel",
+      "ev": 0.044,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 11.5,
+      "clv_same_line": -0.0576,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "MIN",
+      "player": "Cody Williams",
+      "line": 6.5,
+      "side": "OVER",
+      "price": -108,
+      "book": "fanduel",
+      "ev": 0.1477,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 6.5,
+      "clv_same_line": -0.0673,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "SA",
+      "player": "Carter Bryant",
+      "line": 5.5,
+      "side": "UNDER",
+      "price": -114,
+      "book": "fanduel",
+      "ev": 0.109,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 5.5,
+      "clv_same_line": -0.0614,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "SA",
+      "player": "Dylan Harper",
+      "line": 19.5,
+      "side": "UNDER",
+      "price": -130,
+      "book": "fanduel",
+      "ev": 0.033,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 19.5,
+      "clv_same_line": -0.0602,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-30",
+      "team": "UTAH",
+      "player": "Brice Sensabaugh",
+      "line": 7.5,
+      "side": "OVER",
+      "price": -115,
+      "book": "fanduel",
+      "ev": 0.066,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 7.5,
+      "clv_same_line": 0.0106,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "MIN",
+      "player": "Donte DiVincenzo",
+      "line": 10.5,
+      "side": "OVER",
+      "price": -120,
+      "book": "fanduel",
+      "ev": 0.0391,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 10.5,
+      "clv_same_line": -0.0628,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "IND",
+      "player": "Aaron Nesmith",
+      "line": 14.5,
+      "side": "UNDER",
+      "price": -120,
+      "book": "fanduel",
+      "ev": 0.0292,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 14.5,
+      "clv_same_line": -0.0628,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "SA",
+      "player": "Julian Champagnie",
+      "line": 9.5,
+      "side": "UNDER",
+      "price": -118,
+      "book": "fanduel",
+      "ev": 0.0137,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 9.5,
+      "clv_same_line": -0.0639,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "CHA",
+      "player": "Naz Reid",
+      "line": 17.5,
+      "side": "UNDER",
+      "price": -114,
+      "book": "fanduel",
+      "ev": 0.0275,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 17.5,
+      "clv_same_line": -0.0614,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "SA",
+      "player": "Stephon Castle",
+      "line": 16.5,
+      "side": "UNDER",
+      "price": -114,
+      "book": "fanduel",
+      "ev": 0.0254,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 16.5,
+      "clv_same_line": -0.0614,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "CHA",
+      "player": "Dennis Schroder",
+      "line": 11.5,
+      "side": "UNDER",
+      "price": -114,
+      "book": "fanduel",
+      "ev": 0.0202,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 11.5,
+      "clv_same_line": -0.0614,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "MIA",
+      "player": "Klay Thompson",
+      "line": 13.5,
+      "side": "UNDER",
+      "price": -110,
+      "book": "fanduel",
+      "ev": 0.0186,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 13.5,
+      "clv_same_line": -0.0668,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "MIA",
+      "player": "Pelle Larsson",
+      "line": 9.5,
+      "side": "UNDER",
+      "price": 100,
+      "book": "fanduel",
+      "ev": 0.0485,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 9.5,
+      "clv_same_line": -0.0714,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "DEN",
+      "player": "Jamal Murray",
+      "line": 25.5,
+      "side": "UNDER",
+      "price": -102,
+      "book": "fanduel",
+      "ev": 0.0248,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 25.5,
+      "clv_same_line": -0.0716,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "CHA",
+      "player": "Grayson Allen",
+      "line": 13.5,
+      "side": "UNDER",
+      "price": -102,
+      "book": "fanduel",
+      "ev": 0.0199,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 13.5,
+      "clv_same_line": -0.0676,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2026-12-31",
+      "team": "MIA",
+      "player": "Giannis Antetokounmpo",
+      "line": 25.5,
+      "side": "UNDER",
+      "price": 100,
+      "book": "fanduel",
+      "ev": 0.0255,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 25.5,
+      "clv_same_line": -0.0714,
       "line_move_in_favor": 0.0
     }
   ]
