@@ -155,3 +155,9 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-31T01:11:28Z,2026-12-31,DEN,Jamal Murray,25.5,UNDER,-102,fanduel,0.5175,0.4688,0.0248,0.0764,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2026-12-31T01:11:28Z,2026-12-31,CHA,Grayson Allen,13.5,UNDER,-102,fanduel,0.515,0.4708,0.0199,0.0172,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2026-12-31T01:11:28Z,2026-12-31,MIA,Giannis Antetokounmpo,25.5,UNDER,100,fanduel,0.5128,0.4643,0.0255,0.0093,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T03:48:27Z,2026-12-31,CLE,Jarrett Allen,13.5,UNDER,-138,fanduel,0.5972,0.5464,0.0299,0.0211,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T03:48:27Z,2026-12-31,CLE,Evan Mobley,17.5,UNDER,-132,fanduel,0.5873,0.5357,0.0321,0.0229,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T03:48:27Z,2026-12-31,CLE,Sam Merrill,10.5,UNDER,-120,fanduel,0.561,0.5112,0.0284,0.0136,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T03:48:27Z,2026-12-31,CLE,Craig Porter Jr.,4.5,UNDER,-118,fanduel,0.5519,0.5067,0.0196,-0.015,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T03:48:27Z,2026-12-31,ORL,Desmond Bane,19.5,UNDER,-114,fanduel,0.5409,0.5,0.0153,0.0405,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T03:48:27Z,2026-12-31,CLE,James Harden,19.5,UNDER,-110,fanduel,0.5332,0.4866,0.0178,0.0001,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
