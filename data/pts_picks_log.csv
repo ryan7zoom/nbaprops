@@ -191,3 +191,15 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2026-12-31T08:08:57Z,2026-12-31,ATL,Nickeil Alexander-Walker,22.5,UNDER,100,fanduel,0.5153,0.5182,0.0306,0.0322,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2026-12-31T08:08:57Z,2026-12-31,MIA,Bam Adebayo,18.5,UNDER,-103,draftkings,0.5146,0.4762,0.0142,-0.0347,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2026-12-31T08:08:57Z,2026-12-31,MIN,Ayo Dosunmu,18.5,OVER,-102,fanduel,0.512,0.4795,0.0139,-0.0236,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,MIL,Ousmane Dieng,7.5,OVER,-108,fanduel,0.5691,0.5329,0.0961,-0.0214,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,MIA,Davion Mitchell,12.5,UNDER,-118,fanduel,0.5618,0.5283,0.0378,-0.0544,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,SA,Tobias Harris,9.5,UNDER,-121,draftkings,0.5615,0.5361,0.0256,-0.1046,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,BKN,Jordan Poole,8.5,UNDER,100,fanduel,0.5601,0.5,0.1202,0.1103,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,ORL,Tristan da Silva,13.5,UNDER,-119,draftkings,0.5593,0.5205,0.0293,0.0333,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,DEN,Christian Braun,11.5,UNDER,-113,fanduel,0.5406,0.5114,0.019,0.0047,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,MIA,Ryan Conwell,6.5,UNDER,101,draftkings,0.5343,0.4671,0.0739,-0.0117,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,MIA,Andrew Wiggins,5.5,UNDER,-102,draftkings,0.5299,0.4729,0.0494,-0.0503,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,ORL,Kevin Porter Jr.,11.5,UNDER,-107,draftkings,0.5245,0.4864,0.0146,0.1208,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,CLE,Donovan Mitchell,25.5,UNDER,100,fanduel,0.5155,0.4886,0.031,-0.074,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,ORL,Nikola Vucevic,8.5,UNDER,-103,draftkings,0.5148,0.4841,0.0146,0.0033,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2026-12-31T17:34:34Z,2026-12-31,MIN,LaMelo Ball,21.5,OVER,-102,fanduel,0.5116,0.4795,0.0131,-0.0221,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter

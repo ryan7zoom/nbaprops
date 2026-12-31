@@ -9696,3 +9696,8 @@ report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_no
 2026-12-30T21:30-05:00,2026-12-31T02:30+00:00,2026-12-30,22:00,HOU@GS,HOU,"Sengun,Alperen",alperen sengun,Available,Injury/Illness-RightHandSprain,2026-12-30_09_30PM,2
 2026-12-31T00:00-05:00,2026-12-31T05:00+00:00,2026-12-31,15:00,ORL@IND,ORL,"Isaac,Jonathan",jonathan isaac,Out,tendon Injury/Illness-LeftKneeInjury,2026-12-31_12_00AM,2
 2026-12-31T00:00-05:00,2026-12-31T05:00+00:00,2026-12-31,15:00,ORL@IND,ORL,"Nelson,Izaiyah",izaiyah nelson,Out,Management Injury/Illness-Leftankleinjury,2026-12-31_12_00AM,2
+2026-12-31T09:45-05:00,2026-12-31T14:45+00:00,2026-12-31,13:00,SA@CHA,CHA,"Williams,Grant",grant williams,Out,PersonalReasons,2026-12-31_09_45AM,2
+2026-12-31T12:00-05:00,2026-12-31T17:00+00:00,2026-12-31,13:00,SA@CHA,SA,"Brown,Maliq",maliq brown,Out,GLeague-Two-Way,2026-12-31_12_00PM,2
+2026-12-31T12:00-05:00,2026-12-31T17:00+00:00,2026-12-31,13:00,SA@CHA,SA,"JonesGarcia,David",david jonesgarcia,Out,GLeague-Two-Way,2026-12-31_12_00PM,2
+2026-12-31T12:00-05:00,2026-12-31T17:00+00:00,2026-12-31,15:00,LAC@CLE,LAC,"Miller,Jordan",jordan miller,Out,Management Injury/Illness-LeftRotatorCuff Surgery,2026-12-31_12_00PM,2
+2026-12-31T12:00-05:00,2026-12-31T17:00+00:00,2026-12-31,15:00,LAC@CLE,LAC,"Wagler,Keaton",keaton wagler,Questionable,Injury/Illness-LeftShoulder Soreness,2026-12-31_12_00PM,2
