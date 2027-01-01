@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2027-01-01T05:46:30Z",
-  "total": 236,
+  "updated_utc": "2027-01-01T08:24:35Z",
+  "total": 248,
   "wins": 105,
   "losses": 85,
   "pushes": 0,
   "dnp": 5,
-  "pending": 41,
+  "pending": 53,
   "win_rate": 0.5526,
   "units": 9.32,
   "roi": 0.049,
-  "clv_samples": 196,
-  "avg_clv_same_line": -0.05,
-  "avg_line_move_in_favor": -0.03,
+  "clv_samples": 206,
+  "avg_clv_same_line": -0.0504,
+  "avg_line_move_in_favor": -0.028,
   "picks": [
     {
       "game_date": "2026-12-28",
@@ -3290,7 +3290,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 12.5,
-      "clv_same_line": -0.043,
+      "clv_same_line": -0.0613,
       "line_move_in_favor": 0.0
     },
     {
@@ -3305,9 +3305,9 @@
       "actual_pts": null,
       "status": "PENDING",
       "units": null,
-      "close_line": 21.5,
-      "clv_same_line": -0.0538,
-      "line_move_in_favor": 0.0
+      "close_line": 20.5,
+      "clv_same_line": null,
+      "line_move_in_favor": 1.0
     },
     {
       "game_date": "2027-01-01",
@@ -3322,7 +3322,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.045,
+      "clv_same_line": -0.0689,
       "line_move_in_favor": 0.0
     },
     {
@@ -3370,7 +3370,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 19.5,
-      "clv_same_line": -0.0678,
+      "clv_same_line": -0.0273,
       "line_move_in_favor": 0.0
     },
     {
@@ -3386,7 +3386,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 18.5,
-      "clv_same_line": -0.021,
+      "clv_same_line": -0.0742,
       "line_move_in_favor": 0.0
     },
     {
@@ -3402,7 +3402,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 10.5,
-      "clv_same_line": -0.0742,
+      "clv_same_line": -0.0955,
       "line_move_in_favor": 0.0
     },
     {
@@ -3418,7 +3418,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 12.5,
-      "clv_same_line": -0.0754,
+      "clv_same_line": -0.0709,
       "line_move_in_favor": 0.0
     },
     {
@@ -3434,7 +3434,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 8.5,
-      "clv_same_line": -0.045,
+      "clv_same_line": -0.1072,
       "line_move_in_favor": 0.0
     },
     {
@@ -3498,7 +3498,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 15.5,
-      "clv_same_line": -0.0084,
+      "clv_same_line": -0.0221,
       "line_move_in_favor": 0.0
     },
     {
@@ -3514,7 +3514,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 6.5,
-      "clv_same_line": -0.0659,
+      "clv_same_line": -0.0647,
       "line_move_in_favor": 0.0
     },
     {
@@ -3530,7 +3530,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 4.5,
-      "clv_same_line": -0.0602,
+      "clv_same_line": -0.0752,
       "line_move_in_favor": 0.0
     },
     {
@@ -3546,7 +3546,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 11.5,
-      "clv_same_line": -0.0616,
+      "clv_same_line": -0.051,
       "line_move_in_favor": 0.0
     },
     {
@@ -3562,7 +3562,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 12.5,
-      "clv_same_line": -0.0614,
+      "clv_same_line": -0.0401,
       "line_move_in_favor": 0.0
     },
     {
@@ -3594,7 +3594,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 10.5,
-      "clv_same_line": -0.0585,
+      "clv_same_line": -0.0577,
       "line_move_in_favor": 0.0
     },
     {
@@ -3610,7 +3610,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 23.5,
-      "clv_same_line": -0.0618,
+      "clv_same_line": -0.0714,
       "line_move_in_favor": 0.0
     },
     {
@@ -3626,7 +3626,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 9.5,
-      "clv_same_line": -0.0602,
+      "clv_same_line": -0.0594,
       "line_move_in_favor": 0.0
     },
     {
@@ -3642,7 +3642,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 7.5,
-      "clv_same_line": -0.0663,
+      "clv_same_line": -0.0751,
       "line_move_in_favor": 0.0
     },
     {
@@ -3658,7 +3658,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 7.5,
-      "clv_same_line": -0.0618,
+      "clv_same_line": -0.0959,
       "line_move_in_favor": 0.0
     },
     {
@@ -3674,7 +3674,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 18.5,
-      "clv_same_line": -0.0639,
+      "clv_same_line": -0.0721,
       "line_move_in_favor": 0.0
     },
     {
@@ -3690,7 +3690,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 17.5,
-      "clv_same_line": -0.0545,
+      "clv_same_line": -0.0504,
       "line_move_in_favor": 0.0
     },
     {
@@ -3722,7 +3722,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 12.5,
-      "clv_same_line": -0.0639,
+      "clv_same_line": -0.0427,
       "line_move_in_favor": 0.0
     },
     {
@@ -3738,7 +3738,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 20.5,
-      "clv_same_line": -0.0614,
+      "clv_same_line": -0.0571,
       "line_move_in_favor": 0.0
     },
     {
@@ -3754,7 +3754,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 18.5,
-      "clv_same_line": -0.0673,
+      "clv_same_line": -0.0808,
       "line_move_in_favor": 0.0
     },
     {
@@ -3770,7 +3770,7 @@
       "status": "PENDING",
       "units": null,
       "close_line": 18.5,
-      "clv_same_line": -0.0716,
+      "clv_same_line": -0.0409,
       "line_move_in_favor": 0.0
     },
     {
@@ -3786,8 +3786,200 @@
       "status": "PENDING",
       "units": null,
       "close_line": 6.5,
-      "clv_same_line": -0.0714,
+      "clv_same_line": -0.0842,
       "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "DET",
+      "player": "Jalen Duren",
+      "line": 11.5,
+      "side": "UNDER",
+      "price": -110,
+      "book": "fanduel",
+      "ev": 0.0805,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 11.5,
+      "clv_same_line": 0.0173,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "PHI",
+      "player": "LeBron James",
+      "line": 16.5,
+      "side": "UNDER",
+      "price": -125,
+      "book": "draftkings",
+      "ev": 0.0183,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 16.5,
+      "clv_same_line": -0.0531,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "LAC",
+      "player": "Darius Garland",
+      "line": 16.5,
+      "side": "UNDER",
+      "price": -120,
+      "book": "draftkings",
+      "ev": 0.0265,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 16.5,
+      "clv_same_line": -0.0563,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "PHI",
+      "player": "VJ Edgecombe",
+      "line": 12.5,
+      "side": "UNDER",
+      "price": -118,
+      "book": "draftkings",
+      "ev": 0.0145,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 12.5,
+      "clv_same_line": -0.0553,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "PHI",
+      "player": "Joel Embiid",
+      "line": 21.5,
+      "side": "UNDER",
+      "price": -114,
+      "book": "draftkings",
+      "ev": 0.0124,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 21.5,
+      "clv_same_line": -0.055,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "DAL",
+      "player": "Sergio de Larrea",
+      "line": 7.5,
+      "side": "OVER",
+      "price": 102,
+      "book": "fanduel",
+      "ev": 0.089,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 7.5,
+      "clv_same_line": -0.0519,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "ORL",
+      "player": "Nikola Vucevic",
+      "line": 8.5,
+      "side": "UNDER",
+      "price": -104,
+      "book": "fanduel",
+      "ev": 0.039,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 8.5,
+      "clv_same_line": -0.0326,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "WSH",
+      "player": "Tre Johnson",
+      "line": 11.5,
+      "side": "OVER",
+      "price": -108,
+      "book": "draftkings",
+      "ev": 0.0112,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 11.5,
+      "clv_same_line": -0.0589,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "ORL",
+      "player": "Jalen Suggs",
+      "line": 13.5,
+      "side": "UNDER",
+      "price": -102,
+      "book": "fanduel",
+      "ev": 0.0326,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 13.5,
+      "clv_same_line": -0.0143,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "TOR",
+      "player": "Immanuel Quickley",
+      "line": 17.5,
+      "side": "UNDER",
+      "price": -102,
+      "book": "fanduel",
+      "ev": 0.0321,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 17.5,
+      "clv_same_line": -0.0503,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "WSH",
+      "player": "Alex Sarr",
+      "line": 13.5,
+      "side": "OVER",
+      "price": 102,
+      "book": "fanduel",
+      "ev": 0.0108,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 13.5,
+      "clv_same_line": -0.075,
+      "line_move_in_favor": 0.0
+    },
+    {
+      "game_date": "2027-01-01",
+      "team": "TOR",
+      "player": "Jakob Poeltl",
+      "line": 11.5,
+      "side": "UNDER",
+      "price": 106,
+      "book": "draftkings",
+      "ev": 0.0126,
+      "actual_pts": null,
+      "status": "PENDING",
+      "units": null,
+      "close_line": 12.5,
+      "clv_same_line": null,
+      "line_move_in_favor": -1.0
     }
   ]
 }

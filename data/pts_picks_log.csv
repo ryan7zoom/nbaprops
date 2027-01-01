@@ -235,3 +235,15 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2027-01-01T05:46:29Z,2027-01-01,WSH,Trae Young,18.5,OVER,-108,fanduel,0.5352,0.4843,0.0308,0.0242,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2027-01-01T05:46:29Z,2027-01-01,WSH,AJ Dybantsa,18.5,OVER,-102,fanduel,0.5253,0.4688,0.0402,0.0051,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2027-01-01T05:46:29Z,2027-01-01,WSH,Bub Carrington,6.5,OVER,100,fanduel,0.5078,0.4643,0.0157,-0.0231,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,DET,Jalen Duren,11.5,UNDER,-110,fanduel,0.566,0.5329,0.0805,0.1163,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,PHI,LeBron James,16.5,UNDER,-125,draftkings,0.5657,0.5261,0.0183,0.0182,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,LAC,Darius Garland,16.5,UNDER,-120,draftkings,0.5599,0.5147,0.0265,0.0022,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,PHI,VJ Edgecombe,12.5,UNDER,-118,draftkings,0.5491,0.5114,0.0145,0.0088,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,PHI,Joel Embiid,21.5,UNDER,-114,draftkings,0.5393,0.5034,0.0124,0.0005,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,DAL,Sergio de Larrea,7.5,OVER,102,fanduel,0.5391,0.4694,0.089,0.0095,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,ORL,Nikola Vucevic,8.5,UNDER,-104,fanduel,0.5297,0.4932,0.039,-0.032,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,WSH,Tre Johnson,11.5,OVER,-108,draftkings,0.525,0.4886,0.0112,0.0011,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,ORL,Jalen Suggs,13.5,UNDER,-102,fanduel,0.5214,0.4977,0.0326,-0.0797,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,TOR,Immanuel Quickley,17.5,UNDER,-102,fanduel,0.5212,0.4795,0.0321,0.1174,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,WSH,Alex Sarr,13.5,OVER,102,fanduel,0.5004,0.4579,0.0108,0.0588,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T08:24:33Z,2027-01-01,TOR,Jakob Poeltl,11.5,UNDER,106,draftkings,0.4916,0.4541,0.0126,0.099,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
