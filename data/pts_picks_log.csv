@@ -218,3 +218,20 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2027-01-01T03:56:14Z,2027-01-01,HOU,Amen Thompson,15.5,UNDER,-110,fanduel,0.5399,0.4888,0.0308,-0.0663,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2027-01-01T03:56:14Z,2027-01-01,DAL,Santi Aldama,15.5,OVER,102,fanduel,0.5241,0.4579,0.0587,0.0247,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2027-01-01T03:56:14Z,2027-01-01,UTAH,Josh Okogie,6.5,OVER,104,fanduel,0.4988,0.4536,0.0176,-0.0276,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,PHI,Kentavious Caldwell-Pope,4.5,UNDER,-130,fanduel,0.6116,0.5312,0.0821,0.0539,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,ORL,Kevin Porter Jr.,11.5,UNDER,-122,fanduel,0.6041,0.5157,0.0992,0.0807,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,ORL,Anthony Black,12.5,UNDER,-114,fanduel,0.5857,0.5,0.0996,0.0665,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,UTAH,Mo Bamba,5.5,OVER,-121,draftkings,0.5763,0.517,0.0526,-0.0893,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,ORL,Wendell Carter Jr.,10.5,UNDER,-132,fanduel,0.5763,0.5357,0.0129,-0.0096,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,PHI,Tyrese Maxey,23.5,UNDER,-125,fanduel,0.576,0.5212,0.0367,0.0753,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,WSH,Will Riley,9.5,OVER,-130,fanduel,0.5747,0.5312,0.0168,-0.0325,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,PHI,Anfernee Simons,7.5,UNDER,-112,fanduel,0.5647,0.4933,0.0689,0.01,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,WSH,Bilal Coulibaly,7.5,OVER,-125,fanduel,0.5647,0.5212,0.0164,0.0083,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,ORL,Desmond Bane,18.5,UNDER,-118,fanduel,0.5624,0.5067,0.0391,0.0431,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,UTAH,Keyonte George,17.5,OVER,-123,draftkings,0.5599,0.5215,0.0151,0.0495,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,BOS,Mitchell Robinson,4.5,UNDER,-108,draftkings,0.5591,0.4886,0.0767,0.0053,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,ORL,Tristan da Silva,12.5,UNDER,-118,fanduel,0.5535,0.5067,0.0225,0.0089,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,PHI,Jaylen Brown,20.5,UNDER,-114,fanduel,0.5472,0.5,0.0271,0.0426,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,WSH,Trae Young,18.5,OVER,-108,fanduel,0.5352,0.4843,0.0308,0.0242,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,WSH,AJ Dybantsa,18.5,OVER,-102,fanduel,0.5253,0.4688,0.0402,0.0051,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-01T05:46:29Z,2027-01-01,WSH,Bub Carrington,6.5,OVER,100,fanduel,0.5078,0.4643,0.0157,-0.0231,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
