@@ -1,87 +1,90 @@
 report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_norm,status,reason,file,norm_v
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Allen,Jarrett",jarrett allen,Questionable,Injury/Illness-RightKneeInjury Management,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Austin,Zack",zack austin,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Omier,Norchad",norchad omier,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Tomlin,Nae'Qwan",naeqwan tomlin,Out,Injury/Illness-LowBackStress,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Tyson,Jaylon",jaylon tyson,Questionable,Reaction Injury/Illness-RightAnkleInjury Management,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CLE,"UdehJr.,Ernest",ernest udeh,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CHA,"Ajayi,Michael",michael ajayi,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CHA,"Hall,PJ",pj hall,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CHA,"Knueppel,Kon",kon knueppel,Out,Injury/Illness-LeftHamstringStrain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,13:00,CLE@CHA,CHA,"White,Coby",coby white,Out,Injury/Illness-LeftGroinStrain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,NY,"Anunoby,OG",og anunoby,Questionable,Injury/Illness-LeftToeSprain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,NY,"Clarkson,Jordan",jordan clarkson,Out,Injury/Illness-RightFootSoreness,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,NY,"Diawara,Mohamed",mohamed diawara,Out,Injury/Illness-LeftCalfStrain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,NY,"McBride,Miles",miles mcbride,Out,Injury/Illness-LeftAthleticPubalgia,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,NY,"Shamet,Landry",landry shamet,Doubtful,Injury/Illness-RightShoulder,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,DEN,"Dunn,Kris",kris dunn,Out,Soreness LeagueSuspension,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,DEN,"Hachimura,Rui",rui hachimura,Out,Injury/Illness-Illness,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,DEN,"JonesJr.,Derrick",derrick jones,Out,Injury/Illness-RightAdductorStrain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,17:00,NY@DEN,DEN,"Jones,Spencer",spencer jones,Out,Injury/Illness-LeftThumbSprain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,MIA,"Donaldson,Tre",tre donaldson,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,MIA,"Goldin,Vladislav",vladislav goldin,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,MIA,"HardawayJr.,Tim",tim hardaway,Questionable,Injury/Illness-HeadIllness,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,MIA,"Larsson,Pelle",pelle larsson,Probable,Injury/Illness-LeftAnkleSoreness,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Bey,Saddiq",saddiq bey,Probable,Injury/Illness-Illness,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Dia,Malik",malik dia,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Johnson,AJ",aj johnson,Out,GLeague-OnAssignment,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Jones,Herbert",herbert jones,Questionable,Injury/Illness-RightAnkleSprain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,NO,"PierreJr.,Jaron",jaron pierre,Questionable,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,NO,"PorterJr.,Michael",michael porter,Questionable,Injury/Illness-Illness,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Reese,Julian",julian reese,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Williamson,Zion",zion williamson,Probable,Injury/Illness-LowerBackPain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,MIN,"Beringer,Joan",joan beringer,Out,Injury/Illness-LeftKneeSprain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,MIN,"Clark,Jaylen",jaylen clark,Out,Injury/Illness-RightHamstringStrain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,MIN,"Edwards,Anthony",anthony edwards,Out,Injury/Illness-RightKnee Arthroscopy,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,MIN,"Hyland,Bones",bones hyland,Out,Injury/Illness-RightAnkleSprain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,MIN,"Kuminga,Jonathan",jonathan kuminga,Out,Injury/Illness-RightShoulderSprain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,MIN,"ShannonJr,Terrence",terrence shannon,Questionable,Injury/Illness-LeftWristContusion,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,IND,"Haliburton,Tyrese",tyrese haliburton,Out,Injury/Illness-LeftHamstringStrain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,IND,"Jackson,Quenton",quenton jackson,Out,Injury/Illness-Left5thMetatarsal Fracture(JonesFracture),2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:00,MIN@IND,IND,"Sheppard,Ben",ben sheppard,Out,Injury/Illness-LeftMeniscusSurgery,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Castro,Rafael",rafael castro,Questionable,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Dennis,RayJ",rayj dennis,Questionable,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Gueye,Mouhamed",mouhamed gueye,Out,Injury/Illness-LeftFootFracture,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Johnson,Jalen",jalen johnson,Out,Injury/Illness-LeftAnkleSprain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Landale,Jock",jock landale,Out,Injury/Illness-LeftKnee Inflammation,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Newell,Asa",asa newell,Out,Injury/Illness-LeftGreatToeSurgery,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Veesaar,Henri",henri veesaar,Out,Injury/Illness-RightACLRepair/,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Surgery Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wilson,Jalen",jalen wilson,Questionable,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,LAL@CHI,LAL,"Grimes,Quentin",quentin grimes,Available,Injury/Illness-RightFingerSplint,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,LAL@CHI,LAL,"Kessler,Walker",walker kessler,Questionable,Injury/Illness-Illness,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,LAL@CHI,LAL,"Thiero,Adou",adou thiero,Available,Injury/Illness-FaceMask,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Awaka,Tobe",tobe awaka,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Giddey,Josh",josh giddey,Questionable,Injury/Illness-RightLowBack Spasms,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Sellers,Jaylin",jaylin sellers,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Smith,Jalen",jalen smith,Out,Injury/Illness-LeftCalfStrain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Swain,Dailyn",dailyn swain,Out,GLeague-OnAssignment,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Holmgren,Chet",chet holmgren,Out,Injury/Illness-RightKnee/Injury,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Mitchell,Ajay",ajay mitchell,Out,Recovery Injury/Illness-LeftKnee/TornACL- MCL,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Sorber,Thomas",thomas sorber,Out,Injury/Illness-RightKneeSurgery,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Wallace,Cason",cason wallace,Out,Injury/Illness-LeftShoulderSurgery,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Williams,Jalen",jalen williams,Out,Injury/Illness-LeftAnkleSurgery,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,BKN,"Johnson,Chaney",chaney johnson,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,BKN,"Powell,Drake",drake powell,Out,GLeague-OnAssignment,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,BKN,"Saraf,Ben",ben saraf,Out,GLeague-OnAssignment,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,BKN,"Traore,Nolan",nolan traore,Out,Injury/Illness-RightHamstringStrain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,GS,"ButlerIII,Jimmy",jimmy butler,Out,Injury/Illness-RightACLRepair/,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,GS,"Curry,Stephen",stephen curry,Probable,Surgery Injury/Illness-RightKneeContusion,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,GS,"Melton,De'Anthony",deanthony melton,Out,/BoneBruise Injury/Illness-LeftKneeInjury,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,GS,"PaytonII,Gary",gary payton,Out,Management Injury/Illness-LeftKneeInjury Management,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,20:30,BKN@GS,GS,"Podziemski,Brandin",brandin podziemski,Out,Injury/Illness-LeftObliqueTear,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,21:00,SAC@PHX,SAC,"Black,Leaky",leaky black,Out,Injury/Illness-LeftPlantarFasciitis,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,21:00,SAC@PHX,SAC,"Hunter,De'Andre",deandre hunter,Questionable,Injury/Illness-RightHipSoreness/,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,21:00,SAC@PHX,SAC,"Simmons,Ben",ben simmons,Out,Tightness Injury/Illness-RightAchillesTendon Repair/Surgery,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,21:00,SAC@PHX,SAC,"Vincent,Gabe",gabe vincent,Out,Injury/Illness-RightMCLSprain,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,21:00,SAC@PHX,PHX,"Brooks,Dillon",dillon brooks,Out,Injury/Illness-LeftKneeTendon,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,21:00,SAC@PHX,PHX,"Peat,Koa",koa peat,Out,Strain Injury/Illness-LeftAnkleBoney Edema,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,21:00,SAC@PHX,PHX,"Williams,Mark",mark williams,Out,Injury/Illness-LeftShoulderSurgery,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,22:00,BOS@POR,POR,"Carlson,Branden",branden carlson,Questionable,GLeague-OnAssignment,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,22:00,BOS@POR,POR,"Kent,Jayson",jayson kent,Questionable,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,22:00,BOS@POR,POR,"Krejci,Vit",vit krejci,Out,Injury/Illness-LeftAnkleFracture,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,22:00,BOS@POR,POR,"Morant,Ja",ja morant,Questionable,Injury/Illness-Illness,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,22:00,BOS@POR,POR,"Sharpe,Shaedon",shaedon sharpe,Out,Injury/Illness-RightMeniscus Surgery,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,22:00,BOS@POR,POR,"Tonje,John",john tonje,Questionable,GLeague-Two-Way,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,22:00,BOS@POR,POR,"Yang,Hansen",hansen yang,Questionable,GLeague-OnAssignment,2027-01-02_06_00AM,2
-2027-01-02T06:00-05:00,2027-01-02T11:00+00:00,2027-01-02,22:00,BOS@POR,POR,"Youngblood,Chris",chris youngblood,Out,GLeague-Two-Way,2027-01-02_06_00AM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Allen,Jarrett",jarrett allen,Out,Injury/Illness-RightKneeInjury Management,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Austin,Zack",zack austin,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Omier,Norchad",norchad omier,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CLE,"PorterJr.,Craig",craig porter,Out,Injury/Illness-Illness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Tomlin,Nae'Qwan",naeqwan tomlin,Out,Injury/Illness-LowBackStress,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Tyson,Jaylon",jaylon tyson,Available,Reaction Injury/Illness-RightAnkleInjury Management,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CLE,"UdehJr.,Ernest",ernest udeh,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CHA,"Ajayi,Michael",michael ajayi,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CHA,"Hall,PJ",pj hall,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CHA,"Kalkbrenner,Ryan",ryan kalkbrenner,Out,Injury/Illness-LeftThighSoreness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CHA,"Knueppel,Kon",kon knueppel,Out,Injury/Illness-LeftHamstringStrain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,13:00,CLE@CHA,CHA,"White,Coby",coby white,Out,Injury/Illness-LeftGroinStrain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,NY,"Anunoby,OG",og anunoby,Questionable,Injury/Illness-LeftToeSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,NY,"Clarkson,Jordan",jordan clarkson,Out,Injury/Illness-RightFootSoreness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,NY,"Diawara,Mohamed",mohamed diawara,Out,Injury/Illness-LeftCalfStrain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,NY,"McBride,Miles",miles mcbride,Out,Injury/Illness-LeftAthleticPubalgia,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,NY,"Shamet,Landry",landry shamet,Doubtful,Injury/Illness-RightShoulder,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,DEN,"Dunn,Kris",kris dunn,Out,Soreness LeagueSuspension,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,DEN,"Hachimura,Rui",rui hachimura,Out,Injury/Illness-Illness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,DEN,"JonesJr.,Derrick",derrick jones,Out,Injury/Illness-RightAdductorStrain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,17:00,NY@DEN,DEN,"Jones,Spencer",spencer jones,Out,Injury/Illness-LeftThumbSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,MIA,"Donaldson,Tre",tre donaldson,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,MIA,"Goldin,Vladislav",vladislav goldin,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,MIA,"HardawayJr.,Tim",tim hardaway,Questionable,Injury/Illness-HeadIllness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,MIA,"Larsson,Pelle",pelle larsson,Probable,Injury/Illness-LeftAnkleSoreness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,NO,"Bey,Saddiq",saddiq bey,Available,Injury/Illness-Illness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,NO,"Dia,Malik",malik dia,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,NO,"Johnson,AJ",aj johnson,Out,GLeague-OnAssignment,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,NO,"Jones,Herbert",herbert jones,Available,Injury/Illness-RightAnkleSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,NO,"PierreJr.,Jaron",jaron pierre,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,NO,"PorterJr.,Michael",michael porter,Available,Injury/Illness-Illness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,NO,"Reese,Julian",julian reese,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIA@NO,NO,"Williamson,Zion",zion williamson,Available,Injury/Illness-LowerBackPain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,MIN,"Beringer,Joan",joan beringer,Out,Injury/Illness-LeftKneeSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,MIN,"Clark,Jaylen",jaylen clark,Out,Injury/Illness-RightHamstringStrain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,MIN,"Edwards,Anthony",anthony edwards,Out,Injury/Illness-RightKnee Arthroscopy,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,MIN,"Hyland,Bones",bones hyland,Out,Injury/Illness-RightAnkleSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,MIN,"Kuminga,Jonathan",jonathan kuminga,Out,Injury/Illness-RightShoulderSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,MIN,"ShannonJr,Terrence",terrence shannon,Questionable,Injury/Illness-LeftWristContusion,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,IND,"Haliburton,Tyrese",tyrese haliburton,Out,Injury/Illness-LeftHamstringStrain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,IND,"Jackson,Quenton",quenton jackson,Out,Injury/Illness-Left5thMetatarsal Fracture(JonesFracture),2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:00,MIN@IND,IND,"Sheppard,Ben",ben sheppard,Out,Injury/Illness-LeftMeniscusSurgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Castro,Rafael",rafael castro,Questionable,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Dennis,RayJ",rayj dennis,Doubtful,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Gueye,Mouhamed",mouhamed gueye,Out,Injury/Illness-LeftFootFracture,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Johnson,Jalen",jalen johnson,Out,Injury/Illness-LeftAnkleSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Kispert,Corey",corey kispert,Out,PersonalReasons,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Landale,Jock",jock landale,Out,Injury/Illness-LeftKnee Inflammation,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Newell,Asa",asa newell,Out,Injury/Illness-LeftGreatToeSurgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Veesaar,Henri",henri veesaar,Out,Injury/Illness-RightACLRepair/ Surgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wilson,Jalen",jalen wilson,Questionable,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,LAL@CHI,LAL,"Grimes,Quentin",quentin grimes,Available,Injury/Illness-RightFingerSplint,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,LAL@CHI,LAL,"Kessler,Walker",walker kessler,Questionable,Injury/Illness-Illness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,LAL@CHI,LAL,"Thiero,Adou",adou thiero,Available,Injury/Illness-FaceMask,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Awaka,Tobe",tobe awaka,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Giddey,Josh",josh giddey,Doubtful,Injury/Illness-RightLowBack,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Sellers,Jaylin",jaylin sellers,Available,Spasms -,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Smith,Jalen",jalen smith,Out,Injury/Illness-LeftCalfStrain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Swain,Dailyn",dailyn swain,Out,Injury/Illness-LeftAnkleSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Holmgren,Chet",chet holmgren,Out,Injury/Illness-RightKnee/Injury,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Mitchell,Ajay",ajay mitchell,Out,Recovery Injury/Illness-LeftKnee/TornACL- MCL,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Sorber,Thomas",thomas sorber,Out,Injury/Illness-RightKneeSurgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Wallace,Cason",cason wallace,Out,Injury/Illness-LeftShoulderSurgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:00,UTAH@OKC,OKC,"Williams,Jalen",jalen williams,Out,Injury/Illness-LeftAnkleSurgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,BKN,"Johnson,Chaney",chaney johnson,Out,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,BKN,"Powell,Drake",drake powell,Out,GLeague-OnAssignment,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,BKN,"Saraf,Ben",ben saraf,Out,GLeague-OnAssignment,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,BKN,"Traore,Nolan",nolan traore,Out,Injury/Illness-RightHamstringStrain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,GS,"ButlerIII,Jimmy",jimmy butler,Out,Injury/Illness-RightACLRepair/,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,GS,"Curry,Stephen",stephen curry,Probable,Surgery Injury/Illness-RightKneeContusion,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,GS,"Melton,De'Anthony",deanthony melton,Out,/BoneBruise Injury/Illness-LeftKneeInjury,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,GS,"PaytonII,Gary",gary payton,Out,Management Injury/Illness-LeftKneeInjury Management,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,20:30,BKN@GS,GS,"Podziemski,Brandin",brandin podziemski,Out,Injury/Illness-LeftObliqueTear,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,21:00,SAC@PHX,SAC,"Black,Leaky",leaky black,Out,Injury/Illness-LeftPlantarFasciitis,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,21:00,SAC@PHX,SAC,"Hunter,De'Andre",deandre hunter,Questionable,Injury/Illness-RightHipSoreness/,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,21:00,SAC@PHX,SAC,"Simmons,Ben",ben simmons,Out,Tightness Injury/Illness-RightAchillesTendon Repair/Surgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,21:00,SAC@PHX,SAC,"Vincent,Gabe",gabe vincent,Out,Injury/Illness-RightMCLSprain,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,21:00,SAC@PHX,PHX,"Brooks,Dillon",dillon brooks,Out,Injury/Illness-LeftKneeTendon,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,21:00,SAC@PHX,PHX,"Peat,Koa",koa peat,Out,Strain Injury/Illness-LeftAnkleBoney Edema,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,21:00,SAC@PHX,PHX,"Williams,Mark",mark williams,Out,Injury/Illness-LeftShoulderSurgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,22:00,BOS@POR,POR,"Carlson,Branden",branden carlson,Questionable,GLeague-OnAssignment,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,22:00,BOS@POR,POR,"Kent,Jayson",jayson kent,Questionable,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,22:00,BOS@POR,POR,"Krejci,Vit",vit krejci,Out,Injury/Illness-LeftAnkleFracture,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,22:00,BOS@POR,POR,"Morant,Ja",ja morant,Questionable,Injury/Illness-Illness,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,22:00,BOS@POR,POR,"Sharpe,Shaedon",shaedon sharpe,Out,Injury/Illness-RightMeniscus Surgery,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,22:00,BOS@POR,POR,"Tonje,John",john tonje,Questionable,GLeague-Two-Way,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,22:00,BOS@POR,POR,"Yang,Hansen",hansen yang,Questionable,GLeague-OnAssignment,2027-01-02_12_45PM,2
+2027-01-02T12:45-05:00,2027-01-02T17:45+00:00,2027-01-02,22:00,BOS@POR,POR,"Youngblood,Chris",chris youngblood,Out,GLeague-Two-Way,2027-01-02_12_45PM,2

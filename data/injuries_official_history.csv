@@ -9925,3 +9925,20 @@ report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_no
 2027-01-01T21:45-05:00,2027-01-02T02:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2027-01-01_09_45PM,2
 2027-01-02T00:00-05:00,2027-01-02T05:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Veesaar,Henri",henri veesaar,Out,Injury/Illness-RightACLRepair/,2027-01-02_12_00AM,2
 2027-01-02T00:00-05:00,2027-01-02T05:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Surgery Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2027-01-02_12_00AM,2
+2027-01-02T10:15-05:00,2027-01-02T15:15+00:00,2027-01-02,13:00,CLE@CHA,CLE,"PorterJr.,Craig",craig porter,Questionable,Injury/Illness-Illness,2027-01-02_10_15AM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,13:00,CLE@CHA,CHA,"Kalkbrenner,Ryan",ryan kalkbrenner,Out,Injury/Illness-LeftThighSoreness,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Bey,Saddiq",saddiq bey,Available,Injury/Illness-Illness,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Jones,Herbert",herbert jones,Available,Injury/Illness-RightAnkleSprain,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:00,MIA@NO,NO,"PierreJr.,Jaron",jaron pierre,Out,GLeague-Two-Way,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:00,MIA@NO,NO,"PorterJr.,Michael",michael porter,Available,Injury/Illness-Illness,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:00,MIA@NO,NO,"Williamson,Zion",zion williamson,Available,Injury/Illness-LowerBackPain,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Dennis,RayJ",rayj dennis,Doubtful,GLeague-Two-Way,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Kispert,Corey",corey kispert,Out,PersonalReasons,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Veesaar,Henri",henri veesaar,Out,Injury/Illness-RightACLRepair/ Surgery,2027-01-02_12_00PM,2
+2027-01-02T12:00-05:00,2027-01-02T17:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2027-01-02_12_00PM,2
+2027-01-02T12:15-05:00,2027-01-02T17:15+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Allen,Jarrett",jarrett allen,Out,Injury/Illness-RightKneeInjury Management,2027-01-02_12_15PM,2
+2027-01-02T12:15-05:00,2027-01-02T17:15+00:00,2027-01-02,13:00,CLE@CHA,CLE,"PorterJr.,Craig",craig porter,Out,Injury/Illness-Illness,2027-01-02_12_15PM,2
+2027-01-02T12:15-05:00,2027-01-02T17:15+00:00,2027-01-02,13:00,CLE@CHA,CLE,"Tyson,Jaylon",jaylon tyson,Available,Reaction Injury/Illness-RightAnkleInjury Management,2027-01-02_12_15PM,2
+2027-01-02T12:30-05:00,2027-01-02T17:30+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Giddey,Josh",josh giddey,Doubtful,Injury/Illness-RightLowBack,2027-01-02_12_30PM,2
+2027-01-02T12:30-05:00,2027-01-02T17:30+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Sellers,Jaylin",jaylin sellers,Available,Spasms -,2027-01-02_12_30PM,2
+2027-01-02T12:30-05:00,2027-01-02T17:30+00:00,2027-01-02,20:00,LAL@CHI,CHI,"Swain,Dailyn",dailyn swain,Out,Injury/Illness-LeftAnkleSprain,2027-01-02_12_30PM,2

@@ -295,3 +295,11 @@ logged_utc,game_date,team,player,line,side,price,book,model_p,mkt_p,ev,usg_trend
 2027-01-02T11:13:23Z,2027-01-02,OKC,Kenrich Williams,9.5,OVER,101,draftkings,0.5085,0.4661,0.0221,-0.0701,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2027-01-02T11:13:23Z,2027-01-02,MIN,Ayo Dosunmu,17.5,OVER,100,fanduel,0.5076,0.4841,0.0152,0.0157,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
 2027-01-02T11:13:23Z,2027-01-02,BOS,Baylor Scheierman,7.5,UNDER,100,draftkings,0.5074,0.4684,0.0148,-0.0673,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-02T17:57:38Z,2027-01-02,MIN,Cody Williams,6.5,OVER,-104,fanduel,0.5589,0.4977,0.0963,-0.0209,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-02T17:57:38Z,2027-01-02,CLE,Meleek Thomas,9.5,UNDER,-120,fanduel,0.5515,0.5159,0.0111,0.0296,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-02T17:57:38Z,2027-01-02,POR,Ja Morant,14.5,OVER,-108,fanduel,0.5437,0.5159,0.0471,-0.0724,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-02T17:57:38Z,2027-01-02,CLE,James Harden,18.5,UNDER,-113,fanduel,0.5396,0.5238,0.017,-0.007,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-02T17:57:38Z,2027-01-02,ATL,Zuby Ejiofor,9.5,OVER,-108,draftkings,0.5394,0.4886,0.0389,0.0086,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-02T17:57:38Z,2027-01-02,DEN,Christian Braun,11.5,UNDER,-106,fanduel,0.5341,0.5306,0.038,0.0155,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-02T17:57:38Z,2027-01-02,ATL,CJ McCollum,12.5,OVER,-107,draftkings,0.5336,0.4864,0.0324,0.0025,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
+2027-01-02T17:57:38Z,2027-01-02,NY,Karl-Anthony Towns,20.5,OVER,-106,fanduel,0.5213,0.5182,0.0131,-0.0594,Market + f_usg_l5_l20 + f_missing_pts + f_blowout_star + f_miss_x_starter
