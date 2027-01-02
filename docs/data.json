@@ -37208,5 +37208,2322 @@
         }
       ]
     }
+  },
+  "team_context": {
+    "ATL": {
+      "out": [
+        {
+          "player": "Aaron Wiggins",
+          "reason": "Surgery Injury/Illness - LeftAchillesTendinitis /Tendinopathy",
+          "return_date": "2027-01-07",
+          "long_term": true
+        },
+        {
+          "player": "Asa Newell",
+          "reason": "LeftGreatToeSurgery",
+          "return_date": "2027-03-17",
+          "long_term": true
+        },
+        {
+          "player": "Henri Veesaar",
+          "reason": "RightACLRepair/",
+          "return_date": "2027-07-01",
+          "long_term": true
+        },
+        {
+          "player": "Mouhamed Gueye",
+          "reason": "LeftFootFracture",
+          "return_date": "2027-01-11",
+          "long_term": true
+        },
+        {
+          "player": "Jalen Johnson",
+          "reason": "LeftAnkleSprain",
+          "return_date": "2027-01-07",
+          "long_term": false
+        },
+        {
+          "player": "Jock Landale",
+          "reason": "LeftKnee Inflammation",
+          "return_date": "2027-01-04",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Jalen Wilson",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Rafael Castro",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "RayJ Dennis",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Onyeka Okongwu",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Nickeil Alexander-Walker",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Luguentz Dort",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Dyson Daniels",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Kingston Flemings",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "BKN": {
+      "out": [
+        {
+          "player": "Ben Saraf",
+          "reason": "GLeague - OnAssignment",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Chaney Johnson",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Drake Powell",
+          "reason": "GLeague - OnAssignment",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Nolan Traore",
+          "reason": "RightHamstringStrain",
+          "return_date": "2027-01-27",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Julius Randle",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Trey Murphy III",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Danny Wolf",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Day'Ron Sharpe",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Mikel Brown Jr.",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "BOS": {
+      "out": [],
+      "questionable": [
+        {
+          "player": "Devin Carter",
+          "reason": "Wrist Sprain",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Jayson Tatum",
+          "reason": "Rest",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Mitchell Robinson",
+          "reason": "Rest",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Paul George",
+          "reason": "Arm",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Paul George",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Neemias Queta",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Derrick White",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Baylor Scheierman",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Jordan Walsh",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "CHA": {
+      "out": [
+        {
+          "player": "Coby White",
+          "reason": "LeftGroinStrain",
+          "return_date": "2027-01-07",
+          "long_term": false
+        },
+        {
+          "player": "Kon Knueppel",
+          "reason": "LeftHamstringStrain",
+          "return_date": "2027-01-07",
+          "long_term": false
+        },
+        {
+          "player": "Michael Ajayi",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "PJ Hall",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Moussa Diabate",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Brandon Miller",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Naz Reid",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Dennis Schroder",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Grayson Allen",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "CHI": {
+      "out": [
+        {
+          "player": "Dailyn Swain",
+          "reason": "GLeague - OnAssignment",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Jalen Smith",
+          "reason": "LeftCalfStrain",
+          "return_date": "2027-01-04",
+          "long_term": false
+        },
+        {
+          "player": "Jaylin Sellers",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Tobe Awaka",
+          "reason": "GLeague - Two - Way",
+          "return_date": "2027-01-01",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Josh Giddey",
+          "reason": "RightLowBack Spasms",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Isaac Okoro",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Matas Buzelis",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Nic Claxton",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Norman Powell",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Josh Giddey",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "CLE": {
+      "out": [
+        {
+          "player": "Ernest Udeh Jr.",
+          "reason": "GLeague - Two - Way",
+          "return_date": "2027-01-02",
+          "long_term": false
+        },
+        {
+          "player": "Nae'Qwan Tomlin",
+          "reason": "LowBackStress",
+          "return_date": "2027-01-06",
+          "long_term": false
+        },
+        {
+          "player": "Norchad Omier",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Zack Austin",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Jarrett Allen",
+          "reason": "RightKneeInjury Management",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Jaylon Tyson",
+          "reason": "Reaction Injury/Illness - RightAnkleInjury Management",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Jarrett Allen",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Evan Mobley",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "James Harden",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Donovan Mitchell",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Sam Merrill",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "DAL": {
+      "out": [
+        {
+          "player": "Dereck Lively II",
+          "reason": "Foot Surgery",
+          "return_date": "2027-01-04",
+          "long_term": true
+        },
+        {
+          "player": "Jett Howard",
+          "reason": "Knee Sprain",
+          "return_date": "2027-01-04",
+          "long_term": false
+        },
+        {
+          "player": "Kyrie Irving",
+          "reason": "Knee Not Specified",
+          "return_date": "2027-01-02",
+          "long_term": false
+        },
+        {
+          "player": "P.J. Washington",
+          "reason": "Finger Sprain",
+          "return_date": "2027-01-04",
+          "long_term": false
+        },
+        {
+          "player": "Tobi Lawal",
+          "reason": "Ankle Pinched Nerve",
+          "return_date": "2027-01-02",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Caleb Martin",
+          "reason": "Ankle Bruise",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Cooper Flagg",
+          "reason": "Arm Strain",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Daniel Gafford",
+          "reason": "Knee",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Naji Marshall",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Morez Johnson Jr.",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Zaccharie Risacher",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Moussa Cisse",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Walter Clayton Jr.",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "DEN": {
+      "out": [
+        {
+          "player": "Kris Dunn",
+          "reason": "Soreness LeagueSuspension",
+          "return_date": "2027-01-03",
+          "long_term": true
+        },
+        {
+          "player": "Derrick Jones Jr.",
+          "reason": "RightAdductorStrain",
+          "return_date": "2027-01-03",
+          "long_term": false
+        },
+        {
+          "player": "Rui Hachimura",
+          "reason": "Illness",
+          "return_date": "2027-01-03",
+          "long_term": false
+        },
+        {
+          "player": "Spencer Jones",
+          "reason": "LeftThumbSprain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Cameron Johnson",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Nikola Jokic",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Kris Dunn",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Jamal Murray",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Christian Braun",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "DET": {
+      "out": [
+        {
+          "player": "Taurean Prince",
+          "reason": "Knee Surgery",
+          "return_date": "2027-01-05",
+          "long_term": true
+        },
+        {
+          "player": "Cade Cunningham",
+          "reason": "Knee",
+          "return_date": "2027-01-10",
+          "long_term": false
+        },
+        {
+          "player": "John Collins",
+          "reason": "Ankle Sprain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Paul Reed",
+          "reason": "Head",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Ugonna Onyenso",
+          "reason": "Knee",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Duncan Robinson",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Jalen Duren",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Isaiah Joe",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Ausar Thompson",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Daniss Jenkins",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "GS": {
+      "out": [
+        {
+          "player": "Jimmy Butler III",
+          "reason": "RightACLRepair/",
+          "return_date": "2027-01-15",
+          "long_term": true
+        },
+        {
+          "player": "Brandin Podziemski",
+          "reason": "LeftObliqueTear",
+          "return_date": "2027-01-15",
+          "long_term": false
+        },
+        {
+          "player": "De'Anthony Melton",
+          "reason": "/BoneBruise Injury/Illness - LeftKneeInjury",
+          "return_date": "2027-01-06",
+          "long_term": false
+        },
+        {
+          "player": "Gary Payton II",
+          "reason": "Management Injury/Illness - LeftKneeInjury Management",
+          "return_date": "2027-01-06",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Malevy Leons",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Gui Santos",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Yaxel Lendeborg",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Charles Bassey",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Brandin Podziemski",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "HOU": {
+      "out": [],
+      "questionable": [
+        {
+          "player": "Julian Phillips",
+          "reason": "Hamstring Strain",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Marcus Smart",
+          "reason": "Illness",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Kevin Durant",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Jabari Smith Jr.",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Alperen Sengun",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Fred VanVleet",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Amen Thompson",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "IND": {
+      "out": [
+        {
+          "player": "Ben Sheppard",
+          "reason": "LeftMeniscusSurgery",
+          "return_date": "2027-01-04",
+          "long_term": true
+        },
+        {
+          "player": "Quenton Jackson",
+          "reason": "Left5thMetatarsal Fracture(JonesFracture)",
+          "return_date": "2027-03-22",
+          "long_term": true
+        },
+        {
+          "player": "Tyrese Haliburton",
+          "reason": "LeftHamstringStrain",
+          "return_date": "2027-01-09",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Pascal Siakam",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Ivica Zubac",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Kelly Oubre Jr.",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Andrew Nembhard",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Aaron Nesmith",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "LAC": {
+      "out": [
+        {
+          "player": "Jordan Miller",
+          "reason": "Shoulder Surgery",
+          "return_date": "2027-03-02",
+          "long_term": true
+        },
+        {
+          "player": "Bradley Beal",
+          "reason": "Knee Inflammation",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Darius Garland",
+          "reason": "Ankle",
+          "return_date": "2027-01-03",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Baba Miller",
+          "reason": "Foot",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Jalen Pickett",
+          "reason": "Calf Bruise",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Aaron Gordon",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Brandon Ingram",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Isaiah Jackson",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Brook Lopez",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Keaton Wagler",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "LAL": {
+      "out": [],
+      "questionable": [
+        {
+          "player": "Chris Manon",
+          "reason": "Knee",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Walker Kessler",
+          "reason": "Illness",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Jake LaRavia",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Carson Cooper",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Matisse Thybulle",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Luka Doncic",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Austin Reaves",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "MEM": {
+      "out": [
+        {
+          "player": "GG Jackson",
+          "reason": "Foot Surgery",
+          "return_date": "2027-01-18",
+          "long_term": true
+        },
+        {
+          "player": "Karim Lopez",
+          "reason": "Hamstring Strain",
+          "return_date": "2027-07-01",
+          "long_term": true
+        },
+        {
+          "player": "Richie Saunders",
+          "reason": "Knee Surgery",
+          "return_date": "2027-01-02",
+          "long_term": true
+        },
+        {
+          "player": "Quinten Post",
+          "reason": "Ankle Sprain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Ty Jerome",
+          "reason": "Hamstring Strain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Kris Murray",
+          "reason": "Back Soreness",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Lawson Lovering",
+          "reason": "Toe Sprain",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Cedric Coward",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Cameron Boozer",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Jaylen Wells",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Zach Edey",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Cam Spencer",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "MIA": {
+      "out": [
+        {
+          "player": "Tre Donaldson",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Vladislav Goldin",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Tim Hardaway Jr.",
+          "reason": "HeadIllness",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Giannis Antetokounmpo",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Myron Gardner",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Bam Adebayo",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Klay Thompson",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Davion Mitchell",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "MIL": {
+      "out": [
+        {
+          "player": "Jaime Jaquez Jr.",
+          "reason": "Ankle Inflammation",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Kyle Kuzma",
+          "reason": "Abdomen Soreness",
+          "return_date": "2027-01-03",
+          "long_term": false
+        },
+        {
+          "player": "Myles Turner",
+          "reason": "Knee Sprain",
+          "return_date": "2027-01-12",
+          "long_term": false
+        },
+        {
+          "player": "Ryan Rollins",
+          "reason": "Back",
+          "return_date": "2027-01-03",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Nate Ament",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Kel'el Ware",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Tyler Herro",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "AJ Green",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Brayden Burries",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "MIN": {
+      "out": [
+        {
+          "player": "Anthony Edwards",
+          "reason": "RightKnee Arthroscopy",
+          "return_date": "2027-01-18",
+          "long_term": true
+        },
+        {
+          "player": "Bones Hyland",
+          "reason": "RightAnkleSprain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Jaylen Clark",
+          "reason": "RightHamstringStrain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Joan Beringer",
+          "reason": "LeftKneeSprain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Jonathan Kuminga",
+          "reason": "RightShoulderSprain",
+          "return_date": "2027-01-27",
+          "long_term": false
+        },
+        {
+          "player": "Terrence Shannon Jr.",
+          "reason": "Wrist Bruise",
+          "return_date": "2027-01-02",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Terrence ShannonJr",
+          "reason": "LeftWristContusion",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Jaden McDaniels",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Cody Williams",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Rudy Gobert",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Ayo Dosunmu",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "LaMelo Ball",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "NO": {
+      "out": [
+        {
+          "player": "AJ Johnson",
+          "reason": "GLeague - OnAssignment",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Julian Reese",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        },
+        {
+          "player": "Malik Dia",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Herbert Jones",
+          "reason": "RightAnkleSprain",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Jaron Pierre Jr.",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Michael Porter Jr.",
+          "reason": "Illness",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Trendon Watford",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Derik Queen",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Jalen Green",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Bryce McGowens",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Jeremiah Fears",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "NY": {
+      "out": [
+        {
+          "player": "Jordan Clarkson",
+          "reason": "RightFootSoreness",
+          "return_date": "2027-01-04",
+          "long_term": false
+        },
+        {
+          "player": "Miles McBride",
+          "reason": "LeftAthleticPubalgia",
+          "return_date": "2027-01-09",
+          "long_term": false
+        },
+        {
+          "player": "Mohamed Diawara",
+          "reason": "LeftCalfStrain",
+          "return_date": "2027-01-06",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Landry Shamet",
+          "reason": "RightShoulder",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Doubtful"
+        },
+        {
+          "player": "OG Anunoby",
+          "reason": "LeftToeSprain",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Tyler Nickel",
+          "reason": "Hamstring",
+          "return_date": "2027-01-01",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Pacome Dadiet",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Karl-Anthony Towns",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Josh Hart",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Mikal Bridges",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Jalen Brunson",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "OKC": {
+      "out": [
+        {
+          "player": "Ajay Mitchell",
+          "reason": "Recovery Injury/Illness - LeftKnee/TornACL -  MCL",
+          "return_date": "2027-10-01",
+          "long_term": true
+        },
+        {
+          "player": "Cason Wallace",
+          "reason": "LeftShoulderSurgery",
+          "return_date": "2027-03-02",
+          "long_term": true
+        },
+        {
+          "player": "Jalen Williams",
+          "reason": "LeftAnkleSurgery",
+          "return_date": "2027-03-02",
+          "long_term": true
+        },
+        {
+          "player": "Thomas Sorber",
+          "reason": "RightKneeSurgery",
+          "return_date": "2027-01-31",
+          "long_term": true
+        },
+        {
+          "player": "Chet Holmgren",
+          "reason": "RightKnee/Injury",
+          "return_date": "2027-01-07",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Isaiah Hartenstein",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Aday Mara",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Alex Caruso",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Shai Gilgeous-Alexander",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Jared McCain",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "ORL": {
+      "out": [
+        {
+          "player": "Goga Bitadze",
+          "reason": "Pectoral Ruptured",
+          "return_date": "2027-10-01",
+          "long_term": true
+        },
+        {
+          "player": "Izaiyah Nelson",
+          "reason": "Ankle Surgery",
+          "return_date": "2027-01-05",
+          "long_term": true
+        },
+        {
+          "player": "Franz Wagner",
+          "reason": "Ankle Sprain",
+          "return_date": "2027-01-03",
+          "long_term": false
+        },
+        {
+          "player": "Jonathan Isaac",
+          "reason": "Knee Not Specified",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Noah Penda",
+          "reason": "Hamstring Strain",
+          "return_date": "2027-01-12",
+          "long_term": false
+        },
+        {
+          "player": "Paolo Banchero",
+          "reason": "Ankle Sprain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Tristan da Silva",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Nikola Vucevic",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Wendell Carter Jr.",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Desmond Bane",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Jalen Suggs",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "PHI": {
+      "out": [
+        {
+          "player": "Ariel Hukporti",
+          "reason": "Achilles Surgery",
+          "return_date": "2027-10-01",
+          "long_term": true
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Kentavious Caldwell-Pope",
+          "reason": "Toe Sprain",
+          "return_date": "2027-01-04",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "VJ Edgecombe",
+          "reason": "Back",
+          "return_date": "2027-01-04",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "LeBron James",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Dean Wade",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Joel Embiid",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Jaylen Brown",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Tyrese Maxey",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "PHX": {
+      "out": [
+        {
+          "player": "Mark Williams",
+          "reason": "LeftShoulderSurgery",
+          "return_date": "2027-02-03",
+          "long_term": true
+        },
+        {
+          "player": "Dillon Brooks",
+          "reason": "LeftKneeTendon",
+          "return_date": "2027-01-08",
+          "long_term": false
+        },
+        {
+          "player": "Koa Peat",
+          "reason": "Strain Injury/Illness - LeftAnkleBoney Edema",
+          "return_date": "2027-01-07",
+          "long_term": false
+        }
+      ],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Miles Bridges",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Ryan Dunn",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Khaman Maluach",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Devin Booker",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Collin Gillespie",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "POR": {
+      "out": [
+        {
+          "player": "Shaedon Sharpe",
+          "reason": "RightMeniscus Surgery",
+          "return_date": "2027-03-02",
+          "long_term": true
+        },
+        {
+          "player": "Vit Krejci",
+          "reason": "LeftAnkleFracture",
+          "return_date": "2027-01-12",
+          "long_term": true
+        },
+        {
+          "player": "Chris Youngblood",
+          "reason": "GLeague - Two - Way",
+          "return_date": "2027-01-06",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Branden Carlson",
+          "reason": "GLeague - OnAssignment",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Hansen Yang",
+          "reason": "GLeague - OnAssignment",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Ja Morant",
+          "reason": "Illness",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Jayson Kent",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "John Tonje",
+          "reason": "GLeague - Two - Way",
+          "return_date": "",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Toumani Camara",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Deni Avdija",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Donovan Clingan",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Damian Lillard",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Ja Morant",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "SA": {
+      "out": [
+        {
+          "player": "Jayden Quaintance",
+          "reason": "Knee Surgery",
+          "return_date": "2027-01-07",
+          "long_term": true
+        },
+        {
+          "player": "De'Aaron Fox",
+          "reason": "Hamstring Strain",
+          "return_date": "2027-01-06",
+          "long_term": false
+        },
+        {
+          "player": "Keldon Johnson",
+          "reason": "Hamstring Strain",
+          "return_date": "2027-01-06",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Julian Champagnie",
+          "reason": "Rest",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Maliq Brown",
+          "reason": "Lower Leg",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Stephon Castle",
+          "reason": "Rest",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Carter Bryant",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Victor Wembanyama",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Devin Vassell",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Dylan Harper",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Ja'Kobi Gillespie",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "SAC": {
+      "out": [
+        {
+          "player": "Ben Simmons",
+          "reason": "Tightness Injury/Illness - RightAchillesTendon Repair/Surgery",
+          "return_date": "2027-10-01",
+          "long_term": true
+        },
+        {
+          "player": "Gabe Vincent",
+          "reason": "RightMCLSprain",
+          "return_date": "2027-01-15",
+          "long_term": false
+        },
+        {
+          "player": "Leaky Black",
+          "reason": "LeftPlantarFasciitis",
+          "return_date": "2027-01-08",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "De'Andre Hunter",
+          "reason": "RightHipSoreness/",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Domantas Sabonis",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Precious Achiuwa",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Keegan Murray",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Zach LaVine",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Darius Acuff Jr.",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "STARS": {
+      "out": [],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Jalen Duren",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Devin Booker",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Tyrese Maxey",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Cade Cunningham",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Anthony Edwards",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "STRIPES": {
+      "out": [],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "LeBron James",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Kevin Durant",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Kawhi Leonard",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Jaylen Brown",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Jalen Brunson",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "TOR": {
+      "out": [
+        {
+          "player": "Kawhi Leonard",
+          "reason": "Knee Surgery",
+          "return_date": "2027-02-26",
+          "long_term": true
+        },
+        {
+          "player": "Scottie Barnes",
+          "reason": "Knee",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Trayce Jackson-Davis",
+          "reason": "Ankle Sprain",
+          "return_date": "2027-01-05",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Jakob Poeltl",
+          "reason": "Ribs Bruise",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "RJ Barrett",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Collin Murray-Boyles",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Allen Graves",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Immanuel Quickley",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Ja'Kobe Walter",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "UTAH": {
+      "out": [
+        {
+          "player": "Darryn Peterson",
+          "reason": "Groin Strain",
+          "return_date": "2027-01-04",
+          "long_term": false
+        },
+        {
+          "player": "Josh Green",
+          "reason": "Ankle Sprain",
+          "return_date": "2027-01-04",
+          "long_term": false
+        },
+        {
+          "player": "Jusuf Nurkic",
+          "reason": "Foot",
+          "return_date": "2027-01-02",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Ace Bailey",
+          "reason": "Hip Soreness",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Chucky Hepburn",
+          "reason": "Undisclosed",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Harrison Ingram",
+          "reason": "Undisclosed",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        },
+        {
+          "player": "Jaxson Hayes",
+          "reason": "Knee Tendinitis",
+          "return_date": "2027-01-02",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "Lauri Markkanen",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Jaren Jackson Jr.",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Svi Mykhailiuk",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Josh Okogie",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Keyonte George",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "WORLD": {
+      "out": [],
+      "questionable": [],
+      "projected_starters": [
+        {
+          "player": "Deni Avdija",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Victor Wembanyama",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Nikola Jokic",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Jamal Murray",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Luka Doncic",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    },
+    "WSH": {
+      "out": [
+        {
+          "player": "Jamir Watkins",
+          "reason": "Knee Surgery",
+          "return_date": "2027-04-02",
+          "long_term": true
+        },
+        {
+          "player": "Justin Champagnie",
+          "reason": "Foot Not Specified",
+          "return_date": "2027-02-25",
+          "long_term": true
+        },
+        {
+          "player": "Moses Moody",
+          "reason": "Knee Surgery",
+          "return_date": "2027-01-15",
+          "long_term": true
+        },
+        {
+          "player": "Draymond Green",
+          "reason": "Not Injury Related",
+          "return_date": "2027-01-05",
+          "long_term": false
+        },
+        {
+          "player": "Kristaps Porzingis",
+          "reason": "Illness",
+          "return_date": "2027-01-15",
+          "long_term": false
+        },
+        {
+          "player": "Kyshawn George",
+          "reason": "Groin Soreness",
+          "return_date": "2027-01-03",
+          "long_term": false
+        }
+      ],
+      "questionable": [
+        {
+          "player": "Will Riley",
+          "reason": "Head",
+          "return_date": "2027-01-03",
+          "long_term": false,
+          "status": "Questionable"
+        }
+      ],
+      "projected_starters": [
+        {
+          "player": "AJ Dybantsa",
+          "pos": "F",
+          "questionable": false
+        },
+        {
+          "player": "Alex Sarr",
+          "pos": "C",
+          "questionable": false
+        },
+        {
+          "player": "Trae Young",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Bub Carrington",
+          "pos": "G",
+          "questionable": false
+        },
+        {
+          "player": "Bilal Coulibaly",
+          "pos": "G",
+          "questionable": false
+        }
+      ]
+    }
+  },
+  "game_meta": {
+    "2027-01-02|CLE|CHA": {
+      "away": "CLE",
+      "home": "CHA",
+      "tipoff_utc": "2027-01-02T18:00Z",
+      "game_date": "2027-01-02"
+    },
+    "CLE|CHA": {
+      "away": "CLE",
+      "home": "CHA",
+      "tipoff_utc": "2027-01-02T18:00Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|NY|DEN": {
+      "away": "NY",
+      "home": "DEN",
+      "tipoff_utc": "2027-01-02T22:00Z",
+      "game_date": "2027-01-02"
+    },
+    "NY|DEN": {
+      "away": "NY",
+      "home": "DEN",
+      "tipoff_utc": "2027-01-02T22:00Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|MIN|IND": {
+      "away": "MIN",
+      "home": "IND",
+      "tipoff_utc": "2027-01-03T00:00Z",
+      "game_date": "2027-01-02"
+    },
+    "MIN|IND": {
+      "away": "MIN",
+      "home": "IND",
+      "tipoff_utc": "2027-01-03T00:00Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|MIA|NO": {
+      "away": "MIA",
+      "home": "NO",
+      "tipoff_utc": "2027-01-03T00:00Z",
+      "game_date": "2027-01-02"
+    },
+    "MIA|NO": {
+      "away": "MIA",
+      "home": "NO",
+      "tipoff_utc": "2027-01-03T00:00Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|DAL|ATL": {
+      "away": "DAL",
+      "home": "ATL",
+      "tipoff_utc": "2027-01-03T00:30Z",
+      "game_date": "2027-01-02"
+    },
+    "DAL|ATL": {
+      "away": "DAL",
+      "home": "ATL",
+      "tipoff_utc": "2027-01-03T00:30Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|LAL|CHI": {
+      "away": "LAL",
+      "home": "CHI",
+      "tipoff_utc": "2027-01-03T01:00Z",
+      "game_date": "2027-01-02"
+    },
+    "LAL|CHI": {
+      "away": "LAL",
+      "home": "CHI",
+      "tipoff_utc": "2027-01-03T01:00Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|UTAH|OKC": {
+      "away": "UTAH",
+      "home": "OKC",
+      "tipoff_utc": "2027-01-03T01:00Z",
+      "game_date": "2027-01-02"
+    },
+    "UTAH|OKC": {
+      "away": "UTAH",
+      "home": "OKC",
+      "tipoff_utc": "2027-01-03T01:00Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|BKN|GS": {
+      "away": "BKN",
+      "home": "GS",
+      "tipoff_utc": "2027-01-03T01:30Z",
+      "game_date": "2027-01-02"
+    },
+    "BKN|GS": {
+      "away": "BKN",
+      "home": "GS",
+      "tipoff_utc": "2027-01-03T01:30Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|SAC|PHX": {
+      "away": "SAC",
+      "home": "PHX",
+      "tipoff_utc": "2027-01-03T02:00Z",
+      "game_date": "2027-01-02"
+    },
+    "SAC|PHX": {
+      "away": "SAC",
+      "home": "PHX",
+      "tipoff_utc": "2027-01-03T02:00Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-02|BOS|POR": {
+      "away": "BOS",
+      "home": "POR",
+      "tipoff_utc": "2027-01-03T03:00Z",
+      "game_date": "2027-01-02"
+    },
+    "BOS|POR": {
+      "away": "BOS",
+      "home": "POR",
+      "tipoff_utc": "2027-01-03T03:00Z",
+      "game_date": "2027-01-02"
+    },
+    "2027-01-03|DET|DEN": {
+      "away": "DET",
+      "home": "DEN",
+      "tipoff_utc": "2027-01-03T22:00Z",
+      "game_date": "2027-01-03"
+    },
+    "DET|DEN": {
+      "away": "DET",
+      "home": "DEN",
+      "tipoff_utc": "2027-01-03T22:00Z",
+      "game_date": "2027-01-03"
+    },
+    "2027-01-03|CHA|MIL": {
+      "away": "CHA",
+      "home": "MIL",
+      "tipoff_utc": "2027-01-03T22:30Z",
+      "game_date": "2027-01-03"
+    },
+    "CHA|MIL": {
+      "away": "CHA",
+      "home": "MIL",
+      "tipoff_utc": "2027-01-03T22:30Z",
+      "game_date": "2027-01-03"
+    },
+    "2027-01-03|MEM|ORL": {
+      "away": "MEM",
+      "home": "ORL",
+      "tipoff_utc": "2027-01-03T23:00Z",
+      "game_date": "2027-01-03"
+    },
+    "MEM|ORL": {
+      "away": "MEM",
+      "home": "ORL",
+      "tipoff_utc": "2027-01-03T23:00Z",
+      "game_date": "2027-01-03"
+    },
+    "2027-01-03|LAL|TOR": {
+      "away": "LAL",
+      "home": "TOR",
+      "tipoff_utc": "2027-01-04T00:00Z",
+      "game_date": "2027-01-03"
+    },
+    "LAL|TOR": {
+      "away": "LAL",
+      "home": "TOR",
+      "tipoff_utc": "2027-01-04T00:00Z",
+      "game_date": "2027-01-03"
+    },
+    "2027-01-03|LAC|WSH": {
+      "away": "LAC",
+      "home": "WSH",
+      "tipoff_utc": "2027-01-04T00:00Z",
+      "game_date": "2027-01-03"
+    },
+    "LAC|WSH": {
+      "away": "LAC",
+      "home": "WSH",
+      "tipoff_utc": "2027-01-04T00:00Z",
+      "game_date": "2027-01-03"
+    },
+    "2027-01-03|CLE|HOU": {
+      "away": "CLE",
+      "home": "HOU",
+      "tipoff_utc": "2027-01-04T00:00Z",
+      "game_date": "2027-01-03"
+    },
+    "CLE|HOU": {
+      "away": "CLE",
+      "home": "HOU",
+      "tipoff_utc": "2027-01-04T00:00Z",
+      "game_date": "2027-01-03"
+    },
+    "2027-01-03|SA|MIN": {
+      "away": "SA",
+      "home": "MIN",
+      "tipoff_utc": "2027-01-04T00:00Z",
+      "game_date": "2027-01-03"
+    },
+    "SA|MIN": {
+      "away": "SA",
+      "home": "MIN",
+      "tipoff_utc": "2027-01-04T00:00Z",
+      "game_date": "2027-01-03"
+    },
+    "2027-01-03|SAC|OKC": {
+      "away": "SAC",
+      "home": "OKC",
+      "tipoff_utc": "2027-01-04T01:00Z",
+      "game_date": "2027-01-03"
+    },
+    "SAC|OKC": {
+      "away": "SAC",
+      "home": "OKC",
+      "tipoff_utc": "2027-01-04T01:00Z",
+      "game_date": "2027-01-03"
+    },
+    "2027-01-04|CHI|IND": {
+      "away": "CHI",
+      "home": "IND",
+      "tipoff_utc": "2027-01-05T00:00Z",
+      "game_date": "2027-01-04"
+    },
+    "CHI|IND": {
+      "away": "CHI",
+      "home": "IND",
+      "tipoff_utc": "2027-01-05T00:00Z",
+      "game_date": "2027-01-04"
+    },
+    "2027-01-04|ATL|PHI": {
+      "away": "ATL",
+      "home": "PHI",
+      "tipoff_utc": "2027-01-05T00:00Z",
+      "game_date": "2027-01-04"
+    },
+    "ATL|PHI": {
+      "away": "ATL",
+      "home": "PHI",
+      "tipoff_utc": "2027-01-05T00:00Z",
+      "game_date": "2027-01-04"
+    },
+    "2027-01-04|DAL|NO": {
+      "away": "DAL",
+      "home": "NO",
+      "tipoff_utc": "2027-01-05T01:00Z",
+      "game_date": "2027-01-04"
+    },
+    "DAL|NO": {
+      "away": "DAL",
+      "home": "NO",
+      "tipoff_utc": "2027-01-05T01:00Z",
+      "game_date": "2027-01-04"
+    },
+    "2027-01-04|BOS|PHX": {
+      "away": "BOS",
+      "home": "PHX",
+      "tipoff_utc": "2027-01-05T02:00Z",
+      "game_date": "2027-01-04"
+    },
+    "BOS|PHX": {
+      "away": "BOS",
+      "home": "PHX",
+      "tipoff_utc": "2027-01-05T02:00Z",
+      "game_date": "2027-01-04"
+    },
+    "2027-01-04|BKN|UTAH": {
+      "away": "BKN",
+      "home": "UTAH",
+      "tipoff_utc": "2027-01-05T02:00Z",
+      "game_date": "2027-01-04"
+    },
+    "BKN|UTAH": {
+      "away": "BKN",
+      "home": "UTAH",
+      "tipoff_utc": "2027-01-05T02:00Z",
+      "game_date": "2027-01-04"
+    },
+    "2027-01-04|NY|POR": {
+      "away": "NY",
+      "home": "POR",
+      "tipoff_utc": "2027-01-05T03:00Z",
+      "game_date": "2027-01-04"
+    },
+    "NY|POR": {
+      "away": "NY",
+      "home": "POR",
+      "tipoff_utc": "2027-01-05T03:00Z",
+      "game_date": "2027-01-04"
+    }
   }
 }

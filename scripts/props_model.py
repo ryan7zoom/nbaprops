@@ -43,6 +43,58 @@ LINES_CSV = DATA / "lines_history.csv"
 LINES_LATEST = DATA / "lines_latest.json"
 SCHEDULE_CSV = DATA / "schedule.csv"
 DOCS_DATA = Path("docs") / "data.json"
+INJ_OFFICIAL_LATEST = DATA / "injuries_official_latest.csv"
+INJ_ESPN_LATEST = DATA / "injuries_latest.csv"
+
+ESPN_TEAM_MAP = {
+    "Atlanta Hawks": "ATL",
+    "Boston Celtics": "BOS",
+    "Brooklyn Nets": "BKN",
+    "Charlotte Hornets": "CHA",
+    "Chicago Bulls": "CHI",
+    "Cleveland Cavaliers": "CLE",
+    "Dallas Mavericks": "DAL",
+    "Denver Nuggets": "DEN",
+    "Detroit Pistons": "DET",
+    "Golden State Warriors": "GS",
+    "Houston Rockets": "HOU",
+    "Indiana Pacers": "IND",
+    "LA Clippers": "LAC",
+    "Los Angeles Clippers": "LAC",
+    "Los Angeles Lakers": "LAL",
+    "Memphis Grizzlies": "MEM",
+    "Miami Heat": "MIA",
+    "Milwaukee Bucks": "MIL",
+    "Minnesota Timberwolves": "MIN",
+    "New Orleans Pelicans": "NO",
+    "New York Knicks": "NY",
+    "Oklahoma City Thunder": "OKC",
+    "Orlando Magic": "ORL",
+    "Philadelphia 76ers": "PHI",
+    "Phoenix Suns": "PHX",
+    "Portland Trail Blazers": "POR",
+    "Sacramento Kings": "SAC",
+    "San Antonio Spurs": "SA",
+    "Toronto Raptors": "TOR",
+    "Utah Jazz": "UTAH",
+    "Washington Wizards": "WSH",
+}
+LONG_TERM_KEYWORDS = (
+    "out for the season",
+    "out for season",
+    "season-ending",
+    "season ending",
+    "indefinitely",
+    "torn",
+    "surgery",
+    "acl",
+    "achilles",
+    "fracture",
+    "broken",
+    "meniscus",
+    "suspension",
+    "suspended",
+)
 
 MIN_DAYS = 15
 MIN_ROWS = 300
@@ -562,6 +614,8 @@ def run_predict() -> int:
         except Exception:
             docs_obj = {}
     docs_obj["markets"] = summary_markets
+    docs_obj["team_context"] = build_team_context(docs_obj.get("slate_date", ""))
+    docs_obj["game_meta"] = build_game_meta()
     DOCS_DATA.write_text(json.dumps(docs_obj, indent=2), encoding="utf-8")
 
     text = "\n".join(md) + "\n"
@@ -571,6 +625,237 @@ def run_predict() -> int:
         with open(summary_path, "a", encoding="utf-8") as sf:
             sf.write(text)
     return 0
+
+
+def _fmt_official_player(raw: str) -> str:
+    import re
+    s = (raw or "").strip()
+    if "," in s:
+        last, first = s.split(",", 1)
+        s = f"{first.strip()} {last.strip()}".strip()
+    # Fix PDF-glued suffixes like "Ernest UdehJr." -> "Ernest Udeh Jr."
+    s = re.sub(r"([a-z])(Jr\.|Sr\.|II|III|IV|V)(?=\s|$)", r"\1 \2", s)
+    return s
+
+
+def _inj_dedup_key(name: str) -> str:
+    import re
+    return re.sub(r"[^a-z0-9]+", "", norm(name))
+
+
+def _clean_reason(raw: str) -> str:
+    s = (raw or "").strip()
+    for prefix in ("Injury/Illness-", "Injury/Illness - ", "Personal-"):
+        if s.startswith(prefix):
+            s = s[len(prefix):]
+    return s.replace("-", " - ").strip()
+
+
+def _is_long_term(status: str, text: str, return_date: str, ref_date: str) -> bool:
+    st = (status or "").lower()
+    txt = (text or "").lower()
+    if "suspension" in st or any(k in txt for k in LONG_TERM_KEYWORDS):
+        return True
+    if return_date and ref_date:
+        try:
+            d_ret = datetime.strptime(return_date[:10], "%Y-%m-%d").date()
+            d_ref = datetime.strptime(ref_date[:10], "%Y-%m-%d").date()
+            if (d_ret - d_ref).days >= 30:
+                return True
+        except ValueError:
+            pass
+    return False
+
+
+def build_game_meta() -> dict[str, dict]:
+    """Map 'YYYY-MM-DD|AWAY|HOME' and 'AWAY|HOME' to schedule metadata."""
+    meta: dict[str, dict] = {}
+    if not SCHEDULE_CSV.exists():
+        return meta
+    with open(SCHEDULE_CSV, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            gd = (r.get("game_date_et") or "").strip()
+            away = (r.get("away") or "").strip()
+            home = (r.get("home") or "").strip()
+            tip = (r.get("tipoff_utc") or "").strip()
+            if not (away and home):
+                continue
+            entry = {"away": away, "home": home, "tipoff_utc": tip, "game_date": gd}
+            if gd:
+                meta[f"{gd}|{away}|{home}"] = entry
+            meta[f"{away}|{home}"] = entry
+    return meta
+
+
+def build_team_context(slate_date: str = "") -> dict[str, dict]:
+    """Build per-team Out (incl. long-term), Questionable, and Projected Starters."""
+    ref_date = slate_date or datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    # dedup_key -> record per team
+    status_by_team: dict[str, dict[str, dict]] = defaultdict(dict)
+
+    # 1. Load official NBA injury report first (highest authority for game-day status)
+    if INJ_OFFICIAL_LATEST.exists():
+        with open(INJ_OFFICIAL_LATEST, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                team = (r.get("team") or "").strip()
+                name = _fmt_official_player(r.get("player_raw", ""))
+                pn = _inj_dedup_key(name or r.get("player_norm", ""))
+                if not team or not pn:
+                    continue
+                status = (r.get("status") or "").strip()
+                reason = _clean_reason(r.get("reason", ""))
+                status_by_team[team][pn] = {
+                    "player": name,
+                    "status": status,
+                    "reason": reason,
+                    "return_date": "",
+                    "long_term": _is_long_term(status, reason, "", ref_date),
+                    "source": "official",
+                }
+
+    # 2. Merge ESPN injuries (captures long-term / season-ending absentees & missing teams)
+    if INJ_ESPN_LATEST.exists():
+        with open(INJ_ESPN_LATEST, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                team_full = (r.get("team") or "").strip()
+                team = ESPN_TEAM_MAP.get(team_full, team_full)
+                name = (r.get("player") or "").strip()
+                pn = _inj_dedup_key(name)
+                if not team or not pn:
+                    continue
+                st_raw = (r.get("status") or "").strip()
+                inj_type = (r.get("injury_type") or "").strip()
+                detail = (r.get("detail") or "").strip()
+                comment = (r.get("short_comment") or "").strip()
+                ret_dt = (r.get("return_date") or "").strip()
+                reason = " ".join(x for x in (inj_type, detail) if x).strip()
+                lt = _is_long_term(st_raw, f"{reason} {comment}", ret_dt, ref_date)
+
+                existing = status_by_team[team].get(pn)
+                if existing:
+                    # Enrich official entry with return_date / long_term flag if missing
+                    if ret_dt and not existing["return_date"]:
+                        existing["return_date"] = ret_dt
+                    if lt:
+                        existing["long_term"] = True
+                    if not existing["reason"] and reason:
+                        existing["reason"] = reason
+                    continue
+
+                if st_raw in ("Out", "Suspension"):
+                    mapped_status = "Out"
+                elif st_raw in ("Day-To-Day", "Questionable", "Doubtful"):
+                    mapped_status = "Questionable"
+                else:
+                    continue
+
+                status_by_team[team][pn] = {
+                    "player": name,
+                    "status": mapped_status,
+                    "reason": reason or st_raw,
+                    "return_date": ret_dt,
+                    "long_term": lt,
+                    "source": "espn",
+                }
+
+    # 3. Compute projected starters per team from most recent regular-season box scores
+    games_by_team: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    if GAMES_CSV.exists():
+        with open(GAMES_CSV, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("season_type") not in ("2", ""):
+                    continue
+                if r.get("season_year") and r["season_year"] < "2026":
+                    continue
+                team = (r.get("team") or "").strip()
+                gd = (r.get("game_date_et") or "").strip()
+                if not team or not gd:
+                    continue
+                games_by_team[team][gd].append(r)
+
+    all_teams = sorted(set(status_by_team.keys()) | set(games_by_team.keys()))
+    out_ctx: dict[str, dict] = {}
+    for team in all_teams:
+        out_list: list[dict] = []
+        q_list: list[dict] = []
+        out_norms: set[str] = set()
+        q_norms: set[str] = set()
+        for pn, info in sorted(status_by_team.get(team, {}).items(), key=lambda kv: (not kv[1]["long_term"], kv[1]["player"])):
+            st = info["status"].lower()
+            entry = {
+                "player": info["player"],
+                "reason": info["reason"],
+                "return_date": info["return_date"],
+                "long_term": bool(info["long_term"]),
+            }
+            if st == "out":
+                out_list.append(entry)
+                out_norms.add(pn)
+            elif st in ("questionable", "doubtful"):
+                entry["status"] = info["status"]
+                q_list.append(entry)
+                q_norms.add(pn)
+
+        starters: list[dict] = []
+        seen_starters: set[str] = set()
+        recent_dates = sorted(games_by_team.get(team, {}).keys(), reverse=True)[:5]
+
+        # Pass 1: most recent starters not listed Out
+        for gd in recent_dates:
+            rows = games_by_team[team][gd]
+            for r in rows:
+                if r.get("starter") != "1" or r.get("dnp") == "1":
+                    continue
+                name = (r.get("player") or "").strip()
+                pn = norm(name)
+                if not pn or pn in seen_starters or pn in out_norms:
+                    continue
+                starters.append({
+                    "player": name,
+                    "pos": (r.get("position") or "").strip(),
+                    "questionable": pn in q_norms,
+                })
+                seen_starters.add(pn)
+                if len(starters) == 5:
+                    break
+            if len(starters) == 5:
+                break
+
+        # Pass 2: if still < 5, fill with highest-minutes active players from recent games
+        if len(starters) < 5 and recent_dates:
+            min_sum: dict[str, float] = defaultdict(float)
+            cnt: dict[str, int] = defaultdict(int)
+            meta_p: dict[str, tuple[str, str]] = {}
+            for gd in recent_dates:
+                for r in games_by_team[team][gd]:
+                    if r.get("dnp") == "1":
+                        continue
+                    try:
+                        mn = float(r.get("min") or 0)
+                    except ValueError:
+                        mn = 0.0
+                    if mn <= 0:
+                        continue
+                    name = (r.get("player") or "").strip()
+                    pn = norm(name)
+                    if not pn or pn in seen_starters or pn in out_norms:
+                        continue
+                    min_sum[pn] += mn
+                    cnt[pn] += 1
+                    meta_p[pn] = (name, (r.get("position") or "").strip())
+            for pn, _ in sorted(min_sum.items(), key=lambda kv: kv[1] / max(1, cnt[kv[0]]), reverse=True):
+                name, pos = meta_p[pn]
+                starters.append({"player": name, "pos": pos, "questionable": pn in q_norms})
+                seen_starters.add(pn)
+                if len(starters) == 5:
+                    break
+
+        out_ctx[team] = {
+            "out": out_list,
+            "questionable": q_list,
+            "projected_starters": starters,
+        }
+    return out_ctx
 
 
 def run_grade() -> int:
