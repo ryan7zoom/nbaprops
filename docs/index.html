@@ -1118,16 +1118,6 @@
       </div>
     </header>
 
-    <div class="notice" id="staleBanner" role="status">
-      <span style="font-size:1.1rem;line-height:1.2;">⏳</span>
-      <div id="staleText"></div>
-    </div>
-
-    <div class="notice" id="marketNotice" role="status">
-      <span style="font-size:1.1rem;line-height:1.2;">📊</span>
-      <div id="marketNoticeText"></div>
-    </div>
-
     <section class="kpi-grid" aria-label="Summary">
       <div class="kpi-card">
         <div class="kpi-label" id="kpiLabel1">Value Picks</div>
@@ -1171,10 +1161,6 @@
     <section class="picks-list" id="picksList" aria-live="polite">
       <div class="empty-state">Loading today's picks…</div>
     </section>
-
-    <footer>
-      Picks are grouped by game and collapsed by default. Click any game to see players Out, Questionable, Projected Starters, and its picks; click any player card for last 5 games and season head-to-head details.
-    </footer>
   </main>
 
   <script>
@@ -1379,30 +1365,12 @@
         return true;
       });
 
-      // Header & stale notice
+      // Header
       const dot = document.getElementById('updatedDot');
       const updatedText = document.getElementById('updatedText');
-      const staleBanner = document.getElementById('staleBanner');
-      const staleText = document.getElementById('staleText');
-      const marketNotice = document.getElementById('marketNotice');
-      const marketNoticeText = document.getElementById('marketNoticeText');
 
       dot.classList.toggle('stale', Boolean(data.stale_lines));
       updatedText.textContent = fmtUpdated(data.updated_utc);
-
-      if (data.stale_lines) {
-        staleBanner.classList.add('show');
-        staleText.innerHTML = `<strong>Waiting for today's lines (${fmtShortDate(data.today_et)}).</strong> Showing picks from the most recent posted slate (<strong>${fmtShortDate(data.slate_date)}</strong>) so you can still review the layout and stats. Fresh picks update automatically once daily.`;
-      } else {
-        staleBanner.classList.remove('show');
-      }
-
-      if (!isLiveModel && mk !== 'pts') {
-        marketNotice.classList.add('show');
-        marketNoticeText.innerHTML = `<strong>${meta.label} lines are live — collecting closing history (${mkObj.days_collected || 0}/${mkObj.min_days || 15} days, ${mkObj.rows_collected || 0}/${mkObj.min_rows || 300} rows).</strong> Showing every player's Over/Under line, decimal odds, fair market %, and L10 average. Model EV automatically activates once enough closing lines are recorded.`;
-      } else {
-        marketNotice.classList.remove('show');
-      }
 
       // KPIs
       document.getElementById('kpiCount').textContent = filtered.length;
