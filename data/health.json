@@ -1,5 +1,5 @@
 {
-  "run_utc": "2027-01-02T01:33:44+00:00",
+  "run_utc": "2027-01-02T03:37:37+00:00",
   "mode": "daily",
   "ok": true,
   "errors": [],
@@ -7,14 +7,14 @@
   "warnings": [],
   "warning_count": 0,
   "this_run": {
-    "injury_rows": 129,
+    "injury_rows": 132,
     "schedule_rows": 24,
-    "new_games": 1,
-    "new_rows": 24
+    "new_games": 3,
+    "new_rows": 74
   },
   "data": {
-    "games": 3364,
-    "player_rows": 91073,
+    "games": 3367,
+    "player_rows": 91147,
     "latest_game_date": "2027-01-01"
   }
 }

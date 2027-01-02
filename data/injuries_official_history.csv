@@ -9919,3 +9919,7 @@ report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_no
 2027-01-01T20:15-05:00,2027-01-02T01:15+00:00,2027-01-02,22:00,BOS@POR,POR,"Tonje,John",john tonje,Questionable,GLeague-Two-Way,2027-01-01_08_15PM,2
 2027-01-01T20:15-05:00,2027-01-02T01:15+00:00,2027-01-02,22:00,BOS@POR,POR,"Yang,Hansen",hansen yang,Questionable,GLeague-OnAssignment,2027-01-01_08_15PM,2
 2027-01-01T20:15-05:00,2027-01-02T01:15+00:00,2027-01-02,22:00,BOS@POR,POR,"Youngblood,Chris",chris youngblood,Out,GLeague-Two-Way,2027-01-01_08_15PM,2
+2027-01-01T21:45-05:00,2027-01-02T02:45+00:00,2027-01-02,17:00,NY@DEN,NY,"Shamet,Landry",landry shamet,Doubtful,Injury/Illness-RightShoulder,2027-01-01_09_45PM,2
+2027-01-01T21:45-05:00,2027-01-02T02:45+00:00,2027-01-02,17:00,NY@DEN,DEN,"Dunn,Kris",kris dunn,Out,Soreness LeagueSuspension,2027-01-01_09_45PM,2
+2027-01-01T21:45-05:00,2027-01-02T02:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Veesaar,Henri",henri veesaar,Out,Injury/Illness-RightACLRepair/ Surgery,2027-01-01_09_45PM,2
+2027-01-01T21:45-05:00,2027-01-02T02:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2027-01-01_09_45PM,2
