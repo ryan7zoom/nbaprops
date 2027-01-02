@@ -9923,3 +9923,5 @@ report_et,report_utc,game_date_et,game_time_et,matchup,team,player_raw,player_no
 2027-01-01T21:45-05:00,2027-01-02T02:45+00:00,2027-01-02,17:00,NY@DEN,DEN,"Dunn,Kris",kris dunn,Out,Soreness LeagueSuspension,2027-01-01_09_45PM,2
 2027-01-01T21:45-05:00,2027-01-02T02:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Veesaar,Henri",henri veesaar,Out,Injury/Illness-RightACLRepair/ Surgery,2027-01-01_09_45PM,2
 2027-01-01T21:45-05:00,2027-01-02T02:45+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2027-01-01_09_45PM,2
+2027-01-02T00:00-05:00,2027-01-02T05:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Veesaar,Henri",henri veesaar,Out,Injury/Illness-RightACLRepair/,2027-01-02_12_00AM,2
+2027-01-02T00:00-05:00,2027-01-02T05:00+00:00,2027-01-02,19:30,DAL@ATL,ATL,"Wiggins,Aaron",aaron wiggins,Out,Surgery Injury/Illness-LeftAchillesTendinitis /Tendinopathy,2027-01-02_12_00AM,2
